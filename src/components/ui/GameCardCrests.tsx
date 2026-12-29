@@ -217,6 +217,43 @@ export const GameCardCrest = memo(function GameCardCrest({
           <polygon points="32,13 37,26 32,36 27,26" fill="#fef08a" stroke="#fffbeb" strokeWidth="1" />
         </svg>
       );
+    // 0f. Final Fantasy VI — Magitek Opera Brass Gear & Esper Crystal Crest
+    case 'ff6':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('operabg')} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#4c1028" />
+              <stop offset="100%" stopColor="#1b0714" />
+            </linearGradient>
+            <linearGradient id={id('espergem')} x1="22" y1="14" x2="42" y2="50" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#e0f2fe" />
+              <stop offset="50%" stopColor="#38bdf8" />
+              <stop offset="100%" stopColor="#1d4ed8" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="6"
+            y="6"
+            width="52"
+            height="52"
+            rx="10"
+            fill={`url(#${id('operabg')})`}
+            stroke="#e0b254"
+            strokeWidth="2.2"
+          />
+          <circle cx="32" cy="32" r="20" stroke="#e0b254" strokeWidth="2.2" strokeDasharray="5 3" />
+          <circle cx="32" cy="32" r="14.5" stroke="#fde68a" strokeWidth="1.2" opacity="0.7" />
+          <polygon
+            points="32,13 43,32 32,51 21,32"
+            fill={`url(#${id('espergem')})`}
+            stroke="#f0f9ff"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <polygon points="32,18 37.5,32 32,46 26.5,32" fill="#e0f2fe" opacity="0.45" />
+        </svg>
+      );
     // 1. FFVII Remake — Emerald-Mako Meteor & Midgar 8-Sector Ring
     case 'ff7-remake':
       return (

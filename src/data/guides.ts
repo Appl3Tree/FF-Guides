@@ -14,6 +14,7 @@ export type GuideSlug =
   | 'ff3'
   | 'ff4'
   | 'ff5'
+  | 'ff6'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -168,6 +169,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-emerald-800 dark:text-emerald-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff5Guide.state.v2'],
+  },
+  {
+    slug: 'ff6',
+    repo: 'FFVI-Guide',
+    title: 'Final Fantasy VI',
+    subtitle: 'Magitek Opera 100% Companion',
+    url: 'https://appl3tree.github.io/FFVI-Guide/',
+    series: 'Pixel Remaster',
+    releaseYear: '1994 / 2022',
+    releaseSortYear: 1994,
+    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    highlights: [
+      '214 Chests (88 Missable) · 50 Hidden',
+      '346 Bestiary · 252 Gau Rages · 27 Espers',
+      '14 Heroes · 8 Dragons · 25 Coliseum · 37 Trophies',
+    ],
+    totalTrackables: 610,
+    editionTag: 'Magitek Opera // PR',
+    accentClass: 'border-t-amber-700/90 dark:border-t-amber-400/85',
+    crestColorClass: 'text-rose-900 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff6Guide.state.v2'],
   },
 
   // FFVII Compilation
