@@ -59,11 +59,24 @@ function isSafeProgressKey(key: string): boolean {
   return !Object.prototype.hasOwnProperty.call(FORBIDDEN_KEYS, key.toLowerCase());
 }
 
-function countTrueEntries(map: unknown): number {
+function isExcludedOptionalKey(slug: string | undefined, key: string): boolean {
+  if (slug === 'ff13-2') {
+    return (
+      key === 'ach-master-of-time' ||
+      key.startsWith('bestiary-dlc-') ||
+      key.startsWith('dlc-') ||
+      key.startsWith('adorn-')
+    );
+  }
+  return false;
+}
+
+function countTrueEntries(map: unknown, slug?: string): number {
   if (!isPlainRecord(map)) return 0;
   let count = 0;
   for (const key of Object.keys(map)) {
     if (!isSafeProgressKey(key)) continue;
+    if (isExcludedOptionalKey(slug, key)) continue;
     if (ownProp(map, key) === true) {
       count += 1;
     }
@@ -185,6 +198,7 @@ function parseFf9Progress(rawData: Record<string, unknown>): ParsedGuideProgress
 export function extractCheckedCount(
   schemaType: GuideSchemaType,
   rawData: unknown,
+  slug?: string,
 ): ParsedGuideProgress {
   const empty: ParsedGuideProgress = { checkedCount: 0, updatedAt: null };
   if (!isPlainRecord(rawData)) return empty;
@@ -195,7 +209,7 @@ export function extractCheckedCount(
     case 'v2-checked': {
       const checked = ownProp(rawData, 'checked');
       if (isPlainRecord(checked)) {
-        return { checkedCount: countTrueEntries(checked), updatedAt };
+        return { checkedCount: countTrueEntries(checked, slug), updatedAt };
       }
       return empty;
     }
@@ -282,7 +296,7 @@ function isBetterProgress(
  * picking the richest valid state cleanly without ever writing to localStorage.
  */
 export function readLocalGuideProgress(
-  guide: Pick<GuideCatalogEntry, 'schemaType' | 'localStorageKeys'>,
+  guide: Pick<GuideCatalogEntry, 'schemaType' | 'localStorageKeys'> & { slug?: string },
   uid: string | null = null,
   storage?: StorageLike | null,
 ): ParsedGuideProgress | null {
@@ -329,7 +343,7 @@ export function readLocalGuideProgress(
         continue;
       }
       if (!hasRecognizedPayload(guide.schemaType, parsed)) continue;
-      const extracted = extractCheckedCount(guide.schemaType, parsed);
+      const extracted = extractCheckedCount(guide.schemaType, parsed, guide.slug);
       if (isBetterProgress(extracted, best)) {
         best = extracted;
       }
@@ -345,7 +359,7 @@ export function readLocalGuideProgress(
         : guide.schemaType === 'ffta'
           ? ['fftaProgress.syncBaseline.v1', 'fftaProgress.syncBaseline']
           : guide.schemaType === 'ff8'
-            ? ['ffviii-tracker-local-provenance-v1']
+            ? ['ffviii-tracker-local-provenance-v1', 'ffviii-tracker-sync-baselines-v1']
             : [];
     for (const key of ownerKeys) {
       let raw: string | null = null;
@@ -358,11 +372,13 @@ export function readLocalGuideProgress(
       try {
         const parsed: unknown = JSON.parse(raw);
         if (isPlainRecord(parsed)) {
+          const nestedProv = ownProp(parsed, 'localProvenance');
+          const provRecord = isPlainRecord(nestedProv) ? nestedProv : parsed;
           const ownerUid =
-            typeof parsed.uid === 'string' && parsed.uid.trim().length > 0
-              ? parsed.uid.trim()
-              : typeof parsed.ownerUid === 'string' && parsed.ownerUid.trim().length > 0
-                ? parsed.ownerUid.trim()
+            typeof provRecord.uid === 'string' && provRecord.uid.trim().length > 0
+              ? provRecord.uid.trim()
+              : typeof provRecord.ownerUid === 'string' && provRecord.ownerUid.trim().length > 0
+                ? provRecord.ownerUid.trim()
                 : null;
           if (ownerUid && ownerUid !== cleanUid) {
             return true;

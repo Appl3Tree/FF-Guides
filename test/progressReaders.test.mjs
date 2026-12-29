@@ -328,16 +328,43 @@ describe('reconcileHubDisplay & percent clamping', () => {
     assert.equal(complete.status, 'completed');
   });
 
+  it('excludes optional FFXIII-2 DLC/adornment/PS3-only keys from core 460 count', () => {
+    const parsed = extractCheckedCount(
+      'v2-checked',
+      {
+        checked: {
+          'ep01-st-01': true,
+          'frag-001': true,
+          'bestiary-dlc-01': true,
+          'dlc-omega': true,
+          'adorn-lucky-clover': true,
+          'ach-master-of-time': true,
+        },
+        updatedAt: 5000,
+      },
+      'ff13-2',
+    );
+    assert.equal(parsed.checkedCount, 2);
+  });
+
   it('ignores foreign-owned single-key local saves when signed in as another user', () => {
     const ffta2 = GUIDES.find((g) => g.slug === 'ffta2');
-    assert.ok(ffta2);
+    const ff8 = GUIDES.find((g) => g.slug === 'ff8');
+    assert.ok(ffta2 && ff8);
     const map = new Map([
       ['ffta2Guide.checked', JSON.stringify({ 'mission:A1-01': true, 'mission:A1-06': true })],
       ['ffta2Guide.syncBaseline.v1', JSON.stringify({ uid: 'user-A', checked: {} })],
+      ['ffviii-tracker-v2', JSON.stringify({ completedItems: { 'gf-ifrit': true } })],
+      [
+        'ffviii-tracker-sync-baselines-v1',
+        JSON.stringify({ baselines: {}, localProvenance: { ownerUid: 'user-A', snapshot: {} } }),
+      ],
     ]);
     const storage = { getItem: (k) => map.get(k) ?? null };
     assert.equal(readLocalGuideProgress(ffta2, 'user-B', storage), null);
     assert.equal(readLocalGuideProgress(ffta2, 'user-A', storage)?.checkedCount, 2);
+    assert.equal(readLocalGuideProgress(ff8, 'user-B', storage), null);
+    assert.equal(readLocalGuideProgress(ff8, 'user-A', storage)?.checkedCount, 1);
   });
 
   it('extractTimestampMs rejects invalid inputs safely', () => {

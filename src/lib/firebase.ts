@@ -105,7 +105,7 @@ export async function readAllCloudGuideProgress(
       const data = snap.data();
       return {
         slug: guide.slug,
-        progress: extractCheckedCount(guide.schemaType, data),
+        progress: extractCheckedCount(guide.schemaType, data, guide.slug),
       };
     }),
   );
