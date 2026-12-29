@@ -19,9 +19,22 @@ export interface ReconciledGuideProgress {
   profileName?: string;
 }
 
+export type CompanionPlaystyle = 'story' | 'platinum' | '100%';
+
+export interface CompanionTelemetry {
+  playstyle: CompanionPlaystyle | null;
+  focusMode: boolean;
+  currentLabel: string | null;
+  nextCutoff: string | null;
+  updatedAt: number | null;
+}
+
 export interface StorageLike {
   getItem(key: string): string | null;
 }
+
+const COMPANION_KEY_PREFIX = 'ff-guides:companion:';
+const MAX_COMPANION_TEXT_LENGTH = 120;
 
 const FORBIDDEN_KEYS: Record<string, boolean> = {
   ['__proto__']: true,
@@ -290,6 +303,94 @@ function isBetterProgress(
   return candTs > currTs;
 }
 
+function resolveReadOnlyStorage(storage?: StorageLike | null): StorageLike | null {
+  if (storage !== undefined) return storage;
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function sanitizeCompanionText(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  let normalized = '';
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    normalized += code <= 0x1f || code === 0x7f ? ' ' : value[i];
+  }
+  const cleaned = normalized.replace(/\s+/g, ' ').trim();
+  if (cleaned.length === 0) return null;
+  return cleaned.slice(0, MAX_COMPANION_TEXT_LENGTH);
+}
+
+function parseCompanionPlaystyle(value: unknown): CompanionPlaystyle | null {
+  if (value === 'story' || value === 'platinum' || value === '100%') {
+    return value;
+  }
+  return null;
+}
+
+/**
+ * Strictly read-only localStorage reader for a guide's local companion telemetry
+ * (`ff-guides:companion:<slug>`). Never writes to localStorage, strips unsafe keys,
+ * ignores malformed JSON, and sanitizes text lengths.
+ */
+export function readCompanionTelemetry(
+  slug: string,
+  storage?: StorageLike | null,
+): CompanionTelemetry | null {
+  if (typeof slug !== 'string') return null;
+  const cleanSlug = slug.trim();
+  if (!isSafeProgressKey(cleanSlug)) return null;
+
+  const store = resolveReadOnlyStorage(storage);
+  if (!store) return null;
+
+  let rawText: string | null = null;
+  try {
+    rawText = store.getItem(`${COMPANION_KEY_PREFIX}${cleanSlug}`);
+  } catch {
+    return null;
+  }
+  if (typeof rawText !== 'string' || rawText.trim().length === 0) return null;
+
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    return null;
+  }
+  if (!isPlainRecord(parsed)) return null;
+
+  const playstyle = parseCompanionPlaystyle(ownProp(parsed, 'playstyle'));
+  const rawFocusMode = ownProp(parsed, 'focusMode');
+  const hasFocusMode = typeof rawFocusMode === 'boolean';
+  const focusMode = rawFocusMode === true;
+  const currentLabel = sanitizeCompanionText(ownProp(parsed, 'currentLabel'));
+  const nextCutoff = sanitizeCompanionText(ownProp(parsed, 'nextCutoff'));
+  const updatedAt = extractTimestampMs(ownProp(parsed, 'updatedAt'));
+
+  if (
+    playstyle === null &&
+    !hasFocusMode &&
+    currentLabel === null &&
+    nextCutoff === null &&
+    updatedAt === null
+  ) {
+    return null;
+  }
+
+  return {
+    playstyle,
+    focusMode,
+    currentLabel,
+    nextCutoff,
+    updatedAt,
+  };
+}
+
 /**
  * Strictly read-only localStorage reader for a single guide.
  * Checks UID-scoped keys (`:uid:<uid>` and `:user:<uid>`), `:guest`, and bare base keys,
@@ -300,18 +401,7 @@ export function readLocalGuideProgress(
   uid: string | null = null,
   storage?: StorageLike | null,
 ): ParsedGuideProgress | null {
-  const store =
-    storage !== undefined
-      ? storage
-      : typeof window !== 'undefined'
-        ? (() => {
-            try {
-              return window.localStorage;
-            } catch {
-              return null;
-            }
-          })()
-        : null;
+  const store = resolveReadOnlyStorage(storage);
 
   if (!store) return null;
 

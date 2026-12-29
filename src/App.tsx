@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
   CheckCircle2,
   Cloud,
+  Compass,
   HardDrive,
   Moon,
   RefreshCw,
@@ -29,8 +31,11 @@ import {
   type FirebaseUser,
 } from './lib/firebase';
 import {
+  readCompanionTelemetry,
   readLocalGuideProgress,
   reconcileHubDisplay,
+  type CompanionPlaystyle,
+  type CompanionTelemetry,
   type ParsedGuideProgress,
   type ReconciledGuideProgress,
 } from './lib/progressReaders';
@@ -67,6 +72,13 @@ function readAllLocalProgress(
     (guide) => [guide.slug, readLocalGuideProgress(guide, uid)] as const,
   );
   return Object.fromEntries(entries) as Record<GuideSlug, ParsedGuideProgress | null>;
+}
+
+function readAllCompanionTelemetry(): Record<GuideSlug, CompanionTelemetry | null> {
+  const entries = GUIDES.map(
+    (guide) => [guide.slug, readCompanionTelemetry(guide.slug)] as const,
+  );
+  return Object.fromEntries(entries) as Record<GuideSlug, CompanionTelemetry | null>;
 }
 
 function seriesTabId(series: SeriesFilter): string {
@@ -111,9 +123,81 @@ function SourcePill({
   );
 }
 
+const PLAYSTYLE_META: Record<
+  CompanionPlaystyle,
+  { label: string; className: string }
+> = {
+  story: {
+    label: 'Story / Casual',
+    className:
+      'border-teal-600/40 bg-teal-50 text-teal-900 dark:border-teal-400/35 dark:bg-teal-950/45 dark:text-teal-200',
+  },
+  platinum: {
+    label: 'Platinum',
+    className:
+      'border-indigo-500/40 bg-indigo-50 text-indigo-900 dark:border-indigo-400/35 dark:bg-indigo-950/45 dark:text-indigo-200',
+  },
+  '100%': {
+    label: 'True 100%',
+    className:
+      'border-[#b48b3e]/55 bg-[#f7efe0] text-[#6e4f12] dark:border-[#d4af5f]/45 dark:bg-[#d4af5f]/15 dark:text-[#ebd08c]',
+  },
+};
+
+function PlaystyleBadge({ mode }: { mode: CompanionPlaystyle }) {
+  const meta = PLAYSTYLE_META[mode];
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${meta.className}`}
+    >
+      {meta.label}
+    </span>
+  );
+}
+
+function CompanionTelemetryStrip({ companion }: { companion: CompanionTelemetry | null }) {
+  if (!companion || (!companion.currentLabel && !companion.nextCutoff)) {
+    return null;
+  }
+
+  return (
+    <div className="mt-3.5 space-y-1.5 rounded-xl border border-[#e3d7be] bg-[#faf6ec]/90 px-3 py-2 text-[11px] dark:border-slate-800/90 dark:bg-[#090e1a]/85">
+      {companion.currentLabel && (
+        <p className="flex items-center gap-1.5 text-[#2d3748] dark:text-slate-200">
+          <Compass
+            className="h-3.5 w-3.5 shrink-0 text-[#8c661c] dark:text-[#d4af5f]"
+            aria-hidden="true"
+          />
+          <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#5a6477] dark:text-slate-400">
+            Currently on:
+          </span>
+          <span className="truncate font-medium" title={companion.currentLabel}>
+            {companion.currentLabel}
+          </span>
+        </p>
+      )}
+      {companion.nextCutoff && (
+        <p className="flex items-center gap-1.5 text-amber-950 dark:text-amber-200">
+          <AlertTriangle
+            className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400"
+            aria-hidden="true"
+          />
+          <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-amber-800/90 dark:text-amber-300/80">
+            Next Cutoff:
+          </span>
+          <span className="truncate font-medium" title={companion.nextCutoff}>
+            {companion.nextCutoff}
+          </span>
+        </p>
+      )}
+    </div>
+  );
+}
+
 interface GuideWithProgress {
   guide: GuideCatalogEntry;
   progress: ReconciledGuideProgress;
+  companion: CompanionTelemetry | null;
   catalogIndex: number;
 }
 
@@ -130,6 +214,9 @@ export default function App() {
   const [localBySlug, setLocalBySlug] = useState<
     Record<GuideSlug, ParsedGuideProgress | null>
   >(() => readAllLocalProgress(null));
+  const [companionBySlug, setCompanionBySlug] = useState<
+    Record<GuideSlug, CompanionTelemetry | null>
+  >(() => readAllCompanionTelemetry());
   const [cloudBySlug, setCloudBySlug] = useState<
     Partial<Record<GuideSlug, ParsedGuideProgress | null>>
   >({});
@@ -163,6 +250,7 @@ export default function App() {
   // Re-read localStorage across all 14 guides (read-only)
   const refreshLocalProgress = useCallback((uid: string | null) => {
     setLocalBySlug(readAllLocalProgress(uid));
+    setCompanionBySlug(readAllCompanionTelemetry());
   }, []);
 
   // Read all 14 Firestore docs in parallel (read-only)
@@ -343,8 +431,9 @@ export default function App() {
           user ? (cloudBySlug[guide.slug] ?? null) : null,
           guide.totalTrackables,
         ),
+        companion: companionBySlug[guide.slug] ?? null,
       })),
-    [localBySlug, cloudBySlug, user],
+    [localBySlug, companionBySlug, cloudBySlug, user],
   );
 
   // Suite telemetry metrics
@@ -661,29 +750,36 @@ export default function App() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {continueSpotlight.map(({ guide, progress }) => (
+                {continueSpotlight.map(({ guide, progress, companion }) => (
                   <div
                     key={guide.slug}
                     data-game={guide.slug}
                     className="archive-card flex flex-col justify-between p-4"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="game-crest-medallion-sm">
-                        <GameCardCrest slug={guide.slug} className="h-9 w-9" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-sm font-bold leading-snug text-[#171e2b] dark:text-[#f5efe2]">
-                          {guide.title}
-                        </h3>
-                        <div className="mt-1 flex flex-wrap items-center gap-2">
-                          <SourcePill source={progress.source} status={progress.status} />
-                          {progress.profileName && (
-                            <span className="truncate font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
-                              {progress.profileName}
-                            </span>
-                          )}
+                    <div>
+                      <div className="flex items-start gap-3">
+                        <div className="game-crest-medallion-sm">
+                          <GameCardCrest slug={guide.slug} className="h-9 w-9" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-sm font-bold leading-snug text-[#171e2b] dark:text-[#f5efe2]">
+                            {guide.title}
+                          </h3>
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                            <SourcePill source={progress.source} status={progress.status} />
+                            {companion?.playstyle && (
+                              <PlaystyleBadge mode={companion.playstyle} />
+                            )}
+                            {progress.profileName && (
+                              <span className="truncate font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
+                                {progress.profileName}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
+
+                      <CompanionTelemetryStrip companion={companion} />
                     </div>
 
                     <div className="mt-3.5">
@@ -903,7 +999,7 @@ export default function App() {
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-                {visibleGuides.map(({ guide, progress }) => (
+                {visibleGuides.map(({ guide, progress, companion }) => (
                   <article
                     key={guide.slug}
                     data-game={guide.slug}
@@ -927,8 +1023,11 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="shrink-0">
+                        <div className="flex shrink-0 flex-col items-end gap-1.5">
                           <SourcePill source={progress.source} status={progress.status} />
+                          {companion?.playstyle && (
+                            <PlaystyleBadge mode={companion.playstyle} />
+                          )}
                         </div>
                       </div>
 
@@ -959,6 +1058,8 @@ export default function App() {
                           </li>
                         ))}
                       </ul>
+
+                      <CompanionTelemetryStrip companion={companion} />
                     </div>
 
                     {/* Live Read-Only Progress & Open CTA */}

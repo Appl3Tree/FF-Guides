@@ -5,6 +5,7 @@ import {
   clampPercent,
   extractCheckedCount,
   extractTimestampMs,
+  readCompanionTelemetry,
   readLocalGuideProgress,
   reconcileHubDisplay,
 } from '../src/lib/progressReaders.ts';
@@ -379,5 +380,147 @@ describe('reconcileHubDisplay & percent clamping', () => {
       }),
       null,
     );
+  });
+});
+
+describe('readCompanionTelemetry active-run & playstyle parsing', () => {
+  it('parses valid ff-guides:companion:<slug> payloads across all playstyles and sanitizes text lengths', () => {
+    const longLabel = `  Chapter 11:\n\t${'A'.repeat(160)}  `;
+    const longCutoff = `Point of No Return:\u0000 ${'B'.repeat(150)}`;
+    const storage = createMemoryStorage({
+      'ff-guides:companion:ff13': JSON.stringify({
+        playstyle: 'story',
+        focusMode: true,
+        currentLabel: 'Chapter 3 · Lake Bresha',
+        nextCutoff: 'Ch. 9 Palamecia — Doctor’s Code',
+        updatedAt: 1735000000000,
+      }),
+      'ff-guides:companion:ff8': JSON.stringify({
+        playstyle: 'platinum',
+        focusMode: false,
+        currentLabel: 'Disc 2 · Fisherman’s Horizon',
+        nextCutoff: 'Disc 3 End · Lunatic Pandora Cutoff',
+        updatedAt: '2026-05-01T12:00:00.000Z',
+      }),
+      'ff-guides:companion:ffta2': JSON.stringify({
+        playstyle: '100%',
+        focusMode: true,
+        currentLabel: longLabel,
+        nextCutoff: longCutoff,
+        updatedAt: 1735111111111,
+      }),
+    });
+
+    const ff13 = readCompanionTelemetry('ff13', storage);
+    assert.deepEqual(ff13, {
+      playstyle: 'story',
+      focusMode: true,
+      currentLabel: 'Chapter 3 · Lake Bresha',
+      nextCutoff: 'Ch. 9 Palamecia — Doctor’s Code',
+      updatedAt: 1735000000000,
+    });
+
+    const ff8 = readCompanionTelemetry('ff8', storage);
+    assert.deepEqual(ff8, {
+      playstyle: 'platinum',
+      focusMode: false,
+      currentLabel: 'Disc 2 · Fisherman’s Horizon',
+      nextCutoff: 'Disc 3 End · Lunatic Pandora Cutoff',
+      updatedAt: Date.parse('2026-05-01T12:00:00.000Z'),
+    });
+
+    const ffta2 = readCompanionTelemetry('ffta2', storage);
+    assert.ok(ffta2);
+    assert.equal(ffta2.playstyle, '100%');
+    assert.equal(ffta2.focusMode, true);
+    assert.equal(ffta2.currentLabel?.length, 120);
+    assert.ok(ffta2.currentLabel?.startsWith('Chapter 11: AAAA'));
+    assert.equal(ffta2.nextCutoff?.length, 120);
+    assert.ok(!ffta2.nextCutoff?.includes('\u0000'));
+  });
+
+  it('resists malformed JSON, non-object payloads, invalid playstyles, and throwing storage', () => {
+    const storage = createMemoryStorage({
+      'ff-guides:companion:ff9': '{not valid json',
+      'ff-guides:companion:ff15': JSON.stringify(['story', true]),
+      'ff-guides:companion:ff16': JSON.stringify('100%'),
+      'ff-guides:companion:woff': JSON.stringify(null),
+      'ff-guides:companion:ff-type-0': JSON.stringify({
+        playstyle: 'speedrun',
+        currentLabel: 'Chapter 2 · Togoreth',
+      }),
+    });
+
+    assert.equal(readCompanionTelemetry('ff9', storage), null);
+    assert.equal(readCompanionTelemetry('ff15', storage), null);
+    assert.equal(readCompanionTelemetry('ff16', storage), null);
+    assert.equal(readCompanionTelemetry('woff', storage), null);
+
+    const type0 = readCompanionTelemetry('ff-type-0', storage);
+    assert.deepEqual(type0, {
+      playstyle: null,
+      focusMode: false,
+      currentLabel: 'Chapter 2 · Togoreth',
+      nextCutoff: null,
+      updatedAt: null,
+    });
+
+    const throwingStorage = {
+      getItem() {
+        throw new Error('SecurityError: storage blocked');
+      },
+    };
+    assert.equal(readCompanionTelemetry('ff13', throwingStorage), null);
+    assert.equal(readCompanionTelemetry('ff13', null), null);
+  });
+
+  it('is immune to prototype-polluting JSON and strips unsafe keys', () => {
+    const storage = createMemoryStorage({
+      'ff-guides:companion:ff7-remake':
+        '{"__proto__":{"polluted":true},"constructor":{"prototype":{"evil":1}},"prototype":{"x":2}}',
+      'ff-guides:companion:ff7-rebirth':
+        '{"__proto__":{"polluted":true},"playstyle":"100%","currentLabel":"Ch. 7 · Corel","extraEvil":"ignored"}',
+    });
+
+    assert.equal(readCompanionTelemetry('ff7-remake', storage), null);
+
+    const rebirth = readCompanionTelemetry('ff7-rebirth', storage);
+    assert.deepEqual(rebirth, {
+      playstyle: '100%',
+      focusMode: false,
+      currentLabel: 'Ch. 7 · Corel',
+      nextCutoff: null,
+      updatedAt: null,
+    });
+    assert.equal(Object.prototype.hasOwnProperty.call(rebirth, '__proto__'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(rebirth, 'extraEvil'), false);
+    assert.equal(/** @type {Record<string, unknown>} */ ({}).polluted, undefined);
+    assert.equal(readCompanionTelemetry('__proto__', storage), null);
+    assert.equal(readCompanionTelemetry('constructor', storage), null);
+  });
+
+  it('returns null safely for missing keys, empty payloads, and never writes to storage', () => {
+    let writeAttempted = false;
+    const readOnlyStorage = {
+      getItem(key) {
+        if (key === 'ff-guides:companion:ffta') return '   ';
+        if (key === 'ff-guides:companion:ff13-lr') return '{}';
+        return null;
+      },
+      setItem() {
+        writeAttempted = true;
+        throw new Error('must never write');
+      },
+      removeItem() {
+        writeAttempted = true;
+        throw new Error('must never remove');
+      },
+    };
+
+    assert.equal(readCompanionTelemetry('ff13-2', readOnlyStorage), null);
+    assert.equal(readCompanionTelemetry('ffta', readOnlyStorage), null);
+    assert.equal(readCompanionTelemetry('ff13-lr', readOnlyStorage), null);
+    assert.equal(readCompanionTelemetry('', readOnlyStorage), null);
+    assert.equal(writeAttempted, false);
   });
 });
