@@ -11,6 +11,7 @@ export type GuideSchemaType = 'v2-checked' | 'ff8' | 'ff9' | 'ffta' | 'ffta2';
 export type GuideSlug =
   | 'ff1'
   | 'ff2'
+  | 'ff3'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -99,6 +100,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-rose-800 dark:text-rose-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff2Guide.state.v2'],
+  },
+  {
+    slug: 'ff3',
+    repo: 'FFIII-Guide',
+    title: 'Final Fantasy III',
+    subtitle: 'Sky Crystal 100% Companion',
+    url: 'https://appl3tree.github.io/FFIII-Guide/',
+    series: 'Pixel Remaster',
+    releaseYear: '1990 / 2021',
+    releaseSortYear: 1990,
+    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    highlights: [
+      '367 Chests + 61 Hidden · 7 PONRs',
+      '225 Bestiary · 196 Items · 22 Jobs',
+      '56 Spells · 20 Shops · 31 Trophies',
+    ],
+    totalTrackables: 448,
+    editionTag: 'Sky Crystal // PR',
+    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/85',
+    crestColorClass: 'text-sky-700 dark:text-sky-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff3Guide.state.v2'],
   },
 
   // FFVII Compilation

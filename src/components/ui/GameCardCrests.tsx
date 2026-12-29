@@ -95,6 +95,52 @@ export const GameCardCrest = memo(function GameCardCrest({
           <circle cx="32" cy="34" r="4.8" fill="#e6b85c" stroke="#fffbeb" strokeWidth="1" />
         </svg>
       );
+    // 0c. Final Fantasy III — Floating Continent Sky-Crystal Prism
+    case 'ff3':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('skybg')} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0d4b7a" />
+              <stop offset="100%" stopColor="#072138" />
+            </linearGradient>
+            <linearGradient id={id('prism')} x1="32" y1="12" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#e0f2fe" />
+              <stop offset="50%" stopColor="#38bdf8" />
+              <stop offset="100%" stopColor="#0284c7" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="6"
+            y="6"
+            width="52"
+            height="52"
+            rx="10"
+            fill={`url(#${id('skybg')})`}
+            stroke="#38bdf8"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M14 43 Q22 39 32 42 Q42 39 50 43"
+            stroke="#bae6fd"
+            strokeOpacity="0.6"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          <polygon
+            points="32,12 43,32 32,52 21,32"
+            fill={`url(#${id('prism')})`}
+            stroke="#f0f9ff"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <line x1="32" y1="12" x2="32" y2="52" stroke="#f0f9ff" strokeOpacity="0.65" strokeWidth="1" />
+          <circle cx="17" cy="21" r="3.4" fill="#34d399" stroke="#ecfdf5" strokeWidth="0.9" />
+          <circle cx="47" cy="21" r="3.4" fill="#f97316" stroke="#fff7ed" strokeWidth="0.9" />
+          <circle cx="17" cy="43" r="3.4" fill="#38bdf8" stroke="#f0f9ff" strokeWidth="0.9" />
+          <circle cx="47" cy="43" r="3.4" fill="#facc15" stroke="#fefce8" strokeWidth="0.9" />
+        </svg>
+      );
     // 1. FFVII Remake — Emerald-Mako Meteor & Midgar 8-Sector Ring
     case 'ff7-remake':
       return (
