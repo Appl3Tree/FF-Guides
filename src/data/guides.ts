@@ -1,0 +1,361 @@
+export type GuideSeries =
+  | 'FFVII Compilation'
+  | 'Mainline'
+  | 'FFXIII Trilogy'
+  | 'Ivalice Tactics'
+  | 'Spin-Offs';
+
+export type GuideSchemaType = 'v2-checked' | 'ff8' | 'ff9' | 'ffta' | 'ffta2';
+
+export type GuideSlug =
+  | 'ff7-remake'
+  | 'ff7-rebirth'
+  | 'ff7-ever-crisis'
+  | 'ff8'
+  | 'ff9'
+  | 'ff15'
+  | 'ff16'
+  | 'ff13'
+  | 'ff13-2'
+  | 'ff13-lr'
+  | 'ffta'
+  | 'ffta2'
+  | 'ff-type-0'
+  | 'woff';
+
+export interface GuideCatalogEntry {
+  slug: GuideSlug;
+  repo: string;
+  title: string;
+  subtitle: string;
+  url: string;
+  series: GuideSeries;
+  releaseYear: string;
+  releaseSortYear: number;
+  platforms: string;
+  highlights: readonly [string, string, string];
+  totalTrackables: number;
+  accentClass: string;
+  crestColorClass: string;
+  schemaType: GuideSchemaType;
+  localStorageKeys: readonly string[];
+}
+
+export const SERIES_ORDER: readonly GuideSeries[] = [
+  'FFVII Compilation',
+  'Mainline',
+  'FFXIII Trilogy',
+  'Ivalice Tactics',
+  'Spin-Offs',
+];
+
+export const GUIDES: readonly GuideCatalogEntry[] = [
+  // FFVII Compilation
+  {
+    slug: 'ff7-remake',
+    repo: 'FFVII-Remake-Guide',
+    title: 'Final Fantasy VII Remake',
+    subtitle: 'Intergrade & INTERmission Tactical Route',
+    url: 'https://appl3tree.github.io/FFVII-Remake-Guide/',
+    series: 'FFVII Compilation',
+    releaseYear: '2021',
+    releaseSortYear: 2021,
+    platforms: 'PS5 · PC · PS4',
+    highlights: [
+      'Base + INTERmission',
+      '163 Bestiary · 31 Weapons',
+      'Hard Mode & Dress Calculator',
+    ],
+    totalTrackables: 486,
+    accentClass: 'border-t-emerald-600/80 dark:border-t-emerald-400/75',
+    crestColorClass: 'text-emerald-700 dark:text-emerald-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff7RemakeGuide.state.v2'],
+  },
+  {
+    slug: 'ff7-rebirth',
+    repo: 'FFVII-Rebirth-Guide',
+    title: 'Final Fantasy VII Rebirth',
+    subtitle: 'Gaia Cartographic Expedition Atlas',
+    url: 'https://appl3tree.github.io/FFVII-Rebirth-Guide/',
+    series: 'FFVII Compilation',
+    releaseYear: '2024',
+    releaseSortYear: 2024,
+    platforms: 'PS5 · PC',
+    highlights: [
+      '1,044 Guide + 147 Play Log',
+      "230 Bestiary · Queen's Blood",
+      "Johnny's Trove & Hard Mode",
+    ],
+    totalTrackables: 1191,
+    accentClass: 'border-t-cyan-600/80 dark:border-t-cyan-400/75',
+    crestColorClass: 'text-cyan-700 dark:text-cyan-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff7RebirthGuide.state.v2'],
+  },
+  {
+    slug: 'ff7-ever-crisis',
+    repo: 'FFVII-Ever-Crisis-Guide',
+    title: 'Final Fantasy VII: Ever Crisis',
+    subtitle: 'Ver. 4.0.10 Archival Complete Edition',
+    url: 'https://appl3tree.github.io/FFVII-Ever-Crisis-Guide/',
+    series: 'FFVII Compilation',
+    releaseYear: '2023–2026',
+    releaseSortYear: 2023,
+    platforms: 'PC · iOS · Android',
+    highlights: [
+      '42 Chapters · 10 Summons',
+      '170 Weapons · 59 Materia',
+      '82 Steam Achievements',
+    ],
+    totalTrackables: 223,
+    accentClass: 'border-t-amber-600/80 dark:border-t-amber-400/75',
+    crestColorClass: 'text-amber-700 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff7EverCrisisGuide.state.v2'],
+  },
+
+  // Mainline Classics & Modern
+  {
+    slug: 'ff8',
+    repo: 'FFVIII-Guide',
+    title: 'Final Fantasy VIII',
+    subtitle: 'Remastered SeeD Omni-Guide',
+    url: 'https://appl3tree.github.io/FFVIII-Guide/',
+    series: 'Mainline',
+    releaseYear: '1999 / 2019',
+    releaseSortYear: 1999,
+    platforms: 'PC · PS4 · Switch · Xbox',
+    highlights: [
+      '47 Chapters · 19 GFs',
+      '110 Triple Triad Cards',
+      '142 Bestiary · 22 Sidequests',
+    ],
+    totalTrackables: 406,
+    accentClass: 'border-t-teal-600/80 dark:border-t-teal-400/75',
+    crestColorClass: 'text-teal-700 dark:text-teal-300',
+    schemaType: 'ff8',
+    localStorageKeys: ['ffviii-tracker-v2'],
+  },
+  {
+    slug: 'ff9',
+    repo: 'FFIX-Guide',
+    title: 'Final Fantasy IX',
+    subtitle: 'Research-Led Perfect Game Compendium',
+    url: 'https://appl3tree.github.io/FFIX-Guide/',
+    series: 'Mainline',
+    releaseYear: '2000 / 2016',
+    releaseSortYear: 2000,
+    platforms: 'PC · PS4 · Switch · Xbox',
+    highlights: [
+      'Excalibur II & ATE Routes',
+      'Chocobo Hot & Cold · Frogs',
+      'Multi-Profile Cloud Library',
+    ],
+    totalTrackables: 428,
+    accentClass: 'border-t-sky-600/80 dark:border-t-sky-400/75',
+    crestColorClass: 'text-sky-700 dark:text-sky-300',
+    schemaType: 'ff9',
+    localStorageKeys: ['FFIX-Guide.progress'],
+  },
+  {
+    slug: 'ff15',
+    repo: 'FFXV-Guide',
+    title: 'Final Fantasy XV',
+    subtitle: 'Royal & Windows Edition Road Journal',
+    url: 'https://appl3tree.github.io/FFXV-Guide/',
+    series: 'Mainline',
+    releaseYear: '2018',
+    releaseSortYear: 2018,
+    platforms: 'PC · PS4 · Xbox One',
+    highlights: [
+      '13 Royal Arms · 8 Menace',
+      '102 Hunts · 116 Recipes',
+      '94 Datalogs · 4 Story DLCs',
+    ],
+    totalTrackables: 280,
+    accentClass: 'border-t-indigo-600/80 dark:border-t-indigo-400/75',
+    crestColorClass: 'text-indigo-700 dark:text-indigo-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff15Guide.state.v2'],
+  },
+  {
+    slug: 'ff16',
+    repo: 'FFXVI-Guide',
+    title: 'Final Fantasy XVI',
+    subtitle: 'Complete Edition Valisthean Grimoire',
+    url: 'https://appl3tree.github.io/FFXVI-Guide/',
+    series: 'Mainline',
+    releaseYear: '2023–2024',
+    releaseSortYear: 2023,
+    platforms: 'PS5 · PC',
+    highlights: [
+      '87 Side Quests · 32 Marks',
+      '8 Chronoliths · 77 Rolls',
+      '638 Bestiary · Both DLCs',
+    ],
+    totalTrackables: 340,
+    accentClass: 'border-t-orange-600/80 dark:border-t-orange-400/75',
+    crestColorClass: 'text-orange-700 dark:text-orange-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff16Guide.state.v2'],
+  },
+
+  // FFXIII Trilogy
+  {
+    slug: 'ff13',
+    repo: 'FFXIII-Guide',
+    title: 'Final Fantasy XIII',
+    subtitle: 'Cocoon & Gran Pulse Crystarium Codex',
+    url: 'https://appl3tree.github.io/FFXIII-Guide/',
+    series: 'FFXIII Trilogy',
+    releaseYear: '2009',
+    releaseSortYear: 2009,
+    platforms: 'PC · PS3 · Xbox 360',
+    highlights: [
+      "64 Cie'th Stone Missions",
+      'Treasure Hunter · 238 Intel',
+      '315 Spheres · 36 Achievements',
+    ],
+    totalTrackables: 938,
+    accentClass: 'border-t-blue-600/80 dark:border-t-blue-400/75',
+    crestColorClass: 'text-blue-700 dark:text-blue-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff13Guide.state.v2'],
+  },
+  {
+    slug: 'ff13-2',
+    repo: 'FFXIII-2-Guide',
+    title: 'Final Fantasy XIII-2',
+    subtitle: 'Historia Crux Temporal Compendium',
+    url: 'https://appl3tree.github.io/FFXIII-2-Guide/',
+    series: 'FFXIII Trilogy',
+    releaseYear: '2011',
+    releaseSortYear: 2011,
+    platforms: 'PC · PS3 · Xbox 360',
+    highlights: [
+      '160 Fragments · 8 Paradoxes',
+      'Monster Infusion · 245 Foes',
+      '22 DLC Reports & Coliseum',
+    ],
+    totalTrackables: 460,
+    accentClass: 'border-t-violet-600/80 dark:border-t-violet-400/75',
+    crestColorClass: 'text-violet-700 dark:text-violet-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff13-2Guide.state.v2'],
+  },
+  {
+    slug: 'ff13-lr',
+    repo: 'FFXIII-LR-Guide',
+    title: 'Lightning Returns: FFXIII',
+    subtitle: 'Doomsday Clockwork 13-Day Schedule',
+    url: 'https://appl3tree.github.io/FFXIII-LR-Guide/',
+    series: 'FFXIII Trilogy',
+    releaseYear: '2013',
+    releaseSortYear: 2013,
+    platforms: 'PC · PS3 · Xbox 360',
+    highlights: [
+      '13-Day Hourly Route Plan',
+      '66 Side Quests · 83 Canvas',
+      '92 Garbs · Last Ones Extinction',
+    ],
+    totalTrackables: 277,
+    accentClass: 'border-t-rose-600/80 dark:border-t-rose-400/75',
+    crestColorClass: 'text-rose-700 dark:text-rose-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff13-lrGuide.state.v2'],
+  },
+
+  // Ivalice Tactics
+  {
+    slug: 'ffta',
+    repo: 'FFTA-Guide',
+    title: 'Final Fantasy Tactics Advance',
+    subtitle: 'Ivalice Clan Ledger & Map Route',
+    url: 'https://appl3tree.github.io/FFTA-Guide/',
+    series: 'Ivalice Tactics',
+    releaseYear: '2003',
+    releaseSortYear: 2003,
+    platforms: 'GBA · Wii U',
+    highlights: [
+      '300 Missions · 78 Acquisitions',
+      '20 Blue Magic · 20 Captures',
+      'Perfect Ivalice Map · 45 Jobs',
+    ],
+    totalTrackables: 418,
+    accentClass: 'border-t-yellow-600/80 dark:border-t-amber-300/75',
+    crestColorClass: 'text-yellow-800 dark:text-amber-300',
+    schemaType: 'ffta',
+    localStorageKeys: ['fftaProgress.checked'],
+  },
+  {
+    slug: 'ffta2',
+    repo: 'FFTA2-Guide',
+    title: 'Final Fantasy Tactics A2',
+    subtitle: 'Grimoire of the Rift 100% Index',
+    url: 'https://appl3tree.github.io/FFTA2-Guide/',
+    series: 'Ivalice Tactics',
+    releaseYear: '2007',
+    releaseSortYear: 2007,
+    platforms: 'Nintendo DS',
+    highlights: [
+      '347 Missions · 355 Bazaar',
+      '404 Gear · 635 Abilities',
+      '185 RetroAchievements',
+    ],
+    totalTrackables: 2935,
+    accentClass: 'border-t-purple-600/80 dark:border-t-purple-400/75',
+    crestColorClass: 'text-purple-700 dark:text-purple-300',
+    schemaType: 'ffta2',
+    localStorageKeys: ['ffta2Guide.checked'],
+  },
+
+  // Spin-Offs
+  {
+    slug: 'ff-type-0',
+    repo: 'FFType0-Guide',
+    title: 'Final Fantasy Type-0 HD',
+    subtitle: 'Orience Crimson Codex & Class Zero',
+    url: 'https://appl3tree.github.io/FFType0-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2015',
+    releaseSortYear: 2015,
+    platforms: 'PC · PS4 · Xbox One',
+    highlights: [
+      'Free Time Slot Planner',
+      'Finis & Crimson Codex Ops',
+      '224 Weapons · 253 Accessories',
+    ],
+    totalTrackables: 416,
+    accentClass: 'border-t-red-600/80 dark:border-t-red-400/75',
+    crestColorClass: 'text-red-700 dark:text-red-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffType0Guide.state.v2'],
+  },
+  {
+    slug: 'woff',
+    repo: 'WoFF-Guide',
+    title: 'World of Final Fantasy',
+    subtitle: 'Maxima Grymoire Prismarium Codex',
+    url: 'https://appl3tree.github.io/WoFF-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2018',
+    releaseSortYear: 2018,
+    platforms: 'PC · PS4 · Switch · Xbox',
+    highlights: [
+      '142 Mirage Boards · 253 Chests',
+      "Intervention Quests · Who's Who",
+      'Maxima Ex-Dungeons & Minigames',
+    ],
+    totalTrackables: 787,
+    accentClass: 'border-t-fuchsia-600/80 dark:border-t-fuchsia-400/75',
+    crestColorClass: 'text-fuchsia-700 dark:text-fuchsia-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['woffGuide.state.v2'],
+  },
+];
+
+export const TOTAL_SUITE_TRACKABLES = GUIDES.reduce(
+  (sum, guide) => sum + guide.totalTrackables,
+  0,
+);

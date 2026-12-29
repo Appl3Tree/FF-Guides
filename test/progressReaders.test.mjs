@@ -1,0 +1,343 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { GUIDES, TOTAL_SUITE_TRACKABLES } from '../src/data/guides.ts';
+import {
+  clampPercent,
+  extractCheckedCount,
+  extractTimestampMs,
+  readLocalGuideProgress,
+  reconcileHubDisplay,
+} from '../src/lib/progressReaders.ts';
+
+function createMemoryStorage(initialEntries = {}) {
+  const map = new Map(Object.entries(initialEntries));
+  return {
+    getItem(key) {
+      return map.has(key) ? map.get(key) : null;
+    },
+  };
+}
+
+describe('Guide catalog invariants', () => {
+  it('contains all 14 unique Final Fantasy guides with verified totals and URLs', () => {
+    assert.equal(GUIDES.length, 14);
+    const slugs = new Set(GUIDES.map((g) => g.slug));
+    const repos = new Set(GUIDES.map((g) => g.repo));
+    assert.equal(slugs.size, 14);
+    assert.equal(repos.size, 14);
+
+    for (const guide of GUIDES) {
+      assert.equal(guide.url, `https://appl3tree.github.io/${guide.repo}/`);
+      assert.ok(guide.totalTrackables > 0, `${guide.slug} should have positive totalTrackables`);
+      assert.equal(guide.highlights.length, 3);
+      assert.ok(guide.localStorageKeys.length >= 1);
+    }
+
+    assert.equal(TOTAL_SUITE_TRACKABLES, 9585);
+  });
+});
+
+describe('extractCheckedCount across all 5 schemas', () => {
+  it('parses v2-checked localStorage & Firestore documents accurately', () => {
+    const raw = {
+      schemaVersion: 2,
+      guideSlug: 'ff13',
+      updatedAt: { seconds: 1735344000, nanoseconds: 500_000_000 },
+      checked: {
+        'ch01-step01': true,
+        'ch01-step02': true,
+        'ch01-step03': false,
+        'ch01-step04': 'true',
+        'ch01-step05': 1,
+        '__internal__': true,
+        constructor: true,
+        toString: true,
+      },
+    };
+    const parsed = extractCheckedCount('v2-checked', raw);
+    assert.equal(parsed.checkedCount, 2);
+    assert.equal(parsed.updatedAt, 1735344000500);
+  });
+
+  it('parses ff8 localStorage TrackerState and Firestore v2 envelope', () => {
+    const localRaw = {
+      completedItems: {
+        'cp-balamb-1': true,
+        'gf-quezacotl': true,
+        'card-ifrit': false,
+        prototype: true,
+      },
+      notes: { 'cp-balamb-1': 'Draw Siren' },
+    };
+    assert.equal(extractCheckedCount('ff8', localRaw).checkedCount, 2);
+
+    const cloudRaw = {
+      guideSlug: 'ff8',
+      schemaVersion: 2,
+      updatedAt: { toMillis: () => 1735344123456 },
+      checked: { 'cp-balamb-1': true },
+      state: {
+        completedItems: {
+          'cp-balamb-1': true,
+          'gf-shiva': true,
+          'sidequest-cc-group': true,
+        },
+      },
+    };
+    const parsedCloud = extractCheckedCount('ff8', cloudRaw);
+    assert.equal(parsedCloud.checkedCount, 3);
+    assert.equal(parsedCloud.updatedAt, 1735344123456);
+
+    const legacyV1Cloud = {
+      guideSlug: 'ff8',
+      schemaVersion: 1,
+      checked: { 'cp-1': true, 'cp-2': true },
+    };
+    assert.equal(extractCheckedCount('ff8', legacyV1Cloud).checkedCount, 2);
+  });
+
+  it('parses ff9 localStorage Library and Firestore revisioned library envelope with active profile', () => {
+    const localLibrary = {
+      schemaVersion: 4,
+      deviceId: 'device-abc',
+      selectedProfileId: 'profile.ex2',
+      profiles: [
+        {
+          id: 'profile.default',
+          name: 'First playthrough',
+          updatedAt: 1700000000000,
+          marks: {
+            'disc-1.alexandria': { complete: true, updatedAt: 1700000000000, deviceId: 'd1' },
+          },
+        },
+        {
+          id: 'profile.ex2',
+          name: 'Excalibur II Run',
+          updatedAt: 1735000000000,
+          marks: {
+            'disc-1.alexandria': { complete: true, updatedAt: 1735000001000, deviceId: 'd1' },
+            'disc-1.evil-forest': { complete: true, updatedAt: 1735000005000, deviceId: 'd1' },
+            'disc-1.ice-cavern': { complete: false, updatedAt: 1735000006000, deviceId: 'd1' },
+            __proto_bad__: { complete: true, updatedAt: 1735000007000, deviceId: 'd1' },
+          },
+        },
+      ],
+    };
+
+    const parsedLocal = extractCheckedCount('ff9', localLibrary);
+    assert.equal(parsedLocal.checkedCount, 2);
+    assert.equal(parsedLocal.profileName, 'Excalibur II Run');
+    assert.equal(parsedLocal.updatedAt, 1735000005000);
+
+    const cloudEnvelope = {
+      guideSlug: 'ff9',
+      schemaVersion: 4,
+      revision: 12,
+      updatedAt: '2026-12-27T12:00:00.000Z',
+      library: localLibrary,
+    };
+    const parsedCloud = extractCheckedCount('ff9', cloudEnvelope);
+    assert.equal(parsedCloud.checkedCount, 2);
+    assert.equal(parsedCloud.profileName, 'Excalibur II Run');
+    assert.equal(parsedCloud.updatedAt, Date.parse('2026-12-27T12:00:00.000Z'));
+  });
+
+  it('parses ffta flat localStorage CheckedMap and Firestore v1 wrapped doc', () => {
+    const localFlat = {
+      'quest-global-1': true,
+      'blue-goblin-punch': true,
+      'cap-flan': false,
+      hasOwnProperty: true,
+    };
+    assert.equal(extractCheckedCount('ffta', localFlat).checkedCount, 2);
+
+    const cloudV1 = {
+      guideSlug: 'ffta',
+      schemaVersion: 1,
+      updatedAt: 1735111000000,
+      checked: {
+        'quest-global-1': true,
+        'quest-global-2': true,
+        'quest-global-3': true,
+      },
+    };
+    const parsed = extractCheckedCount('ffta', cloudV1);
+    assert.equal(parsed.checkedCount, 3);
+    assert.equal(parsed.updatedAt, 1735111000000);
+  });
+
+  it('parses ffta2 flat localStorage CheckedMap and Firestore v2 wrapped doc', () => {
+    const localFlat = {
+      'mission:a1-01': true,
+      'bazaar:fire-sword': true,
+      'achievement:1': true,
+    };
+    assert.equal(extractCheckedCount('ffta2', localFlat).checkedCount, 3);
+
+    const cloudV2 = {
+      guideSlug: 'ffta2',
+      schemaVersion: 2,
+      preferences: { compact: true },
+      updatedAt: { seconds: 1735222000, nanoseconds: 0 },
+      checked: {
+        'mission:a1-01': true,
+        'mission:a1-02': true,
+      },
+    };
+    const parsed = extractCheckedCount('ffta2', cloudV2);
+    assert.equal(parsed.checkedCount, 2);
+    assert.equal(parsed.updatedAt, 1735222000000);
+  });
+
+  it('safely ignores null, primitives, arrays, malformed objects, and prototype-polluting JSON', () => {
+    const schemas = ['v2-checked', 'ff8', 'ff9', 'ffta', 'ffta2'];
+    for (const schema of schemas) {
+      for (const bad of [null, undefined, 42, 'string', true, [], ['a'], new Date()]) {
+        const res = extractCheckedCount(schema, bad);
+        assert.equal(res.checkedCount, 0);
+        assert.equal(res.updatedAt, null);
+      }
+    }
+
+    const poisonedJson = JSON.parse(
+      '{"checked":{"__proto__":true,"constructor":true,"prototype":true,"__secret__":true,"valid-key":true}}',
+    );
+    assert.equal(extractCheckedCount('v2-checked', poisonedJson).checkedCount, 1);
+
+    const poisonedFlat = JSON.parse(
+      '{"__proto__":true,"constructor":true,"toString":true,"quest-global-1":true}',
+    );
+    assert.equal(extractCheckedCount('ffta', poisonedFlat).checkedCount, 1);
+  });
+});
+
+describe('readLocalGuideProgress candidate resolution & resilience', () => {
+  const ff13Guide = GUIDES.find((g) => g.slug === 'ff13');
+
+  it('prefers per-UID key (:uid:<uid> and :user:<uid>) when signed in, falling back to :guest and bare key', () => {
+    const storage = createMemoryStorage({
+      'ff13Guide.state.v2:uid:user-42': JSON.stringify({
+        checked: { a: true, b: true, c: true },
+        updatedAt: 2000,
+      }),
+      'ff13Guide.state.v2:guest': JSON.stringify({
+        checked: { a: true },
+        updatedAt: 1000,
+      }),
+    });
+
+    const signedIn = readLocalGuideProgress(ff13Guide, 'user-42', storage);
+    assert.equal(signedIn?.checkedCount, 3);
+
+    const guest = readLocalGuideProgress(ff13Guide, null, storage);
+    assert.equal(guest?.checkedCount, 1);
+
+    const userColonStorage = createMemoryStorage({
+      'ff13Guide.state.v2:user:user-99': JSON.stringify({
+        checked: { x: true, y: true },
+      }),
+    });
+    assert.equal(readLocalGuideProgress(ff13Guide, 'user-99', userColonStorage)?.checkedCount, 2);
+
+    const bareFallbackStorage = createMemoryStorage({
+      'ff13Guide.state.v2': JSON.stringify({
+        checked: { legacy1: true, legacy2: true, legacy3: true, legacy4: true },
+      }),
+    });
+    assert.equal(readLocalGuideProgress(ff13Guide, 'user-missing', bareFallbackStorage)?.checkedCount, 4);
+  });
+
+  it('never throws on corrupt JSON or throwing storage.getItem', () => {
+    const corruptStorage = createMemoryStorage({
+      'ff13Guide.state.v2:guest': '{not valid json!!!',
+      'ff13Guide.state.v2': 'null',
+    });
+    assert.equal(readLocalGuideProgress(ff13Guide, null, corruptStorage), null);
+
+    const throwingStorage = {
+      getItem() {
+        throw new Error('SecurityError: storage blocked');
+      },
+    };
+    assert.equal(readLocalGuideProgress(ff13Guide, 'uid-1', throwingStorage), null);
+  });
+});
+
+describe('reconcileHubDisplay & percent clamping', () => {
+  it('clamps percentages strictly within 0..100 without premature 0% or 100%', () => {
+    assert.equal(clampPercent(0, 100), 0);
+    assert.equal(clampPercent(-5, 100), 0);
+    assert.equal(clampPercent(1, 2935), 1);
+    assert.equal(clampPercent(2934, 2935), 99);
+    assert.equal(clampPercent(2935, 2935), 100);
+    assert.equal(clampPercent(3500, 2935), 100);
+    assert.equal(clampPercent(10, 0), 0);
+  });
+
+  it('reconciles cloud vs local sources and statuses cleanly', () => {
+    // Untouched guide
+    const untouched = reconcileHubDisplay(null, null, 486);
+    assert.deepEqual(untouched, {
+      checkedCount: 0,
+      totalTrackables: 486,
+      percent: 0,
+      source: 'none',
+      status: 'not-started',
+      updatedAt: null,
+    });
+
+    // Empty local shell still displays Ready (none)
+    const emptyLocal = reconcileHubDisplay({ checkedCount: 0, updatedAt: null }, null, 486);
+    assert.equal(emptyLocal.source, 'none');
+    assert.equal(emptyLocal.status, 'not-started');
+
+    // Local progress only
+    const localOnly = reconcileHubDisplay({ checkedCount: 50, updatedAt: 1000 }, null, 100);
+    assert.equal(localOnly.source, 'local');
+    assert.equal(localOnly.percent, 50);
+    assert.equal(localOnly.status, 'in-progress');
+
+    // Cloud ahead of local
+    const cloudAhead = reconcileHubDisplay(
+      { checkedCount: 10, updatedAt: 1000 },
+      { checkedCount: 40, updatedAt: 2000, profileName: 'Main' },
+      100,
+    );
+    assert.equal(cloudAhead.source, 'cloud');
+    assert.equal(cloudAhead.checkedCount, 40);
+    assert.equal(cloudAhead.profileName, 'Main');
+
+    // Local ahead of cloud when cloud is older (unsynced offline work)
+    const localAhead = reconcileHubDisplay(
+      { checkedCount: 65, updatedAt: 3000 },
+      { checkedCount: 40, updatedAt: 2000 },
+      100,
+    );
+    assert.equal(localAhead.source, 'local');
+    assert.equal(localAhead.checkedCount, 65);
+
+    // Completed guide over denominator clamps cleanly to 100%
+    const complete = reconcileHubDisplay(
+      null,
+      { checkedCount: 420, updatedAt: 5000 },
+      406,
+    );
+    assert.equal(complete.source, 'cloud');
+    assert.equal(complete.percent, 100);
+    assert.equal(complete.status, 'completed');
+  });
+
+  it('extractTimestampMs rejects invalid inputs safely', () => {
+    assert.equal(extractTimestampMs(-1), null);
+    assert.equal(extractTimestampMs(NaN), null);
+    assert.equal(extractTimestampMs('not-a-date'), null);
+    assert.equal(
+      extractTimestampMs({
+        toMillis() {
+          throw new Error('boom');
+        },
+      }),
+      null,
+    );
+  });
+});
