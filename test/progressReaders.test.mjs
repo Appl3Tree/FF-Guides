@@ -316,15 +316,28 @@ describe('reconcileHubDisplay & percent clamping', () => {
     assert.equal(localAhead.source, 'local');
     assert.equal(localAhead.checkedCount, 65);
 
-    // Completed guide over denominator clamps cleanly to 100%
+    // Completed guide over denominator clamps both checkedCount and percent cleanly
     const complete = reconcileHubDisplay(
       null,
       { checkedCount: 420, updatedAt: 5000 },
       406,
     );
     assert.equal(complete.source, 'cloud');
+    assert.equal(complete.checkedCount, 406);
     assert.equal(complete.percent, 100);
     assert.equal(complete.status, 'completed');
+  });
+
+  it('ignores foreign-owned single-key local saves when signed in as another user', () => {
+    const ffta2 = GUIDES.find((g) => g.slug === 'ffta2');
+    assert.ok(ffta2);
+    const map = new Map([
+      ['ffta2Guide.checked', JSON.stringify({ 'mission:A1-01': true, 'mission:A1-06': true })],
+      ['ffta2Guide.syncBaseline.v1', JSON.stringify({ uid: 'user-A', checked: {} })],
+    ]);
+    const storage = { getItem: (k) => map.get(k) ?? null };
+    assert.equal(readLocalGuideProgress(ffta2, 'user-B', storage), null);
+    assert.equal(readLocalGuideProgress(ffta2, 'user-A', storage)?.checkedCount, 2);
   });
 
   it('extractTimestampMs rejects invalid inputs safely', () => {

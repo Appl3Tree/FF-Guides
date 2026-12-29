@@ -337,8 +337,46 @@ export function readLocalGuideProgress(
     return best;
   };
 
+  const isForeignSingleKeyOwner = (): boolean => {
+    if (!cleanUid) return false;
+    const ownerKeys: readonly string[] =
+      guide.schemaType === 'ffta2'
+        ? ['ffta2Guide.syncBaseline.v1']
+        : guide.schemaType === 'ffta'
+          ? ['fftaProgress.syncBaseline.v1', 'fftaProgress.syncBaseline']
+          : guide.schemaType === 'ff8'
+            ? ['ffviii-tracker-local-provenance-v1']
+            : [];
+    for (const key of ownerKeys) {
+      let raw: string | null = null;
+      try {
+        raw = store.getItem(key);
+      } catch {
+        continue;
+      }
+      if (!raw) continue;
+      try {
+        const parsed: unknown = JSON.parse(raw);
+        if (isPlainRecord(parsed)) {
+          const ownerUid =
+            typeof parsed.uid === 'string' && parsed.uid.trim().length > 0
+              ? parsed.uid.trim()
+              : typeof parsed.ownerUid === 'string' && parsed.ownerUid.trim().length > 0
+                ? parsed.ownerUid.trim()
+                : null;
+          if (ownerUid && ownerUid !== cleanUid) {
+            return true;
+          }
+        }
+      } catch {
+        continue;
+      }
+    }
+    return false;
+  };
+
   const bestUid = cleanUid ? readCandidates(uidCandidates) : null;
-  const bestFallback = readCandidates(fallbackCandidates);
+  const bestFallback = isForeignSingleKeyOwner() ? null : readCandidates(fallbackCandidates);
 
   // Prefer a signed-in user's own scoped record whenever it has progress,
   // or when fallback has no additional progress.
@@ -391,7 +429,8 @@ export function reconcileHubDisplay(
     source = 'none';
   }
 
-  const checkedCount = chosen ? Math.max(0, Math.floor(chosen.checkedCount)) : 0;
+  const rawCheckedCount = chosen ? Math.max(0, Math.floor(chosen.checkedCount)) : 0;
+  const checkedCount = safeTotal > 0 ? Math.min(rawCheckedCount, safeTotal) : rawCheckedCount;
   const percent = clampPercent(checkedCount, safeTotal);
   const status: HubProgressStatus =
     checkedCount <= 0
