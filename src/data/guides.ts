@@ -10,6 +10,7 @@ export type GuideSchemaType = 'v2-checked' | 'ff8' | 'ff9' | 'ffta' | 'ffta2';
 
 export type GuideSlug =
   | 'ff1'
+  | 'ff2'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -76,6 +77,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-blue-800 dark:text-amber-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff1Guide.state.v2'],
+  },
+  {
+    slug: 'ff2',
+    repo: 'FFII-Guide',
+    title: 'Final Fantasy II',
+    subtitle: 'Wild Rose Zero-Missable Ledger',
+    url: 'https://appl3tree.github.io/FFII-Guide/',
+    series: 'Pixel Remaster',
+    releaseYear: '1988 / 2021',
+    releaseSortYear: 1988,
+    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    highlights: [
+      '234 Chests (48 Missable) · 9 PONRs',
+      '128 Bestiary · 148 Items · 40 Tomes',
+      '15 Key Terms · 28 Trophies',
+    ],
+    totalTrackables: 293,
+    editionTag: 'Wild Rose // PR',
+    accentClass: 'border-t-rose-700/90 dark:border-t-rose-400/85',
+    crestColorClass: 'text-rose-800 dark:text-rose-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff2Guide.state.v2'],
   },
 
   // FFVII Compilation

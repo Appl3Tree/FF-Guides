@@ -54,6 +54,47 @@ export const GameCardCrest = memo(function GameCardCrest({
           <polygon points="32,26 38,32 32,38 26,32" fill="#f3c95b" stroke="#fffbeb" strokeWidth="1" />
         </svg>
       );
+    // 0b. Final Fantasy II — Wild Rose Rebellion Crimson Seal
+    case 'ff2':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('wildrose')} x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#881337" />
+              <stop offset="100%" stopColor="#350916" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="6"
+            y="6"
+            width="52"
+            height="52"
+            rx="10"
+            fill={`url(#${id('wildrose')})`}
+            stroke="#e6b85c"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="11"
+            y="11"
+            width="42"
+            height="42"
+            rx="6"
+            fill="none"
+            stroke="#f2d694"
+            strokeOpacity="0.55"
+            strokeWidth="1"
+          />
+          <path
+            d="M32 15 C37 19 40 25 36 31 C42 29 47 32 47 37 C47 43 41 47 35 44 C37 49 34 52 32 52 C30 52 27 49 29 44 C23 47 17 43 17 37 C17 32 22 29 28 31 C24 25 27 19 32 15 Z"
+            fill="#e11d48"
+            stroke="#fde68a"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <circle cx="32" cy="34" r="4.8" fill="#e6b85c" stroke="#fffbeb" strokeWidth="1" />
+        </svg>
+      );
     // 1. FFVII Remake — Emerald-Mako Meteor & Midgar 8-Sector Ring
     case 'ff7-remake':
       return (
