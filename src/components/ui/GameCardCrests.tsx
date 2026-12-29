@@ -21,6 +21,39 @@ export const GameCardCrest = memo(function GameCardCrest({
   const id = (name: string) => `gc-${slug}-${uid}-${name}`;
 
   switch (slug) {
+    // 0. Final Fantasy I — Cornelian Octagonal Bevel & Four Elemental Crystal Orbs
+    case 'ff1':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('cornelia')} x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#1d4ed8" />
+              <stop offset="100%" stopColor="#0f1d52" />
+            </linearGradient>
+          </defs>
+          <polygon
+            points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20"
+            fill={`url(#${id('cornelia')})`}
+            stroke="#f3c95b"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="22,11 42,11 53,22 53,42 42,53 22,53 11,42 11,22"
+            fill="none"
+            stroke="#c7d8ff"
+            strokeOpacity="0.65"
+            strokeWidth="1.1"
+          />
+          <line x1="32" y1="18" x2="32" y2="46" stroke="#f3c95b" strokeOpacity="0.55" strokeWidth="1.2" />
+          <line x1="18" y1="32" x2="46" y2="32" stroke="#f3c95b" strokeOpacity="0.55" strokeWidth="1.2" />
+          <circle cx="32" cy="18" r="6.5" fill="#34d399" stroke="#ecfdf5" strokeWidth="1.2" />
+          <circle cx="46" cy="32" r="6.5" fill="#f87171" stroke="#fef2f2" strokeWidth="1.2" />
+          <circle cx="32" cy="46" r="6.5" fill="#38bdf8" stroke="#f0f9ff" strokeWidth="1.2" />
+          <circle cx="18" cy="32" r="6.5" fill="#a7f3d0" stroke="#ecfdf5" strokeWidth="1.2" />
+          <polygon points="32,26 38,32 32,38 26,32" fill="#f3c95b" stroke="#fffbeb" strokeWidth="1" />
+        </svg>
+      );
     // 1. FFVII Remake — Emerald-Mako Meteor & Midgar 8-Sector Ring
     case 'ff7-remake':
       return (

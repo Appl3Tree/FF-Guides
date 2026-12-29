@@ -20,12 +20,12 @@ function createMemoryStorage(initialEntries = {}) {
 }
 
 describe('Guide catalog invariants', () => {
-  it('contains all 14 unique Final Fantasy guides with verified totals and URLs', () => {
-    assert.equal(GUIDES.length, 14);
+  it('contains all 15 unique Final Fantasy guides with verified totals and URLs', () => {
+    assert.equal(GUIDES.length, 15);
     const slugs = new Set(GUIDES.map((g) => g.slug));
     const repos = new Set(GUIDES.map((g) => g.repo));
-    assert.equal(slugs.size, 14);
-    assert.equal(repos.size, 14);
+    assert.equal(slugs.size, 15);
+    assert.equal(repos.size, 15);
 
     for (const guide of GUIDES) {
       assert.equal(guide.url, `https://appl3tree.github.io/${guide.repo}/`);
@@ -34,7 +34,7 @@ describe('Guide catalog invariants', () => {
       assert.ok(guide.localStorageKeys.length >= 1);
     }
 
-    assert.equal(TOTAL_SUITE_TRACKABLES, 9585);
+    assert.equal(TOTAL_SUITE_TRACKABLES, 9881);
   });
 });
 
@@ -344,6 +344,23 @@ describe('reconcileHubDisplay & percent clamping', () => {
         updatedAt: 5000,
       },
       'ff13-2',
+    );
+    assert.equal(parsed.checkedCount, 2);
+  });
+
+  it('excludes optional FF I spell-opt-* keys from core 296 True 100% count', () => {
+    const parsed = extractCheckedCount(
+      'v2-checked',
+      {
+        checked: {
+          'check-step-01': true,
+          'spell-white-1-cure': true,
+          'spell-opt-white-1-blink': true,
+          'spell-opt-black-8-kill': true,
+        },
+        updatedAt: 5000,
+      },
+      'ff1',
     );
     assert.equal(parsed.checkedCount, 2);
   });

@@ -1,4 +1,5 @@
 export type GuideSeries =
+  | 'Pixel Remaster'
   | 'FFVII Compilation'
   | 'Mainline'
   | 'FFXIII Trilogy'
@@ -8,6 +9,7 @@ export type GuideSeries =
 export type GuideSchemaType = 'v2-checked' | 'ff8' | 'ff9' | 'ffta' | 'ffta2';
 
 export type GuideSlug =
+  | 'ff1'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -43,6 +45,7 @@ export interface GuideCatalogEntry {
 }
 
 export const SERIES_ORDER: readonly GuideSeries[] = [
+  'Pixel Remaster',
   'FFVII Compilation',
   'Mainline',
   'FFXIII Trilogy',
@@ -51,6 +54,30 @@ export const SERIES_ORDER: readonly GuideSeries[] = [
 ];
 
 export const GUIDES: readonly GuideCatalogEntry[] = [
+  // Pixel Remaster Classics
+  {
+    slug: 'ff1',
+    repo: 'FFI-Guide',
+    title: 'Final Fantasy I',
+    subtitle: 'Four Crystals 100% Companion',
+    url: 'https://appl3tree.github.io/FFI-Guide/',
+    series: 'Pixel Remaster',
+    releaseYear: '1987 / 2021',
+    releaseSortYear: 1987,
+    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    highlights: [
+      '249 Chests · 128 Bestiary',
+      '64 Spells · 116 Items · Class Change',
+      '24 Trophies · Dawn of Souls Notes',
+    ],
+    totalTrackables: 296,
+    editionTag: 'Cornelia // PR',
+    accentClass: 'border-t-blue-700/90 dark:border-t-amber-300/85',
+    crestColorClass: 'text-blue-800 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff1Guide.state.v2'],
+  },
+
   // FFVII Compilation
   {
     slug: 'ff7-remake',

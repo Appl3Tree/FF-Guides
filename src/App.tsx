@@ -58,11 +58,12 @@ const STATUS_OPTIONS: readonly { value: StatusFilter; label: string }[] = [
 ];
 
 const SERIES_RANK: Record<GuideSeries, number> = {
-  'FFVII Compilation': 0,
-  Mainline: 1,
-  'FFXIII Trilogy': 2,
-  'Ivalice Tactics': 3,
-  'Spin-Offs': 4,
+  'Pixel Remaster': 0,
+  'FFVII Compilation': 1,
+  Mainline: 2,
+  'FFXIII Trilogy': 3,
+  'Ivalice Tactics': 4,
+  'Spin-Offs': 5,
 };
 
 function readAllLocalProgress(
@@ -453,6 +454,7 @@ export default function App() {
   const seriesCounts = useMemo(() => {
     const counts: Record<SeriesFilter, number> = {
       All: GUIDES.length,
+      'Pixel Remaster': 0,
       'FFVII Compilation': 0,
       Mainline: 0,
       'FFXIII Trilogy': 0,
@@ -573,7 +575,7 @@ export default function App() {
                   The Crystal Archive
                 </p>
                 <p className="font-mono text-[10.5px] tracking-[0.1em] text-[#5a6477] dark:text-slate-400">
-                  14 COMPENDIUMS · UNIFIED READ-ONLY SSO
+                  {GUIDES.length} COMPENDIUMS · UNIFIED READ-ONLY SSO
                 </p>
               </div>
             </div>
@@ -982,7 +984,7 @@ export default function App() {
                   No guides match your current filter
                 </p>
                 <p className="mt-1.5 text-sm text-[#5a6477] dark:text-slate-400">
-                  Clear the search query or switch series and completion filters to inspect all 14
+                  Clear the search query or switch series and completion filters to inspect all {GUIDES.length}
                   archives.
                 </p>
                 <button
@@ -994,7 +996,7 @@ export default function App() {
                   }}
                   className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#8c661c] px-5 py-2 text-xs font-semibold text-[#fffdf7] transition-colors hover:bg-[#755314] dark:bg-[#d4af5f] dark:text-[#070a12] dark:hover:bg-[#e2bf75]"
                 >
-                  Show All 14 Guides
+                  Show All {GUIDES.length} Guides
                 </button>
               </div>
             ) : (
@@ -1127,7 +1129,7 @@ export default function App() {
         <footer className="mt-12 border-t border-[#d7c8a6] pt-6 text-xs text-[#5a6477] dark:border-slate-800/90 dark:text-slate-400">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              The Crystal Archive · Strictly read-only progress aggregation across 14 Final Fantasy
+              The Crystal Archive · Strictly read-only progress aggregation across {GUIDES.length} Final Fantasy
               100% guides. Individual saves are never modified by this hub.
             </p>
             <a

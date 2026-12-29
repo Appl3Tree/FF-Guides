@@ -73,6 +73,9 @@ function isSafeProgressKey(key: string): boolean {
 }
 
 function isExcludedOptionalKey(slug: string | undefined, key: string): boolean {
+  if (slug === 'ff1') {
+    return key.startsWith('spell-opt-');
+  }
   if (slug === 'ff13-2') {
     return (
       key === 'ach-master-of-time' ||
