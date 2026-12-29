@@ -12,6 +12,7 @@ export type GuideSlug =
   | 'ff1'
   | 'ff2'
   | 'ff3'
+  | 'ff4'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -122,6 +123,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-sky-700 dark:text-sky-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff3Guide.state.v2'],
+  },
+  {
+    slug: 'ff4',
+    repo: 'FFIV-Guide',
+    title: 'Final Fantasy IV',
+    subtitle: 'Twin-Moon Paladin 100% Companion',
+    url: 'https://appl3tree.github.io/FFIV-Guide/',
+    series: 'Pixel Remaster',
+    releaseYear: '1991 / 2021',
+    releaseSortYear: 1991,
+    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    highlights: [
+      '342 Chests (38 Missable) · 54 Hidden',
+      '197 Bestiary · 243 Items · 69 Spells',
+      '12 Heroes · 39 3D Augments · 30 Trophies',
+    ],
+    totalTrackables: 438,
+    editionTag: 'Twin-Moon // PR',
+    accentClass: 'border-t-indigo-700/90 dark:border-t-violet-400/85',
+    crestColorClass: 'text-indigo-800 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff4Guide.state.v2'],
   },
 
   // FFVII Compilation
