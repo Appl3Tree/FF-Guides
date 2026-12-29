@@ -13,6 +13,7 @@ export type GuideSlug =
   | 'ff2'
   | 'ff3'
   | 'ff4'
+  | 'ff5'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -145,6 +146,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-indigo-800 dark:text-amber-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff4Guide.state.v2'],
+  },
+  {
+    slug: 'ff5',
+    repo: 'FFV-Guide',
+    title: 'Final Fantasy V',
+    subtitle: 'Wind Drake 100% Companion',
+    url: 'https://appl3tree.github.io/FFV-Guide/',
+    series: 'Pixel Remaster',
+    releaseYear: '1992 / 2021',
+    releaseSortYear: 1992,
+    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    highlights: [
+      '215 Chests (90 Missable) · 56 Hidden',
+      '302 Bestiary · 22 Jobs (12,813 ABP)',
+      '30 Blue Magic · 55 Mix · 4 Genji · 39 Trophies',
+    ],
+    totalTrackables: 599,
+    editionTag: 'Wind Drake // PR',
+    accentClass: 'border-t-emerald-700/90 dark:border-t-emerald-400/85',
+    crestColorClass: 'text-emerald-800 dark:text-emerald-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff5Guide.state.v2'],
   },
 
   // FFVII Compilation

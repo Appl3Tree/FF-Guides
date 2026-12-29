@@ -182,6 +182,41 @@ export const GameCardCrest = memo(function GameCardCrest({
           <rect x="24.5" y="34.5" width="15" height="3" rx="1.2" fill="#e2c675" stroke="#fffbeb" strokeWidth="0.8" />
         </svg>
       );
+    // 0e. Final Fantasy V — Wind Drake & Four-Crystal Prism Crest
+    case 'ff5':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('drakebg')} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0f4c46" />
+              <stop offset="100%" stopColor="#071f24" />
+            </linearGradient>
+            <linearGradient id={id('drakewing')} x1="14" y1="14" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#fef08a" />
+              <stop offset="50%" stopColor="#34d399" />
+              <stop offset="100%" stopColor="#0d9488" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="6"
+            y="6"
+            width="52"
+            height="52"
+            rx="10"
+            fill={`url(#${id('drakebg')})`}
+            stroke="#34d399"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M14 38 C17 21 26 15 32 23 C38 15 47 21 50 38 C43 33 38 35 32 47 C26 35 21 33 14 38 Z"
+            fill={`url(#${id('drakewing')})`}
+            stroke="#ecfdf5"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <polygon points="32,13 37,26 32,36 27,26" fill="#fef08a" stroke="#fffbeb" strokeWidth="1" />
+        </svg>
+      );
     // 1. FFVII Remake — Emerald-Mako Meteor & Midgar 8-Sector Ring
     case 'ff7-remake':
       return (
