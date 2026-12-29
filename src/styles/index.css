@@ -10,31 +10,274 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  /* ==========================================================================
+     LIGHT MODE — ALABASTER GRAND LIBRARY
+     ========================================================================== */
+  :root {
     color-scheme: light;
     scroll-behavior: smooth;
+
+    /* Grand Anthology Prelude Crystal & Celestial Astrolabe tokens (Light) */
+    --anthology-aura-core: #7dd3fc;
+    --anthology-aura-outer: #93c5fd;
+
+    --anthology-crystal-spec: #ffffff;
+    --anthology-crystal-bright: #bae6fd;
+    --anthology-crystal-mid: #60a5fa;
+    --anthology-crystal-deep: #3b82f6;
+    --anthology-crystal-abyss: #2563eb;
+    --anthology-crystal-edge: #0284c7;
+    --anthology-core-flare: #ffffff;
+
+    --anthology-gold-bright: #c59530;
+    --anthology-gold: #8c661c;
+    --anthology-gold-deep: #6b4b10;
+    --anthology-ring-subtle: rgba(140, 102, 28, 0.34);
+    --anthology-ring-mid: rgba(29, 78, 216, 0.42);
+
+    /* 14 Per-Game Miniature Emblem Crest Tokens (Light — jewel-toned WCAG contrast) */
+    /* 1. FFVII Remake */
+    --crest-remake-core: #ffffff;
+    --crest-remake-mako: #059669;
+    --crest-remake-cyan: #0284c7;
+    --crest-remake-deep: #065f46;
+    --crest-remake-ring: #0f766e;
+
+    /* 2. FFVII Rebirth */
+    --crest-rebirth-obsidian: #1f2937;
+    --crest-rebirth-chrome: #475569;
+    --crest-rebirth-crimson: #dc2626;
+    --crest-rebirth-crimson-deep: #991b1b;
+    --crest-rebirth-amber: #d97706;
+
+    /* 3. FFVII Ever Crisis */
+    --crest-ec-teal-bright: #0d9488;
+    --crest-ec-teal: #0f766e;
+    --crest-ec-violet: #6d28d9;
+    --crest-ec-amber: #d97706;
+    --crest-ec-plate: #fffdf7;
+
+    /* 4. FFVIII */
+    --crest-ff8-steel-bright: #cbd5e1;
+    --crest-ff8-steel: #64748b;
+    --crest-ff8-steel-deep: #1e293b;
+    --crest-ff8-crimson-bright: #dc2626;
+    --crest-ff8-crimson-deep: #991b1b;
+
+    /* 5. FFIX */
+    --crest-ff9-shine: #ffffff;
+    --crest-ff9-crystal-bright: #0284c7;
+    --crest-ff9-crystal: #1d4ed8;
+    --crest-ff9-crystal-deep: #1e3a8a;
+    --crest-ff9-brass-bright: #b8861f;
+    --crest-ff9-brass: #855c12;
+    --crest-ff9-terra: #dc2626;
+
+    /* 6. FFXIII */
+    --crest-ff13-pearl: #ffffff;
+    --crest-ff13-azure: #0284c7;
+    --crest-ff13-violet: #6d28d9;
+    --crest-ff13-line: #1d4ed8;
+
+    /* 7. FFXIII-2 */
+    --crest-ff132-light: #ffffff;
+    --crest-ff132-rose: #db2777;
+    --crest-ff132-magenta: #a21caf;
+    --crest-ff132-cyan: #0284c7;
+    --crest-ff132-chaos-deep: #3b0764;
+
+    /* 8. Lightning Returns: FFXIII */
+    --crest-lr-brass-bright: #b8861f;
+    --crest-lr-brass: #7c5812;
+    --crest-lr-crimson: #be123c;
+    --crest-lr-crimson-deep: #881337;
+
+    /* 9. FFXV */
+    --crest-ff15-astral: #1d4ed8;
+    --crest-ff15-gold: #9a6d18;
+    --crest-ff15-silver: #475569;
+    --crest-ff15-plate: #f8f4ea;
+
+    /* 10. FFXVI */
+    --crest-ff16-phoenix-tip: #f59e0b;
+    --crest-ff16-phoenix-gold: #d97706;
+    --crest-ff16-phoenix-ember: #c2410c;
+    --crest-ff16-ifrit-flare: #ea580c;
+    --crest-ff16-ifrit-crimson: #b91c1c;
+    --crest-ff16-ifrit-dark: #450a0a;
+    --crest-ff16-crystal-top: #e0f2fe;
+    --crest-ff16-crystal-deep: #0369a1;
+    --crest-ff16-ring: #8c661c;
+
+    /* 11. World of Final Fantasy */
+    --crest-woff-gold-bright: #d97706;
+    --crest-woff-gold: #9a6710;
+    --crest-woff-sky: #0284c7;
+    --crest-woff-rose: #e11d48;
+
+    /* 12. Final Fantasy Type-0 HD */
+    --crest-type0-vermilion: #c81e1e;
+    --crest-type0-ink: #171e2b;
+    --crest-type0-cog: rgba(140, 102, 28, 0.36);
+    --crest-type0-plate: #fffdf7;
+    --crest-type0-brass: #9a6d18;
+
+    /* 13. FFTA */
+    --crest-ffta-cobalt-bright: #1d4ed8;
+    --crest-ffta-cobalt-deep: #1e3a8a;
+    --crest-ffta-gold: #9a6d18;
+    --crest-ffta-page: #fdf8ec;
+
+    /* 14. FFTA2 */
+    --crest-ffta2-violet-bright: #6d28d9;
+    --crest-ffta2-violet-deep: #3b0764;
+    --crest-ffta2-gold-bright: #d97706;
+    --crest-ffta2-gold: #8c661c;
+    --crest-ffta2-crimson: #be123c;
   }
 
+  /* ==========================================================================
+     DARK MODE — NOCTURNAL CRYSTAL ARCHIVE
+     ========================================================================== */
   html.dark {
     color-scheme: dark;
+
+    /* Grand Anthology Prelude Crystal & Celestial Astrolabe tokens (Dark) */
+    --anthology-aura-core: #38bdf8;
+    --anthology-aura-outer: #3730a3;
+
+    --anthology-crystal-spec: #f0f9ff;
+    --anthology-crystal-bright: #7dd3fc;
+    --anthology-crystal-mid: #38bdf8;
+    --anthology-crystal-deep: #1d4ed8;
+    --anthology-crystal-abyss: #0c1738;
+    --anthology-crystal-edge: #bae6fd;
+    --anthology-core-flare: #ffffff;
+
+    --anthology-gold-bright: #f5dda0;
+    --anthology-gold: #d4af5f;
+    --anthology-gold-deep: #8c661c;
+    --anthology-ring-subtle: rgba(212, 175, 95, 0.28);
+    --anthology-ring-mid: rgba(125, 211, 252, 0.42);
+
+    /* 14 Per-Game Miniature Emblem Crest Tokens (Dark — luminous game-authentic) */
+    /* 1. FFVII Remake */
+    --crest-remake-core: #ffffff;
+    --crest-remake-mako: #10f0b4;
+    --crest-remake-cyan: #38bdf8;
+    --crest-remake-deep: #065f46;
+    --crest-remake-ring: #5eead4;
+
+    /* 2. FFVII Rebirth */
+    --crest-rebirth-obsidian: #0f172a;
+    --crest-rebirth-chrome: #cbd5e1;
+    --crest-rebirth-crimson: #f43f5e;
+    --crest-rebirth-crimson-deep: #9f1239;
+    --crest-rebirth-amber: #fbbf24;
+
+    /* 3. FFVII Ever Crisis */
+    --crest-ec-teal-bright: #2dd4bf;
+    --crest-ec-teal: #14b8a6;
+    --crest-ec-violet: #a78bfa;
+    --crest-ec-amber: #fbbf24;
+    --crest-ec-plate: #0a1020;
+
+    /* 4. FFVIII */
+    --crest-ff8-steel-bright: #f1f5f9;
+    --crest-ff8-steel: #94a3b8;
+    --crest-ff8-steel-deep: #1e293b;
+    --crest-ff8-crimson-bright: #fb7185;
+    --crest-ff8-crimson-deep: #be123c;
+
+    /* 5. FFIX */
+    --crest-ff9-shine: #ffffff;
+    --crest-ff9-crystal-bright: #7dd3fc;
+    --crest-ff9-crystal: #38bdf8;
+    --crest-ff9-crystal-deep: #1d4ed8;
+    --crest-ff9-brass-bright: #f5dda0;
+    --crest-ff9-brass: #d4af5f;
+    --crest-ff9-terra: #f87171;
+
+    /* 6. FFXIII */
+    --crest-ff13-pearl: #f8fafc;
+    --crest-ff13-azure: #38bdf8;
+    --crest-ff13-violet: #a78bfa;
+    --crest-ff13-line: #93c5fd;
+
+    /* 7. FFXIII-2 */
+    --crest-ff132-light: #ffffff;
+    --crest-ff132-rose: #f472b6;
+    --crest-ff132-magenta: #e879f9;
+    --crest-ff132-cyan: #38bdf8;
+    --crest-ff132-chaos-deep: #581c87;
+
+    /* 8. Lightning Returns: FFXIII */
+    --crest-lr-brass-bright: #f5dda0;
+    --crest-lr-brass: #d4af5f;
+    --crest-lr-crimson: #fb7185;
+    --crest-lr-crimson-deep: #be123c;
+
+    /* 9. FFXV */
+    --crest-ff15-astral: #7dd3fc;
+    --crest-ff15-gold: #e8c77a;
+    --crest-ff15-silver: #cbd5e1;
+    --crest-ff15-plate: #0a1020;
+
+    /* 10. FFXVI */
+    --crest-ff16-phoenix-tip: #fef08a;
+    --crest-ff16-phoenix-gold: #fbbf24;
+    --crest-ff16-phoenix-ember: #f97316;
+    --crest-ff16-ifrit-flare: #fb923c;
+    --crest-ff16-ifrit-crimson: #ef4444;
+    --crest-ff16-ifrit-dark: #7f1d1d;
+    --crest-ff16-crystal-top: #e0f2fe;
+    --crest-ff16-crystal-deep: #38bdf8;
+    --crest-ff16-ring: #d4af5f;
+
+    /* 11. World of Final Fantasy */
+    --crest-woff-gold-bright: #fde68a;
+    --crest-woff-gold: #f59e0b;
+    --crest-woff-sky: #38bdf8;
+    --crest-woff-rose: #fb7185;
+
+    /* 12. Final Fantasy Type-0 HD */
+    --crest-type0-vermilion: #ef4444;
+    --crest-type0-ink: #f8fafc;
+    --crest-type0-cog: rgba(212, 175, 95, 0.3);
+    --crest-type0-plate: #0b101d;
+    --crest-type0-brass: #e8c77a;
+
+    /* 13. FFTA */
+    --crest-ffta-cobalt-bright: #60a5fa;
+    --crest-ffta-cobalt-deep: #1e3a8a;
+    --crest-ffta-gold: #f3d280;
+    --crest-ffta-page: #18233e;
+
+    /* 14. FFTA2 */
+    --crest-ffta2-violet-bright: #c084fc;
+    --crest-ffta2-violet-deep: #4c1d95;
+    --crest-ffta2-gold-bright: #f5dda0;
+    --crest-ffta2-gold: #d4af5f;
+    --crest-ffta2-crimson: #f43f5e;
   }
 
   body {
     @apply min-h-screen font-sans antialiased;
-    background-color: #f6f2e8;
+    background-color: #f7f3e9;
     color: #171e2b;
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(180, 139, 62, 0.14), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 88% 12%, rgba(29, 78, 216, 0.06), transparent 65%);
+      radial-gradient(ellipse 78% 42% at 50% -4%, rgba(2, 132, 199, 0.12), transparent 68%),
+      radial-gradient(ellipse 62% 38% at 24% 8%, rgba(180, 139, 62, 0.15), transparent 65%),
+      radial-gradient(ellipse 50% 42% at 88% 82%, rgba(29, 78, 216, 0.06), transparent 70%);
   }
 
   html.dark body {
-    background-color: #070a12;
+    background-color: #050811;
     color: #f1ede4;
     background-image:
-      radial-gradient(ellipse 75% 42% at 50% -8%, rgba(56, 189, 248, 0.11), transparent 68%),
-      radial-gradient(ellipse 55% 38% at 12% 10%, rgba(212, 175, 95, 0.09), transparent 65%),
-      radial-gradient(ellipse 50% 45% at 90% 85%, rgba(99, 102, 241, 0.08), transparent 70%);
+      radial-gradient(ellipse 76% 40% at 44% -4%, rgba(56, 189, 248, 0.15), transparent 68%),
+      radial-gradient(ellipse 58% 36% at 18% 12%, rgba(212, 175, 95, 0.1), transparent 64%),
+      radial-gradient(ellipse 54% 46% at 88% 84%, rgba(79, 70, 229, 0.1), transparent 72%);
   }
 
   :focus-visible {
@@ -45,6 +288,154 @@
   html.dark :focus-visible {
     outline-color: #d4af5f;
   }
+}
+
+/* ==========================================================================
+   OPEN, BORDERLESS GRAND ANTHOLOGY MAIN-MENU TITLE LOCKUP
+   ========================================================================== */
+.anthology-artwork-wrap {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+}
+
+.anthology-artwork-svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 215px;
+  opacity: 0.96;
+}
+
+.anthology-wordmark-overlay {
+  grid-area: 1 / 1;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem 0.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .anthology-wordmark-overlay {
+    padding: 1.25rem 2rem 0.75rem 6.5rem;
+    text-align: center;
+  }
+}
+
+.anthology-kicker {
+  color: #7c5612;
+  text-shadow:
+    0 0 14px rgba(247, 243, 233, 0.98),
+    0 0 6px rgba(247, 243, 233, 1);
+}
+
+html.dark .anthology-kicker {
+  color: #e6c57a;
+  text-shadow:
+    0 1px 12px rgba(5, 8, 17, 0.95),
+    0 0 8px rgba(5, 8, 17, 0.95);
+}
+
+.anthology-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.7rem, 5.4vw, 3.65rem);
+  line-height: 1.06;
+  letter-spacing: clamp(0.11em, 1.3vw, 0.24em);
+  padding-left: clamp(0.11em, 1.3vw, 0.24em);
+  color: #0f172a;
+  text-shadow:
+    0 0 24px rgba(247, 243, 233, 1),
+    0 0 12px rgba(247, 243, 233, 1),
+    0 0 4px rgba(255, 255, 255, 0.98),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .anthology-title {
+  color: #faf6ec;
+  text-shadow:
+    0 2px 22px rgba(5, 8, 17, 0.98),
+    0 0 10px rgba(5, 8, 17, 0.96),
+    0 0 32px rgba(56, 189, 248, 0.28);
+}
+
+/* Iconic Final Fantasy Tapered Horizontal Blade-Rule below Wordmark */
+.anthology-blade-rule {
+  margin: 0.65rem auto 0.65rem;
+  display: flex;
+  max-width: 34rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.anthology-blade-line {
+  flex: 1 1 0%;
+  height: 2px;
+}
+
+.anthology-blade-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(140, 102, 28, 0.55) 24%, #1d4ed8 100%);
+}
+
+.anthology-blade-line-right {
+  background: linear-gradient(90deg, #1d4ed8 0%, rgba(140, 102, 28, 0.55) 76%, transparent 100%);
+}
+
+html.dark .anthology-blade-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 95, 0.5) 22%, #7dd3fc 100%);
+}
+
+html.dark .anthology-blade-line-right {
+  background: linear-gradient(90deg, #7dd3fc 0%, rgba(212, 175, 95, 0.5) 78%, transparent 100%);
+}
+
+.anthology-blade-diamond {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  border: 1.5px solid #1d4ed8;
+  background-color: #d4af5f;
+  box-shadow: 0 0 8px rgba(29, 78, 216, 0.35);
+}
+
+html.dark .anthology-blade-diamond {
+  border-color: #e0f2fe;
+  background-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.72);
+}
+
+.anthology-subtitle {
+  font-size: clamp(0.76rem, 1.55vw, 1.05rem);
+  letter-spacing: clamp(0.16em, 0.9vw, 0.32em);
+  padding-left: clamp(0.16em, 0.9vw, 0.32em);
+  color: #0f2557;
+  text-shadow:
+    0 0 20px rgba(247, 243, 233, 1),
+    0 0 10px rgba(247, 243, 233, 1),
+    0 0 4px rgba(255, 255, 255, 1),
+    0 1px 2px rgba(247, 243, 233, 1);
+}
+
+html.dark .anthology-subtitle {
+  color: #bae6fd;
+  text-shadow:
+    0 1px 14px rgba(5, 8, 17, 0.98),
+    0 0 8px rgba(5, 8, 17, 0.96);
+}
+
+.anthology-caption {
+  color: #334155;
+  text-shadow:
+    0 0 14px rgba(247, 243, 233, 0.98),
+    0 0 6px rgba(247, 243, 233, 1);
+}
+
+html.dark .anthology-caption {
+  color: #cbd5e1;
+  text-shadow:
+    0 1px 12px rgba(5, 8, 17, 0.98),
+    0 0 6px rgba(5, 8, 17, 0.96);
 }
 
 /* Engraved archival hairline ornament */
@@ -62,9 +453,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(140, 102, 28, 0.45) 35%,
-    rgba(140, 102, 28, 0.65) 50%,
-    rgba(140, 102, 28, 0.45) 65%,
+    rgba(140, 102, 28, 0.42) 32%,
+    rgba(29, 78, 216, 0.52) 50%,
+    rgba(140, 102, 28, 0.42) 68%,
     transparent
   );
 }
@@ -74,9 +465,9 @@ html.dark .archive-ornament-rule::after {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(212, 175, 95, 0.35) 35%,
-    rgba(212, 175, 95, 0.65) 50%,
-    rgba(212, 175, 95, 0.35) 65%,
+    rgba(212, 175, 95, 0.34) 32%,
+    rgba(125, 211, 252, 0.58) 50%,
+    rgba(212, 175, 95, 0.34) 68%,
     transparent
   );
 }
@@ -109,21 +500,21 @@ html.dark .archive-progress::-webkit-progress-bar {
 
 .archive-progress::-webkit-progress-value {
   border-radius: 9999px;
-  background: linear-gradient(90deg, #9a7122 0%, #2563eb 100%);
+  background: linear-gradient(90deg, var(--game-accent-1, #9a7122) 0%, var(--game-accent-2, #2563eb) 100%);
   transition: width 180ms ease;
-}
-
-html.dark .archive-progress::-webkit-progress-value {
-  background: linear-gradient(90deg, #d4af5f 0%, #38bdf8 100%);
 }
 
 .archive-progress::-moz-progress-bar {
   border-radius: 9999px;
-  background: linear-gradient(90deg, #9a7122 0%, #2563eb 100%);
+  background: linear-gradient(90deg, var(--game-accent-1, #9a7122) 0%, var(--game-accent-2, #2563eb) 100%);
+}
+
+html.dark .archive-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--game-accent-1, #d4af5f) 0%, var(--game-accent-2, #38bdf8) 100%);
 }
 
 html.dark .archive-progress::-moz-progress-bar {
-  background: linear-gradient(90deg, #d4af5f 0%, #38bdf8 100%);
+  background: linear-gradient(90deg, var(--game-accent-1, #d4af5f) 0%, var(--game-accent-2, #38bdf8) 100%);
 }
 
 .archive-progress-complete::-webkit-progress-value {
@@ -144,7 +535,7 @@ html.dark .archive-progress-complete::-moz-progress-bar {
 
 /* Native <dialog> backdrop styling */
 .archive-dialog::backdrop {
-  background-color: rgba(7, 10, 18, 0.72);
+  background-color: rgba(5, 8, 17, 0.76);
   backdrop-filter: blur(4px);
 }
 
@@ -152,35 +543,470 @@ html.dark .archive-progress-complete::-moz-progress-bar {
   display: none;
 }
 
+/* ==========================================================================
+   BESPOKE PER-GAME HUB CARD CHROME & TITLE-SCREEN ACCENT FRAMING
+   ========================================================================== */
 @layer components {
-  /* Subtle archival vault card framing — border-top-color is owned by each game's accentClass */
   .archive-card {
-    border-radius: 1rem;
-    border-width: 1px;
-    border-top-width: 3px;
-    border-inline-color: #ddd1b6;
-    border-bottom-color: #ddd1b6;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.95rem;
+    border: 1px solid #d9cca9;
     background-color: #fffdf7;
-    box-shadow: 0 10px 26px -18px rgba(23, 30, 43, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 10px 26px -18px rgba(23, 30, 43, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
     transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
   }
 
+  /* Game-specific dual-tone title-screen accent bar along the top edge */
+  .archive-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--game-accent-1, #8c661c) 0%, var(--game-accent-2, #2563eb) 100%);
+  }
+
+  /* Subtle top-left game-world atmosphere wash behind the crest */
+  .archive-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11rem;
+    height: 7.5rem;
+    pointer-events: none;
+    background: radial-gradient(circle at 18% 18%, var(--game-wash, rgba(140, 102, 28, 0.08)), transparent 72%);
+  }
+
+  .archive-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
   .archive-card:hover {
-    border-inline-color: #b48b3e;
-    border-bottom-color: #b48b3e;
-    box-shadow: 0 16px 32px -18px rgba(23, 30, 43, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border-color: var(--game-accent-1, #b48b3e);
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 34px -18px rgba(23, 30, 43, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
   .dark .archive-card {
-    border-inline-color: rgba(148, 163, 184, 0.16);
-    border-bottom-color: rgba(148, 163, 184, 0.16);
-    background-color: #0e1422;
-    box-shadow: 0 16px 38px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(212, 175, 95, 0.12);
+    border-color: rgba(148, 163, 184, 0.17);
+    background-color: #0c1322;
+    box-shadow:
+      0 16px 38px -20px rgba(0, 0, 0, 0.84),
+      inset 0 1px 0 rgba(212, 175, 95, 0.1);
   }
 
   .dark .archive-card:hover {
-    border-inline-color: rgba(212, 175, 95, 0.48);
-    border-bottom-color: rgba(212, 175, 95, 0.48);
-    box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(212, 175, 95, 0.22);
+    border-color: var(--game-accent-1, rgba(212, 175, 95, 0.65));
+    box-shadow:
+      0 22px 46px -20px rgba(0, 0, 0, 0.94),
+      0 0 0 1px var(--game-hover-ring, rgba(212, 175, 95, 0.2)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
+
+  /* Crest medallion frame — themed per game */
+  .game-crest-medallion {
+    display: flex;
+    height: 3.75rem;
+    width: 3.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--game-medallion-radius, 0.85rem);
+    border: 1.25px solid var(--game-medallion-border, #d8caaa);
+    background: var(--game-medallion-bg, #f7f3e8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .dark .game-crest-medallion {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 6px 16px -8px rgba(0, 0, 0, 0.8);
+  }
+
+  .game-crest-medallion-sm {
+    display: flex;
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--game-medallion-radius, 0.75rem);
+    border: 1.25px solid var(--game-medallion-border, #d8caaa);
+    background: var(--game-medallion-bg, #f7f3e8);
+  }
+
+  /* Per-game title-screen edition badge */
+  .game-edition-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    border-radius: var(--game-badge-radius, 0.375rem);
+    border: 1px solid var(--game-badge-border, #d8caaa);
+    background-color: var(--game-badge-bg, #f4eee0);
+    color: var(--game-badge-text, #6e4f12);
+    padding: 0.14rem 0.5rem;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .game-edition-dot {
+    width: 0.35rem;
+    height: 0.35rem;
+    flex-shrink: 0;
+    transform: rotate(45deg);
+    background-color: var(--game-accent-1, #8c661c);
+  }
+}
+
+/* ==========================================================================
+   14 AUTHENTIC PER-GAME CARD ACCENT DEFINITIONS (LIGHT + DARK)
+   ========================================================================== */
+
+/* 1. FFVII Remake — Midgar Mako Emerald & Shinra Cyan (chamfered tactical HUD) */
+[data-game='ff7-remake'] {
+  --game-accent-1: #059669;
+  --game-accent-2: #0284c7;
+  --game-wash: rgba(5, 150, 105, 0.11);
+  --game-hover-ring: rgba(16, 240, 180, 0.28);
+  --game-medallion-radius: 0.35rem;
+  --game-badge-radius: 0.18rem;
+  --game-medallion-bg: linear-gradient(145deg, #ecfdf5 0%, #f0f9ff 100%);
+  --game-medallion-border: rgba(5, 150, 105, 0.42);
+  --game-badge-bg: #ecfdf5;
+  --game-badge-border: rgba(5, 150, 105, 0.38);
+  --game-badge-text: #065f46;
+}
+html.dark [data-game='ff7-remake'] {
+  --game-accent-1: #10f0b4;
+  --game-accent-2: #38bdf8;
+  --game-wash: rgba(16, 240, 180, 0.13);
+  --game-medallion-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.48) 0%, rgba(10, 18, 36, 0.92) 100%);
+  --game-medallion-border: rgba(16, 240, 180, 0.42);
+  --game-badge-bg: rgba(6, 78, 59, 0.42);
+  --game-badge-border: rgba(16, 240, 180, 0.38);
+  --game-badge-text: #6ee7b7;
+}
+
+/* 2. FFVII Rebirth — Crimson-Amber & Obsidian Twin-Flame Meteor */
+[data-game='ff7-rebirth'] {
+  --game-accent-1: #be123c;
+  --game-accent-2: #d97706;
+  --game-wash: rgba(220, 38, 38, 0.1);
+  --game-hover-ring: rgba(251, 191, 36, 0.28);
+  --game-medallion-bg: linear-gradient(145deg, #fff1f2 0%, #fffbeb 100%);
+  --game-medallion-border: rgba(190, 18, 60, 0.38);
+  --game-badge-bg: #fff1f2;
+  --game-badge-border: rgba(190, 18, 60, 0.36);
+  --game-badge-text: #9f1239;
+}
+html.dark [data-game='ff7-rebirth'] {
+  --game-accent-1: #f43f5e;
+  --game-accent-2: #fbbf24;
+  --game-wash: rgba(244, 63, 94, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(136, 19, 55, 0.42) 0%, rgba(15, 23, 42, 0.92) 100%);
+  --game-medallion-border: rgba(251, 191, 36, 0.42);
+  --game-badge-bg: rgba(136, 19, 55, 0.42);
+  --game-badge-border: rgba(251, 113, 133, 0.4);
+  --game-badge-text: #fcd34d;
+}
+
+/* 3. FFVII Ever Crisis — Fractured Mako-Crystal Teal & Holocron Amber */
+[data-game='ff7-ever-crisis'] {
+  --game-accent-1: #0f766e;
+  --game-accent-2: #d97706;
+  --game-wash: rgba(13, 148, 136, 0.11);
+  --game-hover-ring: rgba(45, 212, 191, 0.26);
+  --game-medallion-radius: 0.35rem;
+  --game-badge-radius: 0.18rem;
+  --game-medallion-bg: linear-gradient(145deg, #f0fdfa 0%, #fffbeb 100%);
+  --game-medallion-border: rgba(15, 118, 110, 0.42);
+  --game-badge-bg: #f0fdfa;
+  --game-badge-border: rgba(15, 118, 110, 0.38);
+  --game-badge-text: #115e59;
+}
+html.dark [data-game='ff7-ever-crisis'] {
+  --game-accent-1: #2dd4bf;
+  --game-accent-2: #fbbf24;
+  --game-wash: rgba(45, 212, 191, 0.13);
+  --game-medallion-bg: linear-gradient(145deg, rgba(17, 94, 89, 0.46) 0%, rgba(12, 18, 34, 0.92) 100%);
+  --game-medallion-border: rgba(45, 212, 191, 0.42);
+  --game-badge-bg: rgba(17, 94, 89, 0.42);
+  --game-badge-border: rgba(45, 212, 191, 0.38);
+  --game-badge-text: #5eead4;
+}
+
+/* 4. FFVIII — Balamb Steel-Silver & Crimson Griever */
+[data-game='ff8'] {
+  --game-accent-1: #b91c1c;
+  --game-accent-2: #475569;
+  --game-wash: rgba(185, 28, 28, 0.09);
+  --game-hover-ring: rgba(251, 113, 133, 0.28);
+  --game-medallion-radius: 0.3rem;
+  --game-badge-radius: 0.18rem;
+  --game-medallion-bg: linear-gradient(145deg, #f1f5f9 0%, #fef2f2 100%);
+  --game-medallion-border: rgba(100, 116, 139, 0.5);
+  --game-badge-bg: #fef2f2;
+  --game-badge-border: rgba(185, 28, 28, 0.36);
+  --game-badge-text: #991b1b;
+}
+html.dark [data-game='ff8'] {
+  --game-accent-1: #fb7185;
+  --game-accent-2: #cbd5e1;
+  --game-wash: rgba(251, 113, 133, 0.12);
+  --game-medallion-bg: linear-gradient(145deg, rgba(51, 65, 85, 0.5) 0%, rgba(12, 18, 34, 0.94) 100%);
+  --game-medallion-border: rgba(203, 213, 225, 0.38);
+  --game-badge-bg: rgba(136, 19, 55, 0.38);
+  --game-badge-border: rgba(251, 113, 133, 0.38);
+  --game-badge-text: #fecdd3;
+}
+
+/* 5. FFIX — Classic Cobalt Crystal & Alexandria Antique Brass */
+[data-game='ff9'] {
+  --game-accent-1: #0369a1;
+  --game-accent-2: #b4821f;
+  --game-wash: rgba(3, 105, 161, 0.1);
+  --game-hover-ring: rgba(56, 189, 248, 0.28);
+  --game-medallion-bg: linear-gradient(145deg, #f0f9ff 0%, #fdf8eb 100%);
+  --game-medallion-border: rgba(3, 105, 161, 0.4);
+  --game-badge-bg: #f0f9ff;
+  --game-badge-border: rgba(3, 105, 161, 0.38);
+  --game-badge-text: #075985;
+}
+html.dark [data-game='ff9'] {
+  --game-accent-1: #38bdf8;
+  --game-accent-2: #e6c57a;
+  --game-wash: rgba(56, 189, 248, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(12, 74, 110, 0.52) 0%, rgba(12, 18, 34, 0.92) 100%);
+  --game-medallion-border: rgba(125, 211, 252, 0.42);
+  --game-badge-bg: rgba(12, 74, 110, 0.42);
+  --game-badge-border: rgba(125, 211, 252, 0.38);
+  --game-badge-text: #bae6fd;
+}
+
+/* 6. FFXIII — Cocoon Ice-Azure Crystal & Pearl Violet (chamfered ATB glass) */
+[data-game='ff13'] {
+  --game-accent-1: #1d4ed8;
+  --game-accent-2: #7c3aed;
+  --game-wash: rgba(29, 78, 216, 0.1);
+  --game-hover-ring: rgba(147, 197, 253, 0.3);
+  --game-medallion-radius: 0.3rem;
+  --game-badge-radius: 0.15rem;
+  --game-medallion-bg: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 100%);
+  --game-medallion-border: rgba(29, 78, 216, 0.38);
+  --game-badge-bg: #eff6ff;
+  --game-badge-border: rgba(29, 78, 216, 0.36);
+  --game-badge-text: #1e40af;
+}
+html.dark [data-game='ff13'] {
+  --game-accent-1: #7dd3fc;
+  --game-accent-2: #a78bfa;
+  --game-wash: rgba(125, 211, 252, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(30, 58, 138, 0.48) 0%, rgba(12, 18, 34, 0.92) 100%);
+  --game-medallion-border: rgba(147, 197, 253, 0.45);
+  --game-badge-bg: rgba(30, 58, 138, 0.42);
+  --game-badge-border: rgba(147, 197, 253, 0.4);
+  --game-badge-text: #dbeafe;
+}
+
+/* 7. FFXIII-2 — Historia Crux Magenta & Temporal Cyan */
+[data-game='ff13-2'] {
+  --game-accent-1: #a21caf;
+  --game-accent-2: #0284c7;
+  --game-wash: rgba(162, 28, 175, 0.1);
+  --game-hover-ring: rgba(232, 121, 249, 0.28);
+  --game-medallion-bg: linear-gradient(145deg, #fdf4ff 0%, #f0f9ff 100%);
+  --game-medallion-border: rgba(162, 28, 175, 0.38);
+  --game-badge-bg: #fdf4ff;
+  --game-badge-border: rgba(162, 28, 175, 0.36);
+  --game-badge-text: #86198f;
+}
+html.dark [data-game='ff13-2'] {
+  --game-accent-1: #e879f9;
+  --game-accent-2: #38bdf8;
+  --game-wash: rgba(232, 121, 249, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(112, 26, 117, 0.46) 0%, rgba(12, 18, 34, 0.92) 100%);
+  --game-medallion-border: rgba(232, 121, 249, 0.42);
+  --game-badge-bg: rgba(112, 26, 117, 0.42);
+  --game-badge-border: rgba(232, 121, 249, 0.38);
+  --game-badge-text: #f5d0fe;
+}
+
+/* 8. Lightning Returns: FFXIII — Burnished Antique Brass & Gothic Crimson */
+[data-game='ff13-lr'] {
+  --game-accent-1: #9f1239;
+  --game-accent-2: #b4821f;
+  --game-wash: rgba(159, 18, 57, 0.1);
+  --game-hover-ring: rgba(251, 113, 133, 0.28);
+  --game-medallion-radius: 0.35rem;
+  --game-badge-radius: 0.2rem;
+  --game-medallion-bg: linear-gradient(145deg, #fff1f2 0%, #fef9e7 100%);
+  --game-medallion-border: rgba(159, 18, 57, 0.4);
+  --game-badge-bg: #fff1f2;
+  --game-badge-border: rgba(159, 18, 57, 0.38);
+  --game-badge-text: #881337;
+}
+html.dark [data-game='ff13-lr'] {
+  --game-accent-1: #fb7185;
+  --game-accent-2: #e6c57a;
+  --game-wash: rgba(244, 63, 94, 0.13);
+  --game-medallion-bg: linear-gradient(145deg, rgba(136, 19, 55, 0.45) 0%, rgba(15, 18, 30, 0.94) 100%);
+  --game-medallion-border: rgba(212, 175, 95, 0.45);
+  --game-badge-bg: rgba(136, 19, 55, 0.42);
+  --game-badge-border: rgba(251, 113, 133, 0.38);
+  --game-badge-text: #fecdd3;
+}
+
+/* 9. FFXV — Nocturnal Lucis Indigo, Astral Silver & Royal Gold */
+[data-game='ff15'] {
+  --game-accent-1: #3730a3;
+  --game-accent-2: #9a6d18;
+  --game-wash: rgba(55, 48, 163, 0.1);
+  --game-hover-ring: rgba(129, 140, 248, 0.28);
+  --game-medallion-radius: 0.4rem;
+  --game-medallion-bg: linear-gradient(145deg, #eef2ff 0%, #f8f4ea 100%);
+  --game-medallion-border: rgba(55, 48, 163, 0.38);
+  --game-badge-bg: #eef2ff;
+  --game-badge-border: rgba(55, 48, 163, 0.36);
+  --game-badge-text: #312e81;
+}
+html.dark [data-game='ff15'] {
+  --game-accent-1: #818cf8;
+  --game-accent-2: #e8c77a;
+  --game-wash: rgba(129, 140, 248, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(49, 46, 129, 0.48) 0%, rgba(10, 16, 32, 0.94) 100%);
+  --game-medallion-border: rgba(129, 140, 248, 0.44);
+  --game-badge-bg: rgba(49, 46, 129, 0.44);
+  --game-badge-border: rgba(129, 140, 248, 0.38);
+  --game-badge-text: #c7d2fe;
+}
+
+/* 10. FFXVI — Valisthea Phoenix Ember-Gold & Ifrit Volcanic Crimson */
+[data-game='ff16'] {
+  --game-accent-1: #c2410c;
+  --game-accent-2: #b91c1c;
+  --game-wash: rgba(194, 65, 12, 0.11);
+  --game-hover-ring: rgba(251, 146, 60, 0.28);
+  --game-medallion-radius: 0.25rem;
+  --game-badge-radius: 0.18rem;
+  --game-medallion-bg: linear-gradient(145deg, #fff7ed 0%, #fef2f2 100%);
+  --game-medallion-border: rgba(194, 65, 12, 0.42);
+  --game-badge-bg: #fff7ed;
+  --game-badge-border: rgba(194, 65, 12, 0.38);
+  --game-badge-text: #9a3412;
+}
+html.dark [data-game='ff16'] {
+  --game-accent-1: #fb923c;
+  --game-accent-2: #ef4444;
+  --game-wash: rgba(251, 146, 60, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(124, 45, 18, 0.48) 0%, rgba(16, 14, 24, 0.94) 100%);
+  --game-medallion-border: rgba(251, 146, 60, 0.44);
+  --game-badge-bg: rgba(124, 45, 18, 0.44);
+  --game-badge-border: rgba(251, 146, 60, 0.4);
+  --game-badge-text: #fed7aa;
+}
+
+/* 11. World of Final Fantasy — Grymoire Storybook Sky, Gold & Coral */
+[data-game='woff'] {
+  --game-accent-1: #0284c7;
+  --game-accent-2: #e11d48;
+  --game-wash: rgba(2, 132, 199, 0.1);
+  --game-hover-ring: rgba(251, 191, 36, 0.28);
+  --game-medallion-radius: 1.1rem;
+  --game-badge-radius: 9999px;
+  --game-medallion-bg: linear-gradient(145deg, #f0f9ff 0%, #fff1f2 100%);
+  --game-medallion-border: rgba(217, 119, 6, 0.45);
+  --game-badge-bg: #fffbeb;
+  --game-badge-border: rgba(217, 119, 6, 0.42);
+  --game-badge-text: #92400e;
+}
+html.dark [data-game='woff'] {
+  --game-accent-1: #38bdf8;
+  --game-accent-2: #fbbf24;
+  --game-wash: rgba(251, 191, 36, 0.12);
+  --game-medallion-bg: linear-gradient(145deg, rgba(12, 74, 110, 0.44) 0%, rgba(76, 29, 149, 0.34) 100%);
+  --game-medallion-border: rgba(251, 191, 36, 0.46);
+  --game-badge-bg: rgba(120, 53, 15, 0.4);
+  --game-badge-border: rgba(251, 191, 36, 0.42);
+  --game-badge-text: #fde68a;
+}
+
+/* 12. Final Fantasy Type-0 HD — Stark 0px Orience Vermilion Dossier */
+[data-game='ff-type-0'] {
+  --game-accent-1: #c81e1e;
+  --game-accent-2: #171e2b;
+  --game-wash: rgba(200, 30, 30, 0.1);
+  --game-hover-ring: rgba(239, 68, 68, 0.3);
+  --game-medallion-radius: 0.12rem;
+  --game-badge-radius: 0.1rem;
+  --game-medallion-bg: #fffdf7;
+  --game-medallion-border: rgba(200, 30, 30, 0.55);
+  --game-badge-bg: #fef2f2;
+  --game-badge-border: rgba(200, 30, 30, 0.45);
+  --game-badge-text: #991b1b;
+}
+html.dark [data-game='ff-type-0'] {
+  --game-accent-1: #ef4444;
+  --game-accent-2: #d4af5f;
+  --game-wash: rgba(239, 68, 68, 0.14);
+  --game-medallion-bg: #0b101d;
+  --game-medallion-border: rgba(239, 68, 68, 0.52);
+  --game-badge-bg: rgba(127, 29, 29, 0.48);
+  --game-badge-border: rgba(239, 68, 68, 0.45);
+  --game-badge-text: #fecaca;
+}
+
+/* 13. FFTA — St. Ivalice Royal Cobalt & Judge Gold */
+[data-game='ffta'] {
+  --game-accent-1: #1d4ed8;
+  --game-accent-2: #b4821f;
+  --game-wash: rgba(29, 78, 216, 0.1);
+  --game-hover-ring: rgba(243, 210, 128, 0.28);
+  --game-medallion-bg: linear-gradient(145deg, #eff6ff 0%, #fef9e7 100%);
+  --game-medallion-border: rgba(180, 130, 31, 0.52);
+  --game-badge-bg: #eff6ff;
+  --game-badge-border: rgba(29, 78, 216, 0.38);
+  --game-badge-text: #1e40af;
+}
+html.dark [data-game='ffta'] {
+  --game-accent-1: #60a5fa;
+  --game-accent-2: #f3d280;
+  --game-wash: rgba(96, 165, 250, 0.13);
+  --game-medallion-bg: linear-gradient(145deg, rgba(30, 58, 138, 0.48) 0%, rgba(16, 22, 38, 0.94) 100%);
+  --game-medallion-border: rgba(243, 210, 128, 0.46);
+  --game-badge-bg: rgba(30, 58, 138, 0.44);
+  --game-badge-border: rgba(243, 210, 128, 0.42);
+  --game-badge-text: #fde68a;
+}
+
+/* 14. FFTA2 — Grimoire of the Rift Violet, Gold & Crimson Seal */
+[data-game='ffta2'] {
+  --game-accent-1: #6d28d9;
+  --game-accent-2: #be123c;
+  --game-wash: rgba(109, 40, 217, 0.1);
+  --game-hover-ring: rgba(192, 132, 252, 0.28);
+  --game-medallion-bg: linear-gradient(145deg, #f5f3ff 0%, #fff1f2 100%);
+  --game-medallion-border: rgba(109, 40, 217, 0.42);
+  --game-badge-bg: #f5f3ff;
+  --game-badge-border: rgba(109, 40, 217, 0.38);
+  --game-badge-text: #5b21b6;
+}
+html.dark [data-game='ffta2'] {
+  --game-accent-1: #c084fc;
+  --game-accent-2: #f43f5e;
+  --game-wash: rgba(192, 132, 252, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(76, 29, 149, 0.48) 0%, rgba(15, 18, 34, 0.94) 100%);
+  --game-medallion-border: rgba(192, 132, 252, 0.44);
+  --game-badge-bg: rgba(76, 29, 149, 0.44);
+  --game-badge-border: rgba(192, 132, 252, 0.4);
+  --game-badge-text: #e9d5ff;
 }

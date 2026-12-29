@@ -34,7 +34,8 @@ import {
   type ParsedGuideProgress,
   type ReconciledGuideProgress,
 } from './lib/progressReaders';
-import { CrystalArchiveEmblem, GameCrest } from './components/GameCrests';
+import { AnthologyEmblem, AnthologySealMark, FfMenuCursor } from './components/ui/AnthologyEmblem';
+import { GameCardCrest } from './components/ui/GameCardCrests';
 import { AuthModal } from './components/AuthModal';
 
 type SeriesFilter = 'All' | GuideSeries;
@@ -471,43 +472,39 @@ export default function App() {
         Skip to guide catalog
       </a>
 
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-        {/* Regal Crystal Archive Header */}
-        <header className="relative overflow-hidden rounded-2xl border border-[#d7c8a6] bg-[#fffdf7]/95 px-5 py-6 shadow-parchment dark:border-[#d4af5f]/30 dark:bg-[#0e1422]/95 dark:shadow-vault sm:px-7 sm:py-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#c7b58d] bg-[#f6f2e8] text-[#8c661c] dark:border-[#d4af5f]/40 dark:bg-[#0a0f1c] dark:text-[#d4af5f]">
-                <CrystalArchiveEmblem className="h-10 w-10" />
-              </div>
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6 lg:px-8 lg:pt-5">
+        {/* Open, Borderless Grand Anthology Title-Screen Header */}
+        <header className="relative">
+          {/* Top Archival Command Rail */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d7c8a6]/80 pb-3.5 dark:border-[#d4af5f]/20">
+            <div className="flex items-center gap-2.5">
+              <AnthologySealMark className="h-9 w-9 shrink-0" />
               <div className="min-w-0">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#8c661c] dark:text-[#d4af5f]">
-                  Final Fantasy 100% Perfect Game Suite
-                </p>
-                <h1 className="mt-1 font-display text-2xl font-bold tracking-wide text-[#171e2b] dark:text-[#f5efe2] sm:text-3xl lg:text-4xl">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#171e2b] dark:text-[#f5efe2]">
                   The Crystal Archive
-                </h1>
-                <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#434e61] dark:text-[#a9b4c8]">
-                  Fourteen 100% completionist guides with live cross-game progress tracking and single sign-on cloud sync.
+                </p>
+                <p className="font-mono text-[10.5px] tracking-[0.1em] text-[#5a6477] dark:text-slate-400">
+                  14 COMPENDIUMS · UNIFIED READ-ONLY SSO
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to light parchment theme' : 'Switch to dark crystal vault theme'}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c7b58d] bg-[#f6f2e8] px-3.5 py-2 text-xs font-semibold text-[#171e2b] transition-colors hover:border-[#8c661c] hover:bg-[#efe8d8] dark:border-slate-700/90 dark:bg-[#0a0f1c] dark:text-slate-200 dark:hover:border-[#d4af5f]/60 dark:hover:text-white"
+                aria-label={theme === 'dark' ? 'Switch to Alabaster Grand Library light theme' : 'Switch to Nocturnal Crystal Archive dark theme'}
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c7b58d] bg-[#fffdf7]/90 px-3.5 py-2 text-xs font-semibold text-[#171e2b] transition-colors hover:border-[#8c661c] hover:bg-[#efe8d8] dark:border-slate-700/90 dark:bg-[#0c1322]/90 dark:text-slate-200 dark:hover:border-[#d4af5f]/60 dark:hover:text-white"
               >
                 {theme === 'dark' ? (
                   <>
                     <Sun className="h-4 w-4 text-[#d4af5f]" aria-hidden="true" />
-                    <span>Parchment</span>
+                    <span>Alabaster Library</span>
                   </>
                 ) : (
                   <>
                     <Moon className="h-4 w-4 text-[#8c661c]" aria-hidden="true" />
-                    <span>Crystal Vault</span>
+                    <span>Crystal Archive</span>
                   </>
                 )}
               </button>
@@ -518,7 +515,7 @@ export default function App() {
                   disabled={cloudLoading}
                   onClick={() => void handleManualRefresh()}
                   aria-label="Refresh cloud and local progress"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c7b58d] bg-[#f6f2e8] px-3.5 py-2 text-xs font-semibold text-[#171e2b] transition-colors hover:border-[#8c661c] hover:bg-[#efe8d8] disabled:opacity-60 dark:border-slate-700/90 dark:bg-[#0a0f1c] dark:text-slate-200 dark:hover:border-[#d4af5f]/60 dark:hover:text-white"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c7b58d] bg-[#fffdf7]/90 px-3.5 py-2 text-xs font-semibold text-[#171e2b] transition-colors hover:border-[#8c661c] hover:bg-[#efe8d8] disabled:opacity-60 dark:border-slate-700/90 dark:bg-[#0c1322]/90 dark:text-slate-200 dark:hover:border-[#d4af5f]/60 dark:hover:text-white"
                 >
                   <RefreshCw
                     className={cloudLoading ? 'h-4 w-4 animate-spin text-[#8c661c] dark:text-[#d4af5f]' : 'h-4 w-4 text-[#8c661c] dark:text-[#d4af5f]'}
@@ -553,7 +550,7 @@ export default function App() {
                   )}
                 </button>
               ) : (
-                <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#dfd2b5] bg-[#f8f4ea] px-3.5 py-2 font-mono text-xs text-[#434e61] dark:border-slate-700/80 dark:bg-[#0a0f1c] dark:text-slate-300">
+                <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-3.5 py-2 font-mono text-xs text-[#434e61] dark:border-slate-700/80 dark:bg-[#0c1322]/85 dark:text-slate-300">
                   <HardDrive className="h-3.5 w-3.5 text-[#8c661c] dark:text-[#d4af5f]" aria-hidden="true" />
                   <span>Local Archive</span>
                 </span>
@@ -561,13 +558,16 @@ export default function App() {
             </div>
           </div>
 
-          <div className="archive-ornament-rule mt-5" aria-hidden="true">
-            <span className="h-2 w-2 rotate-45 border border-[#8c661c]/70 bg-[#8c661c]/20 dark:border-[#d4af5f]/80 dark:bg-[#d4af5f]/25" />
+          {/* Open Borderless Prelude Crystal & Celestial Astrolabe Title Lockup */}
+          <AnthologyEmblem />
+
+          <div className="archive-ornament-rule mt-1" aria-hidden="true">
+            <span className="h-2 w-2 rotate-45 border border-[#1d4ed8]/70 bg-[#d4af5f]/35 dark:border-[#7dd3fc]/80 dark:bg-[#38bdf8]/35" />
           </div>
 
           {/* Suite Telemetry Strip */}
-          <section aria-label="Suite completion telemetry" className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#f6f2e8]/85 px-4 py-3 dark:border-slate-800/90 dark:bg-[#0a0f1c]/90">
+          <section aria-label="Suite completion telemetry" className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
                 Games Started
               </p>
@@ -580,7 +580,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#f6f2e8]/85 px-4 py-3 dark:border-slate-800/90 dark:bg-[#0a0f1c]/90">
+            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
                 100% Completed
               </p>
@@ -593,7 +593,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#f6f2e8]/85 px-4 py-3 dark:border-slate-800/90 dark:bg-[#0a0f1c]/90">
+            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
                 Checkmarks Logged
               </p>
@@ -605,7 +605,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#f6f2e8]/85 px-4 py-3 dark:border-slate-800/90 dark:bg-[#0a0f1c]/90">
+            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
                 Data Source
               </p>
@@ -664,13 +664,12 @@ export default function App() {
                 {continueSpotlight.map(({ guide, progress }) => (
                   <div
                     key={guide.slug}
-                    className="flex flex-col justify-between rounded-xl border border-[#dfd2b5] bg-[#f8f4ea] p-4 dark:border-slate-700/80 dark:bg-[#0a0f1c]"
+                    data-game={guide.slug}
+                    className="archive-card flex flex-col justify-between p-4"
                   >
                     <div className="flex items-start gap-3">
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d7c8a6] bg-[#fffdf7] dark:border-slate-700/90 dark:bg-[#0e1422] ${guide.crestColorClass}`}
-                      >
-                        <GameCrest slug={guide.slug} className="h-8 w-8" />
+                      <div className="game-crest-medallion-sm">
+                        <GameCardCrest slug={guide.slug} className="h-9 w-9" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="font-display text-sm font-bold leading-snug text-[#171e2b] dark:text-[#f5efe2]">
@@ -755,6 +754,7 @@ export default function App() {
                         : 'inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#dfd2b5] bg-[#f6f2e8] px-3.5 py-2 text-xs font-medium text-[#3c4658] transition-colors hover:border-[#b48b3e] hover:text-[#171e2b] dark:border-slate-700/80 dark:bg-[#0a0f1c] dark:text-slate-300 dark:hover:border-[#d4af5f]/55 dark:hover:text-white'
                     }
                   >
+                    {selected && <FfMenuCursor className="h-3 w-3 shrink-0" />}
                     <span>{series}</span>
                     <span
                       className={
@@ -906,23 +906,23 @@ export default function App() {
                 {visibleGuides.map(({ guide, progress }) => (
                   <article
                     key={guide.slug}
-                    className={`archive-card flex flex-col justify-between p-5 ${guide.accentClass}`}
+                    data-game={guide.slug}
+                    className="archive-card flex flex-col justify-between p-5"
                   >
                     <div>
-                      {/* Card Header: Crest + Meta + Source Pill */}
+                      {/* Card Header: Bespoke Per-Game Crest Medallion + Title-Screen Badge + Source Pill */}
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3.5">
-                          <div
-                            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#dfd2b5] bg-[#f6f2e8] dark:border-slate-700/80 dark:bg-[#0a0f1c] ${guide.crestColorClass}`}
-                          >
-                            <GameCrest slug={guide.slug} className="h-11 w-11" />
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="game-crest-medallion">
+                            <GameCardCrest slug={guide.slug} className="h-12 w-12" />
                           </div>
                           <div className="min-w-0">
-                            <span className="inline-block rounded-md border border-[#dfd2b5] bg-[#f6f2e8] px-2 py-0.5 text-[11px] font-semibold text-[#434e61] dark:border-slate-700/80 dark:bg-[#0a0f1c] dark:text-slate-300">
-                              {guide.series}
+                            <span className="game-edition-badge">
+                              <span className="game-edition-dot" aria-hidden="true" />
+                              <span className="truncate">{guide.editionTag}</span>
                             </span>
-                            <p className="mt-1 font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
-                              {guide.releaseYear}
+                            <p className="mt-1.5 font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
+                              {guide.series} · {guide.releaseYear}
                             </p>
                           </div>
                         </div>
