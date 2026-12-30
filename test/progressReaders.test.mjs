@@ -368,6 +368,48 @@ describe('readLocalGuideProgress candidate resolution & resilience', () => {
     assert.equal(readLocalGuideProgress(ff9, null, unownedStorage)?.checkedCount, 1);
     assert.equal(readCompanionTelemetry('ff9', unownedStorage)?.currentLabel, 'Evil Forest');
 
+    // Parked off-slot account save at FFIX-Guide.pending.v1.<uid> is read for that user
+    // and takes precedence over any stashed :guest save.
+    const parkedStorage = createMemoryStorage({
+      ...ownedEntries,
+      'FFIX-Guide.pending.v1.user-B': JSON.stringify({
+        profiles: [{ name: 'Parked B run', marks: { 'tetra-master.card.001': true } }],
+      }),
+      'FFIX-Guide.progress:guest': JSON.stringify({
+        profiles: [{
+          name: 'Stashed guest',
+          marks: {
+            'ate.forest-keeper': true,
+            'tetra-master.card.001': true,
+            'tetra-master.card.002': true,
+          },
+        }],
+      }),
+    });
+    const parkedB = readLocalGuideProgress(ff9, 'user-B', parkedStorage);
+    assert.equal(parkedB?.profileName, 'Parked B run');
+    assert.equal(parkedB?.checkedCount, 1);
+
+    // Even a zero-mark parked save belongs to user-B and must not fall back to guest data.
+    const emptyParkedStorage = createMemoryStorage({
+      ...ownedEntries,
+      'FFIX-Guide.pending.v1.user-B': JSON.stringify({
+        profiles: [{ name: 'Fresh B run', marks: {} }],
+      }),
+      'FFIX-Guide.progress:guest': JSON.stringify({
+        profiles: [{ name: 'Stashed guest', marks: { 'ate.forest-keeper': true } }],
+      }),
+    });
+    const emptyParkedB = readLocalGuideProgress(ff9, 'user-B', emptyParkedStorage);
+    assert.equal(emptyParkedB?.profileName, 'Fresh B run');
+    assert.equal(emptyParkedB?.checkedCount, 0);
+
+    // Guest reading :guest succeeds even while FFIX-Guide.localOwnerUid protects user-A's bare slot.
+    const guestProtected = readLocalGuideProgress(ff9, null, parkedStorage);
+    assert.equal(guestProtected?.profileName, 'Stashed guest');
+    assert.equal(guestProtected?.checkedCount, 3);
+    assert.equal(readCompanionTelemetry('ff9', parkedStorage, null), null);
+
     const ownerReadFailsStorage = {
       getItem(key) {
         if (key === 'FFIX-Guide.localOwnerUid') throw new Error('SecurityError');

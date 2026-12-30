@@ -336,6 +336,15 @@ function resolveReadOnlyStorage(storage?: StorageLike | null): StorageLike | nul
   }
 }
 
+function readFf9LocalOwnerUid(store: StorageLike): string | null {
+  try {
+    const ownerUid = store.getItem(FF9_LOCAL_OWNER_KEY)?.trim();
+    return ownerUid ? ownerUid : null;
+  } catch {
+    return null;
+  }
+}
+
 function isForeignFf9Owner(store: StorageLike, uid: string | null): boolean {
   try {
     const ownerUid = store.getItem(FF9_LOCAL_OWNER_KEY)?.trim();
@@ -443,13 +452,18 @@ export function readLocalGuideProgress(
 
   const cleanUid = typeof uid === 'string' && uid.trim().length > 0 ? uid.trim() : null;
   const uidCandidates: string[] = [];
-  const fallbackCandidates: string[] = [];
+  const guestCandidates: string[] = [];
+  const bareCandidates: string[] = [];
 
+  if (cleanUid && guide.schemaType === 'ff9') {
+    uidCandidates.push(`FFIX-Guide.pending.v1.${cleanUid}`);
+  }
   for (const baseKey of guide.localStorageKeys) {
     if (cleanUid) {
       uidCandidates.push(`${baseKey}:uid:${cleanUid}`, `${baseKey}:user:${cleanUid}`);
     }
-    fallbackCandidates.push(`${baseKey}:guest`, baseKey);
+    guestCandidates.push(`${baseKey}:guest`);
+    bareCandidates.push(baseKey);
   }
 
   const readCandidates = (keys: readonly string[]): ParsedGuideProgress | null => {
@@ -520,8 +534,17 @@ export function readLocalGuideProgress(
     return false;
   };
 
+  const foreignBareOwner = isForeignSingleKeyOwner();
+  const ff9OwnerUid = guide.schemaType === 'ff9' ? readFf9LocalOwnerUid(store) : null;
+  if (cleanUid && guide.schemaType === 'ff9' && ff9OwnerUid === cleanUid) {
+    uidCandidates.push(...bareCandidates);
+  }
   const bestUid = cleanUid ? readCandidates(uidCandidates) : null;
-  const bestFallback = isForeignSingleKeyOwner() ? null : readCandidates(fallbackCandidates);
+  if (cleanUid && guide.schemaType === 'ff9' && bestUid) {
+    return bestUid;
+  }
+  const fallbackKeys = foreignBareOwner ? guestCandidates : [...guestCandidates, ...bareCandidates];
+  const bestFallback = readCandidates(fallbackKeys);
 
   // Prefer a signed-in user's own scoped record whenever it has progress,
   // or when fallback has no additional progress.
