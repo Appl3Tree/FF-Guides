@@ -208,7 +208,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     highlights: [
       '26 Stops · 12 PONRs · 83 Materia · 24 E.Skills',
       '9 Heroes · 55 Limits · Barret Date · Gold Chocobo',
-      '208 Enemies · 260 Items · 32 Modern / 36 Legacy',
+      '277 Enemies · 342 Items · 32 Modern / 36 Legacy',
     ],
     totalTrackables: 309,
     editionTag: 'Midgar Mako // 1997',
