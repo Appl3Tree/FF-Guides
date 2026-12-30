@@ -1142,7 +1142,36 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
-    // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
+    // 27. Dirge of Cerberus: Final Fantasy VII — Triple-Barrel Cerberus Emblem & Crimson Reticle
+    case 'ff7-doc':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('cerberus')} x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#e11d48" />
+              <stop offset="60%" stopColor="#be123c" />
+              <stop offset="100%" stopColor="#f59e0b" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="24" stroke="#e11d48" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="4 3" />
+          <path d="M32 6 V14 M32 50 V58 M6 32 H14 M50 32 H58" stroke="#f59e0b" strokeWidth="1.6" strokeLinecap="round" />
+          <polygon
+            points="32,14 48,42 16,42"
+            fill={`url(#${id('cerberus')})`}
+            fillOpacity="0.22"
+            stroke={`url(#${id('cerberus')})`}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <circle cx="32" cy="24" r="5" fill="#181216" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="24" cy="37" r="5" fill="#181216" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="40" cy="37" r="5" fill="#181216" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="32" cy="24" r="2" fill="#e11d48" />
+          <circle cx="24" cy="37" r="2" fill="#e11d48" />
+          <circle cx="40" cy="37" r="2" fill="#e11d48" />
+        </svg>
+      );
+
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

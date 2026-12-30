@@ -17,6 +17,7 @@ export type GuideSlug =
   | 'ff6'
   | 'ff7'
   | 'ff7-cc'
+  | 'ff7-doc'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -244,6 +245,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-cyan-700 dark:text-cyan-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff7ccGuide.state.v2'],
+  },
+  {
+    slug: 'ff7-doc',
+    repo: 'FFVII-DoC-Guide',
+    title: 'Dirge of Cerberus: Final Fantasy VII',
+    subtitle: 'Cerberus 100% PS2 Tactical Dossier',
+    url: 'https://appl3tree.github.io/FFVII-DoC-Guide/',
+    series: 'FFVII Compilation',
+    releaseYear: '2006',
+    releaseSortYear: 2006,
+    platforms: 'PS2 (NA · PAL · JP Int’l · JP 2006)',
+    highlights: [
+      'Ch. 1–12 · 3 G-Reports · 82 Capsules',
+      'Model Gun → Ultima Weapon (250k Gil)',
+      '46 Extra Missions · Ex-Hard · 173 RA',
+    ],
+    totalTrackables: 116,
+    editionTag: 'Cerberus // Deepground',
+    accentClass: 'border-t-rose-700/90 dark:border-t-rose-400/90',
+    crestColorClass: 'text-rose-700 dark:text-rose-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff7docGuide.state.v2'],
   },
   {
     slug: 'ff7-remake',
