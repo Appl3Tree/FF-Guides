@@ -1115,6 +1115,34 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 26. Crisis Core -Final Fantasy VII- Reunion — Buster Sword & Dual Mako Materia Slots
+    case 'ff7-cc':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('buster')} x1="12" y1="52" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#64748b" />
+              <stop offset="55%" stopColor="#e2e8f0" />
+              <stop offset="100%" stopColor="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="24" stroke="#22d3ee" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="3 3" />
+          <path
+            d="M16 46 L44 12 L52 20 L24 52 Z"
+            fill={`url(#${id('buster')})`}
+            fillOpacity="0.88"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinejoin="round"
+          />
+          <circle cx="36" cy="27" r="3.2" fill="#10b981" stroke="currentColor" strokeWidth="1" />
+          <circle cx="30" cy="34" r="3.2" fill="#22d3ee" stroke="currentColor" strokeWidth="1" />
+          <path d="M13 41 L25 53" stroke="#f59e0b" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M11 53 L18 46" stroke="#f59e0b" strokeWidth="2.6" strokeLinecap="round" />
+        </svg>
+      );
+
+    // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

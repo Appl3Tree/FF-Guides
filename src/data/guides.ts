@@ -16,6 +16,7 @@ export type GuideSlug =
   | 'ff5'
   | 'ff6'
   | 'ff7'
+  | 'ff7-cc'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -223,6 +224,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['ff7Guide.state.v2'],
   },
   {
+    slug: 'ff7-cc',
+    repo: 'FFVII-CC-Guide',
+    title: 'Crisis Core –Final Fantasy VII– Reunion',
+    subtitle: 'SOLDIER 1st Class 100% Companion',
+    url: 'https://appl3tree.github.io/FFVII-CC-Guide/',
+    series: 'FFVII Compilation',
+    releaseYear: '2007 / 2022',
+    releaseSortYear: 2007,
+    platforms: 'PC · PS5 · PS4 · Switch · Xbox · PSP',
+    highlights: [
+      'Ch. 7 Midgar PONR · 300 Missions',
+      '18 DMW · 4 Genji · Buster Sword',
+      'Minerva · 16 Shops · 51 Trophies',
+    ],
+    totalTrackables: 211,
+    editionTag: 'SOLDIER 1st Class',
+    accentClass: 'border-t-cyan-600/90 dark:border-t-cyan-400/90',
+    crestColorClass: 'text-cyan-700 dark:text-cyan-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff7ccGuide.state.v2'],
+  },
+  {
     slug: 'ff7-remake',
     repo: 'FFVII-Remake-Guide',
     title: 'Final Fantasy VII Remake',
@@ -270,19 +293,19 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     slug: 'ff7-ever-crisis',
     repo: 'FFVII-Ever-Crisis-Guide',
     title: 'Final Fantasy VII: Ever Crisis',
-    subtitle: 'Ver. 4.0.10 Archival Complete Edition',
+    subtitle: 'Ver. 4.0.10 Offline Archive · NeverCrisis PC',
     url: 'https://appl3tree.github.io/FFVII-Ever-Crisis-Guide/',
     series: 'FFVII Compilation',
     releaseYear: '2023–2026',
     releaseSortYear: 2023,
-    platforms: 'PC · iOS · Android',
+    platforms: 'Offline EoS · NeverCrisis PC',
     highlights: [
-      '42 Chapters · 10 Summons',
-      '170 Weapons · 59 Materia',
-      '82 Steam Achievements',
+      'Offline Oct 2026 · NeverCrisis Server',
+      '42 Chapters · 10 Summons · 59 Materia',
+      '170 Weapons · 82 Steam Achievements',
     ],
     totalTrackables: 223,
-    editionTag: 'Holocron v4.0',
+    editionTag: 'EoS Archive · NeverCrisis',
     accentClass: 'border-t-teal-600/90 dark:border-t-teal-400/85',
     crestColorClass: 'text-teal-700 dark:text-teal-300',
     schemaType: 'v2-checked',
