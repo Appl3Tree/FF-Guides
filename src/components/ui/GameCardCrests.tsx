@@ -254,6 +254,38 @@ export const GameCardCrest = memo(function GameCardCrest({
           <polygon points="32,18 37.5,32 32,46 26.5,32" fill="#e0f2fe" opacity="0.45" />
         </svg>
       );
+    // 0g. Final Fantasy VII (1997) — Classic PS1 Royal-Blue & Mako Meteor + Buster Blade Crest
+    case 'ff7':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('ps1bg')} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0f2c82" />
+              <stop offset="100%" stopColor="#040d33" />
+            </linearGradient>
+            <linearGradient id={id('mako')} x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#a7f3d0" />
+              <stop offset="55%" stopColor="#10b981" />
+              <stop offset="100%" stopColor="#065f46" />
+            </linearGradient>
+          </defs>
+          <rect
+            x="6"
+            y="6"
+            width="52"
+            height="52"
+            rx="10"
+            fill={`url(#${id('ps1bg')})`}
+            stroke="#dbeafe"
+            strokeWidth="2.2"
+          />
+          <circle cx="32" cy="34" r="15" fill={`url(#${id('mako')})`} stroke="#ecfdf5" strokeWidth="1.2" />
+          <path d="M18 16 L46 44 L40 49 L14 23 Z" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1.1" />
+          <circle cx="24" cy="24" r="2.2" fill="#34d399" />
+          <circle cx="29" cy="29" r="2.2" fill="#38bdf8" />
+          <line x1="43" y1="46" x2="50" y2="52" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
     // 1. FFVII Remake — Emerald-Mako Meteor & Midgar 8-Sector Ring
     case 'ff7-remake':
       return (

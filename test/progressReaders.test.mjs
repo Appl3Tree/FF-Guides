@@ -20,12 +20,12 @@ function createMemoryStorage(initialEntries = {}) {
 }
 
 describe('Guide catalog invariants', () => {
-  it('contains all 20 unique Final Fantasy guides with verified totals and URLs', () => {
-    assert.equal(GUIDES.length, 20);
+  it('contains all 21 unique Final Fantasy guides with verified totals and URLs', () => {
+    assert.equal(GUIDES.length, 21);
     const slugs = new Set(GUIDES.map((g) => g.slug));
     const repos = new Set(GUIDES.map((g) => g.repo));
-    assert.equal(slugs.size, 20);
-    assert.equal(repos.size, 20);
+    assert.equal(slugs.size, 21);
+    assert.equal(repos.size, 21);
 
     for (const guide of GUIDES) {
       assert.equal(guide.url, `https://appl3tree.github.io/${guide.repo}/`);
@@ -34,7 +34,7 @@ describe('Guide catalog invariants', () => {
       assert.ok(guide.localStorageKeys.length >= 1);
     }
 
-    assert.equal(TOTAL_SUITE_TRACKABLES, 12269);
+    assert.equal(TOTAL_SUITE_TRACKABLES, 12578);
   });
 });
 
@@ -361,6 +361,23 @@ describe('reconcileHubDisplay & percent clamping', () => {
         updatedAt: 5000,
       },
       'ff1',
+    );
+    assert.equal(parsed.checkedCount, 2);
+  });
+
+  it('excludes optional FF VII legacy-ach-* Steam 2013 keys from core 309 True 100% count', () => {
+    const parsed = extractCheckedCount(
+      'v2-checked',
+      {
+        checked: {
+          'step-01': true,
+          'mat-knights-of-the-round': true,
+          'legacy-ach-materia-overlord': true,
+          'legacy-ach-gold-chocobo': true,
+        },
+        updatedAt: 5000,
+      },
+      'ff7',
     );
     assert.equal(parsed.checkedCount, 2);
   });

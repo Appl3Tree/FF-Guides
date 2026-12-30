@@ -15,6 +15,7 @@ export type GuideSlug =
   | 'ff4'
   | 'ff5'
   | 'ff6'
+  | 'ff7'
   | 'ff7-remake'
   | 'ff7-rebirth'
   | 'ff7-ever-crisis'
@@ -194,6 +195,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
   },
 
   // FFVII Compilation
+  {
+    slug: 'ff7',
+    repo: 'FFVII-Guide',
+    title: 'Final Fantasy VII (1997)',
+    subtitle: 'Midgar Mako 100% Companion',
+    url: 'https://appl3tree.github.io/FFVII-Guide/',
+    series: 'FFVII Compilation',
+    releaseYear: '1997 / 2019',
+    releaseSortYear: 1997,
+    platforms: 'PC · PS4 · PS5 · Switch · Xbox',
+    highlights: [
+      '26 Stops · 12 PONRs · 83 Materia · 24 E.Skills',
+      '9 Heroes · 55 Limits · Barret Date · Gold Chocobo',
+      '208 Enemies · 260 Items · 32 Modern / 36 Legacy',
+    ],
+    totalTrackables: 309,
+    editionTag: 'Midgar Mako // 1997',
+    accentClass: 'border-t-blue-700/90 dark:border-t-emerald-400/85',
+    crestColorClass: 'text-blue-900 dark:text-emerald-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff7Guide.state.v2'],
+  },
   {
     slug: 'ff7-remake',
     repo: 'FFVII-Remake-Guide',
