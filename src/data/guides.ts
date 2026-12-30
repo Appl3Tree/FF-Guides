@@ -23,6 +23,7 @@ export type GuideSlug =
   | 'ff9'
   | 'ff10'
   | 'ff10-2'
+  | 'ff12'
   | 'ff15'
   | 'ff16'
   | 'ff13'
@@ -374,6 +375,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-fuchsia-800 dark:text-cyan-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff10_2Guide.state.v2'],
+  },
+  {
+    slug: 'ff12',
+    repo: 'FFXII-Guide',
+    title: 'Final Fantasy XII: TZA',
+    subtitle: 'Clan Centurio 100% Grimoire',
+    url: 'https://appl3tree.github.io/FFXII-Guide/',
+    series: 'Mainline',
+    releaseYear: '2006 / 2017',
+    releaseSortYear: 2006,
+    platforms: 'PC · PS4 · Switch · Xbox One',
+    highlights: [
+      '22 Stops · 12 Zodiac Jobs & Esper Bridges · 13 Espers',
+      '45 Clan Hunts · 80 Rare Game (30 Trophy) · Trial Mode 1–100',
+      '24 Technicks · Bazaar & Invisible Gear · 41 Trophies (1,000G)',
+    ],
+    totalTrackables: 274,
+    editionTag: 'The Zodiac Age // Ivalice',
+    accentClass: 'border-t-amber-700/90 dark:border-t-amber-400/85',
+    crestColorClass: 'text-amber-800 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff12Guide.state.v2'],
   },
   {
     slug: 'ff15',

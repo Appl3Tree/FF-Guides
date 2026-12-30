@@ -622,6 +622,42 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 5d. FFXII: TZA — Archadian Judge Magister Helm & 12-Point Zodiac Compass Crest
+    case 'ff12':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('judge')} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="var(--crest-ff12-gold-bright)" />
+              <stop offset="60%" stopColor="var(--crest-ff12-gold)" />
+              <stop offset="100%" stopColor="var(--crest-ff12-bronze)" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="24" stroke={`url(#${id('judge')})`} strokeWidth="1.6" />
+          <path
+            d="M18 22 L32 10 L46 22 L42 46 L32 54 L22 46 Z"
+            fill="var(--crest-ff12-gambit)"
+            fillOpacity="0.2"
+            stroke={`url(#${id('judge')})`}
+            strokeWidth="1.7"
+          />
+          <path
+            d="M12 25 C19 19 24 21 32 26 C40 21 45 19 52 25 C45 27 39 30 32 34 C25 30 19 27 12 25 Z"
+            fill={`url(#${id('judge')})`}
+            fillOpacity="0.28"
+            stroke={`url(#${id('judge')})`}
+            strokeWidth="1.3"
+          />
+          <path
+            d="M24 31 L32 27 L40 31 M25 39 L32 42 L39 39"
+            stroke="var(--crest-ff12-gambit)"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <circle cx="32" cy="34" r="3" fill="var(--crest-ff12-gold-bright)" />
+        </svg>
+      );
+
     // 6. FFXIII — Cocoon Crystal-Shell Sphere & Gran Pulse Pillar
     case 'ff13':
       return (

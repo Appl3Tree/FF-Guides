@@ -849,6 +849,37 @@ html.dark [data-game='ff10-2'] {
   --crest-ff102-amber: #fbbf24;
 }
 
+/* 5d. FFXII: The Zodiac Age — Archadian Bronze, Dalmascan Gold & Gambit Azure */
+[data-game='ff12'] {
+  --game-accent-1: #854d0e;
+  --game-accent-2: #0369a1;
+  --game-wash: rgba(133, 77, 14, 0.11);
+  --game-hover-ring: rgba(217, 164, 65, 0.34);
+  --game-medallion-bg: linear-gradient(145deg, #fffdf8 0%, #f6efe0 100%);
+  --game-medallion-border: rgba(133, 77, 14, 0.42);
+  --game-badge-bg: #fef3c7;
+  --game-badge-border: rgba(133, 77, 14, 0.38);
+  --game-badge-text: #78350f;
+  --crest-ff12-gold-bright: #f5c96a;
+  --crest-ff12-gold: #b88224;
+  --crest-ff12-bronze: #78350f;
+  --crest-ff12-gambit: #0369a1;
+}
+html.dark [data-game='ff12'] {
+  --game-accent-1: #f5c96a;
+  --game-accent-2: #38bdf8;
+  --game-wash: rgba(245, 201, 106, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(64, 44, 22, 0.56) 0%, rgba(13, 11, 10, 0.94) 100%);
+  --game-medallion-border: rgba(245, 201, 106, 0.46);
+  --game-badge-bg: rgba(120, 53, 15, 0.48);
+  --game-badge-border: rgba(245, 201, 106, 0.42);
+  --game-badge-text: #fde68a;
+  --crest-ff12-gold-bright: #fde68a;
+  --crest-ff12-gold: #d9a441;
+  --crest-ff12-bronze: #8a5d14;
+  --crest-ff12-gambit: #38bdf8;
+}
+
 /* 6. FFXIII — Cocoon Ice-Azure Crystal & Pearl Violet (chamfered ATB glass) */
 [data-game='ff13'] {
   --game-accent-1: #1d4ed8;
