@@ -994,6 +994,31 @@ export const GameCardCrest = memo(function GameCardCrest({
       );
 
     // 13. Final Fantasy Tactics Advance — St. Ivalice Gran Grimoire & Judge Sword-and-Scales
+    case 'fft':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('lion')} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="var(--crest-fft-gold-bright)" />
+              <stop offset="60%" stopColor="var(--crest-fft-gold)" />
+              <stop offset="100%" stopColor="var(--crest-fft-crimson)" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="24" stroke={`url(#${id('lion')})`} strokeWidth="1.5" />
+          <path
+            d="M16 14 H48 V36 C48 48 32 56 32 56 C32 56 16 48 16 36 Z"
+            fill="var(--crest-fft-crimson)"
+            fillOpacity="0.22"
+            stroke={`url(#${id('lion')})`}
+            strokeWidth="1.8"
+          />
+          <path d="M32 15 V54 M17 32 H47" stroke="var(--crest-fft-gold)" strokeWidth="1.2" strokeOpacity="0.7" />
+          <circle cx="24.5" cy="24" r="3.6" fill="var(--crest-fft-crimson)" />
+          <circle cx="39.5" cy="24" r="3.6" fill="var(--crest-fft-azure)" />
+          <polygon points="32,33 38,42 32,50 26,42" fill="var(--crest-fft-gold-bright)" />
+        </svg>
+      );
+
     case 'ffta':
       return (
         <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>

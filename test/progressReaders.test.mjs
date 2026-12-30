@@ -20,12 +20,12 @@ function createMemoryStorage(initialEntries = {}) {
 }
 
 describe('Guide catalog invariants', () => {
-  it('contains all 24 unique Final Fantasy guides with verified totals and URLs', () => {
-    assert.equal(GUIDES.length, 24);
+  it('contains all 25 unique Final Fantasy guides with verified totals and URLs', () => {
+    assert.equal(GUIDES.length, 25);
     const slugs = new Set(GUIDES.map((g) => g.slug));
     const repos = new Set(GUIDES.map((g) => g.repo));
-    assert.equal(slugs.size, 24);
-    assert.equal(repos.size, 24);
+    assert.equal(slugs.size, 25);
+    assert.equal(repos.size, 25);
 
     for (const guide of GUIDES) {
       assert.equal(guide.url, `https://appl3tree.github.io/${guide.repo}/`);

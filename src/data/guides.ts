@@ -29,6 +29,7 @@ export type GuideSlug =
   | 'ff13'
   | 'ff13-2'
   | 'ff13-lr'
+  | 'fft'
   | 'ffta'
   | 'ffta2'
   | 'ff-type-0'
@@ -512,6 +513,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
   },
 
   // Ivalice Tactics
+  {
+    slug: 'fft',
+    repo: 'FFT-Guide',
+    title: 'Final Fantasy Tactics',
+    subtitle: 'Durai Papers 100% Tactical Companion',
+    url: 'https://appl3tree.github.io/FFT-Guide/',
+    series: 'Ivalice Tactics',
+    releaseYear: '1997 / 2007 / 2025',
+    releaseSortYear: 1997,
+    platforms: 'PC · PS5 · PS4 · Switch · Xbox · PSP',
+    highlights: [
+      '20 Ch. 1–4 Stops · 7 Soft-Lock/PONR Gates · 20+2 Jobs',
+      'Midlight’s Deep 10F · Nelveska Pillars · 7 Secret Recruits',
+      '96 Errands · 16 Poach Families · 50 IC Trophies (1,000G)',
+    ],
+    totalTrackables: 145,
+    editionTag: 'Ivalice Chronicles // WotL / PS1',
+    accentClass: 'border-t-rose-800/90 dark:border-t-amber-300/85',
+    crestColorClass: 'text-rose-900 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['fftGuide.state.v2'],
+  },
   {
     slug: 'ffta',
     repo: 'FFTA-Guide',

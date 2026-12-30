@@ -1053,6 +1053,36 @@ html.dark [data-game='ff-type-0'] {
 }
 
 /* 13. FFTA — St. Ivalice Royal Cobalt & Judge Gold */
+[data-game='fft'] {
+  --game-accent-1: #881337;
+  --game-accent-2: #1d4ed8;
+  --game-wash: rgba(136, 19, 55, 0.11);
+  --game-hover-ring: rgba(200, 162, 83, 0.34);
+  --game-medallion-bg: linear-gradient(145deg, #fffcf5 0%, #f5e9ea 100%);
+  --game-medallion-border: rgba(136, 19, 55, 0.42);
+  --game-badge-bg: #ffe4e6;
+  --game-badge-border: rgba(136, 19, 55, 0.38);
+  --game-badge-text: #881337;
+  --crest-fft-gold-bright: #e8c36e;
+  --crest-fft-gold: #b8892c;
+  --crest-fft-crimson: #9f1239;
+  --crest-fft-azure: #1d4ed8;
+}
+html.dark [data-game='fft'] {
+  --game-accent-1: #fb7185;
+  --game-accent-2: #e8c36e;
+  --game-wash: rgba(251, 113, 133, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(136, 19, 55, 0.5) 0%, rgba(16, 12, 18, 0.94) 100%);
+  --game-medallion-border: rgba(232, 195, 110, 0.46);
+  --game-badge-bg: rgba(159, 18, 57, 0.5);
+  --game-badge-border: rgba(251, 113, 133, 0.46);
+  --game-badge-text: #fecdd3;
+  --crest-fft-gold-bright: #fde68a;
+  --crest-fft-gold: #e8c36e;
+  --crest-fft-crimson: #fb7185;
+  --crest-fft-azure: #60a5fa;
+}
+
 [data-game='ffta'] {
   --game-accent-1: #1d4ed8;
   --game-accent-2: #b4821f;
