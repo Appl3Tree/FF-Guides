@@ -789,6 +789,37 @@ html.dark [data-game='ff9'] {
   --game-badge-text: #bae6fd;
 }
 
+/* 5b. FFX — Spira Pyrefly Aqua & Besaid Lagoon */
+[data-game='ff10'] {
+  --game-accent-1: #0e7490;
+  --game-accent-2: #d97706;
+  --game-wash: rgba(14, 116, 144, 0.11);
+  --game-hover-ring: rgba(56, 189, 248, 0.3);
+  --game-medallion-bg: linear-gradient(145deg, #ecfeff 0%, #fefce8 100%);
+  --game-medallion-border: rgba(14, 116, 144, 0.42);
+  --game-badge-bg: #ecfeff;
+  --game-badge-border: rgba(14, 116, 144, 0.38);
+  --game-badge-text: #155e75;
+  --crest-ff10-aqua-bright: #38bdf8;
+  --crest-ff10-aqua: #0284c7;
+  --crest-ff10-deep: #0c4a6e;
+  --crest-ff10-pyrefly: #d97706;
+}
+html.dark [data-game='ff10'] {
+  --game-accent-1: #38bdf8;
+  --game-accent-2: #fbbf24;
+  --game-wash: rgba(56, 189, 248, 0.15);
+  --game-medallion-bg: linear-gradient(145deg, rgba(12, 74, 110, 0.56) 0%, rgba(7, 17, 31, 0.94) 100%);
+  --game-medallion-border: rgba(56, 189, 248, 0.46);
+  --game-badge-bg: rgba(12, 74, 110, 0.46);
+  --game-badge-border: rgba(56, 189, 248, 0.4);
+  --game-badge-text: #bae6fd;
+  --crest-ff10-aqua-bright: #7dd3fc;
+  --crest-ff10-aqua: #38bdf8;
+  --crest-ff10-deep: #0c4a6e;
+  --crest-ff10-pyrefly: #fbbf24;
+}
+
 /* 6. FFXIII — Cocoon Ice-Azure Crystal & Pearl Violet (chamfered ATB glass) */
 [data-game='ff13'] {
   --game-accent-1: #1d4ed8;

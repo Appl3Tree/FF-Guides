@@ -528,6 +528,64 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 5b. FFX — Spira Pyrefly Sphere & Zanarkand Water-Glyph Crest
+    case 'ff10':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <radialGradient id={id('sphere')} cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stopColor="var(--crest-ff10-aqua-bright)" />
+              <stop offset="55%" stopColor="var(--crest-ff10-aqua)" />
+              <stop offset="100%" stopColor="var(--crest-ff10-deep)" />
+            </radialGradient>
+          </defs>
+          {/* Outer Sphere Grid Ring */}
+          <circle cx="32" cy="32" r="24" stroke="var(--crest-ff10-aqua)" strokeWidth="1.5" strokeOpacity="0.72" />
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="24"
+            ry="10.5"
+            transform="rotate(-24 32 32)"
+            stroke="var(--crest-ff10-pyrefly)"
+            strokeWidth="1.4"
+            strokeOpacity="0.82"
+          />
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="24"
+            ry="10.5"
+            transform="rotate(24 32 32)"
+            stroke="var(--crest-ff10-aqua-bright)"
+            strokeWidth="1.2"
+            strokeOpacity="0.65"
+          />
+          {/* Besaid Water-Sphere Core */}
+          <circle
+            cx="32"
+            cy="32"
+            r="12.5"
+            fill={`url(#${id('sphere')})`}
+            stroke="var(--crest-ff10-aqua-bright)"
+            strokeWidth="1.4"
+          />
+          {/* Zanarkand Wave Crest */}
+          <path
+            d="M22 33 C26 28 30 37 34 32 C37 28 40 30 42 33"
+            stroke="#ffffff"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeOpacity="0.92"
+          />
+          {/* Floating Pyrefly Motes */}
+          <circle cx="14" cy="19" r="2.2" fill="var(--crest-ff10-pyrefly)" />
+          <circle cx="51" cy="21" r="1.9" fill="var(--crest-ff10-aqua-bright)" />
+          <circle cx="48" cy="46" r="2.2" fill="var(--crest-ff10-pyrefly)" />
+          <circle cx="17" cy="45" r="1.7" fill="var(--crest-ff10-aqua-bright)" />
+        </svg>
+      );
+
     // 6. FFXIII — Cocoon Crystal-Shell Sphere & Gran Pulse Pillar
     case 'ff13':
       return (

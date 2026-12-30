@@ -21,6 +21,7 @@ export type GuideSlug =
   | 'ff7-ever-crisis'
   | 'ff8'
   | 'ff9'
+  | 'ff10'
   | 'ff15'
   | 'ff16'
   | 'ff13'
@@ -328,6 +329,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-sky-700 dark:text-sky-300',
     schemaType: 'ff9',
     localStorageKeys: ['FFIX-Guide.progress'],
+  },
+  {
+    slug: 'ff10',
+    repo: 'FFX-Guide',
+    title: 'Final Fantasy X HD',
+    subtitle: 'Spira Pyrefly 100% Companion',
+    url: 'https://appl3tree.github.io/FFX-Guide/',
+    series: 'Mainline',
+    releaseYear: '2001 / 2013',
+    releaseSortYear: 2001,
+    platforms: 'PC · PS5 · PS4 · Switch · Xbox',
+    highlights: [
+      '26 Stops · 6 Cloisters · 10 PONR/Dark Aeon Gates',
+      '85 Grid Abilities · 127 Auto-Abilities · 64 Mixes',
+      '256 Bestiary · 102 Captures · 35 Arena · 34 Trophies',
+    ],
+    totalTrackables: 209,
+    editionTag: 'Spira Pyrefly // HD',
+    accentClass: 'border-t-cyan-700/90 dark:border-t-cyan-400/85',
+    crestColorClass: 'text-cyan-800 dark:text-cyan-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff10Guide.state.v2'],
   },
   {
     slug: 'ff15',
