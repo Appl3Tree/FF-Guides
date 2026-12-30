@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Cloud, LogOut, Mail, RefreshCw, ShieldCheck, X } from 'lucide-react';
-import type { FirebaseUser } from '../lib/firebase';
+import { broadcastSuiteSso, type FirebaseUser } from '../lib/firebase';
 
 type AuthMode = 'signin' | 'signup' | 'reset';
 
@@ -9,9 +9,9 @@ interface AuthModalProps {
   onClose: () => void;
   user: FirebaseUser | null;
   cloudLoading: boolean;
-  onSignInGoogle: () => Promise<void>;
-  onSignInEmail: (email: string, password: string) => Promise<void>;
-  onCreateAccount: (email: string, password: string) => Promise<void>;
+  onSignInGoogle: () => Promise<FirebaseUser>;
+  onSignInEmail: (email: string, password: string) => Promise<FirebaseUser>;
+  onCreateAccount: (email: string, password: string) => Promise<FirebaseUser>;
   onResetPassword: (email: string) => Promise<void>;
   onSignOut: () => Promise<void>;
   onRefreshCloud: () => Promise<void>;
@@ -31,6 +31,7 @@ export function AuthModal({
 }: AuthModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const formRevisionRef = useRef(0);
   const titleId = useId();
   const emailId = useId();
   const passwordId = useId();
@@ -42,28 +43,40 @@ export function AuthModal({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const clearForm = useCallback(() => {
+    formRevisionRef.current += 1;
+    setPassword('');
+    setError(null);
+    setNotice(null);
+  }, []);
+
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (open) {
-      if (document.activeElement instanceof HTMLElement) {
-        previousFocusRef.current = document.activeElement;
-      }
-      setError(null);
-      setNotice(null);
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-    } else if (dialog.open) {
-      dialog.close();
+    if (!open) {
+      clearForm();
+      dialog?.close();
+    } else if (dialog && !dialog.open) {
+      const focused = document.activeElement;
+      previousFocusRef.current = focused instanceof HTMLElement ? focused : null;
+      dialog.showModal();
     }
-  }, [open]);
+  }, [open, clearForm]);
+
+  // An account change can also come from another guide tab.
+  useEffect(() => {
+    setEmail('');
+    setPassword('');
+    setError(null);
+    setNotice(null);
+  }, [user?.uid]);
+
+  const dismiss = () => {
+    clearForm();
+    onClose();
+  };
 
   const handleDialogClose = () => {
-    if (open) {
-      onClose();
-    }
+    if (open) dismiss();
     const prior = previousFocusRef.current;
     previousFocusRef.current = null;
     if (prior && prior.isConnected) {
@@ -72,20 +85,21 @@ export function AuthModal({
   };
 
   const handleBackdropClick: React.MouseEventHandler<HTMLDialogElement> = (event) => {
-    if (event.target === dialogRef.current) {
-      onClose();
-    }
+    if (event.target === dialogRef.current) dismiss();
   };
 
   const handleGoogleClick = async () => {
+    clearForm();
+    const revision = formRevisionRef.current;
     setBusy(true);
-    setError(null);
-    setNotice(null);
     try {
-      await onSignInGoogle();
-      onClose();
+      const signedInUser = await onSignInGoogle();
+      broadcastSuiteSso(signedInUser.uid);
+      if (formRevisionRef.current === revision) dismiss();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
+      if (formRevisionRef.current === revision) {
+        setError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
+      }
     } finally {
       setBusy(false);
     }
@@ -93,6 +107,7 @@ export function AuthModal({
 
   const handleEmailSubmit: React.FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
+    if (busy) return;
     const trimmedEmail = email.trim();
     if (!trimmedEmail) {
       setError('Enter your email address.');
@@ -103,37 +118,45 @@ export function AuthModal({
       return;
     }
 
+    const revision = formRevisionRef.current;
     setBusy(true);
     setError(null);
     setNotice(null);
     try {
-      if (mode === 'signin') {
-        await onSignInEmail(trimmedEmail, password);
-        setPassword('');
-        onClose();
-      } else if (mode === 'signup') {
-        await onCreateAccount(trimmedEmail, password);
-        setPassword('');
-        onClose();
-      } else {
+      if (mode === 'reset') {
         await onResetPassword(trimmedEmail);
-        setNotice('Password reset link sent. Check your inbox and spam folder.');
+        if (formRevisionRef.current === revision) {
+          setNotice('Password reset link sent. Check your inbox and spam folder.');
+        }
+        return;
       }
+      const signedInUser = await (mode === 'signin'
+        ? onSignInEmail(trimmedEmail, password)
+        : onCreateAccount(trimmedEmail, password));
+      broadcastSuiteSso(signedInUser.uid);
+      if (formRevisionRef.current === revision) dismiss();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication request failed.');
+      if (formRevisionRef.current === revision) {
+        setError(err instanceof Error ? err.message : 'Could not complete your request.');
+      }
     } finally {
       setBusy(false);
     }
   };
 
   const handleSignOutClick = async () => {
+    setEmail('');
+    clearForm();
+    const revision = formRevisionRef.current;
     setBusy(true);
-    setError(null);
     try {
       await onSignOut();
-      onClose();
+      broadcastSuiteSso(null);
+      if (formRevisionRef.current === revision) dismiss();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to sign out right now.');
+      if (formRevisionRef.current === revision) {
+        setError(err instanceof Error ? err.message : 'Unable to sign out right now.');
+      }
     } finally {
       setBusy(false);
     }
@@ -143,6 +166,10 @@ export function AuthModal({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        dismiss();
+      }}
       onClose={handleDialogClose}
       onClick={handleBackdropClick}
       className="archive-dialog w-full max-w-md rounded-2xl border border-[#c7b58d] bg-[#fffdf7] p-0 text-[#171e2b] shadow-2xl dark:border-[#d4af5f]/35 dark:bg-[#0e1422] dark:text-[#f1ede4]"
@@ -151,7 +178,7 @@ export function AuthModal({
         <div className="flex items-start justify-between gap-4 border-b border-[#dfd2b5] pb-4 dark:border-slate-700/70">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8c661c] dark:text-[#d4af5f]">
-              Shared Suite SSO
+              Shared Guide Account
             </p>
             <h2
               id={titleId}
@@ -162,7 +189,7 @@ export function AuthModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismiss}
             aria-label="Close account dialog"
             className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-[#d7c8a6] bg-[#f6f2e8] text-[#434e61] transition-colors hover:border-[#8c661c] hover:text-[#171e2b] dark:border-slate-700 dark:bg-[#0a0f1c] dark:text-slate-300 dark:hover:border-[#d4af5f]/60 dark:hover:text-white"
           >
@@ -176,11 +203,8 @@ export function AuthModal({
             aria-hidden="true"
           />
           <p>
-            Sign in once here — your session is automatically shared with all 14 guides on{' '}
-            <span className="font-mono text-[11px] font-medium text-[#171e2b] dark:text-[#f1ede4]">
-              appl3tree.github.io
-            </span>
-            . This hub reads cloud saves in read-only mode and never overwrites guide progress.
+            Sign in once to use the same account across the guides in this archive. You can view
+            your cloud saves here without changing them.
           </p>
         </div>
 
@@ -207,13 +231,10 @@ export function AuthModal({
             <div className="rounded-xl border border-[#dfd2b5] bg-[#faf6ec] p-4 dark:border-slate-700/80 dark:bg-[#0a0f1c]">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 <Cloud className="h-4 w-4" aria-hidden="true" />
-                <span>SSO Active · Cloud + Local Read</span>
+                <span>Signed in across guides</span>
               </div>
               <p className="mt-2 truncate text-sm font-semibold text-[#171e2b] dark:text-white">
-                {user.email || user.displayName || 'Authenticated Explorer'}
-              </p>
-              <p className="mt-1 font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
-                UID: {user.uid.slice(0, 12)}…
+                {user.email || user.displayName || 'Shared Guide Account'}
               </p>
             </div>
 
@@ -293,9 +314,9 @@ export function AuthModal({
                   type="button"
                   aria-pressed={mode === nextMode}
                   onClick={() => {
+                    if (nextMode === mode) return;
                     setMode(nextMode);
-                    setError(null);
-                    setNotice(null);
+                    clearForm();
                   }}
                   className={
                     mode === nextMode

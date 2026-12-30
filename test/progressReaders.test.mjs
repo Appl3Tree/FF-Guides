@@ -34,7 +34,10 @@ describe('Guide catalog invariants', () => {
       assert.ok(guide.localStorageKeys.length >= 1);
     }
 
-    assert.equal(TOTAL_SUITE_TRACKABLES, 12578);
+    assert.equal(
+      TOTAL_SUITE_TRACKABLES,
+      GUIDES.reduce((sum, guide) => sum + guide.totalTrackables, 0),
+    );
   });
 });
 
@@ -108,7 +111,7 @@ describe('extractCheckedCount across all 5 schemas', () => {
           name: 'First playthrough',
           updatedAt: 1700000000000,
           marks: {
-            'disc-1.alexandria': { complete: true, updatedAt: 1700000000000, deviceId: 'd1' },
+            'tetra-master.card.001': { complete: true, updatedAt: 1700000000000, deviceId: 'd1' },
           },
         },
         {
@@ -116,9 +119,9 @@ describe('extractCheckedCount across all 5 schemas', () => {
           name: 'Excalibur II Run',
           updatedAt: 1735000000000,
           marks: {
-            'disc-1.alexandria': { complete: true, updatedAt: 1735000001000, deviceId: 'd1' },
-            'disc-1.evil-forest': { complete: true, updatedAt: 1735000005000, deviceId: 'd1' },
-            'disc-1.ice-cavern': { complete: false, updatedAt: 1735000006000, deviceId: 'd1' },
+            'tetra-master.card.002': { complete: true, updatedAt: 1735000001000, deviceId: 'd1' },
+            'ate.forest-keeper': { complete: true, updatedAt: 1735000005000, deviceId: 'd1' },
+            'ate.time-to-escape': { complete: false, updatedAt: 1735000006000, deviceId: 'd1' },
             __proto_bad__: { complete: true, updatedAt: 1735000007000, deviceId: 'd1' },
           },
         },
@@ -141,6 +144,94 @@ describe('extractCheckedCount across all 5 schemas', () => {
     assert.equal(parsedCloud.checkedCount, 2);
     assert.equal(parsedCloud.profileName, 'Excalibur II Run');
     assert.equal(parsedCloud.updatedAt, Date.parse('2026-12-27T12:00:00.000Z'));
+  });
+
+  it('counts only canonical FFIX marks, even in a legacy flat checked map', () => {
+    const parsed = extractCheckedCount('ff9', {
+      checked: {
+        'tetra-master.card.001': true,
+        'ate.forest-keeper': { complete: true, updatedAt: 6000 },
+        'blue-magic-mastery.quina.goblin-punch': true,
+        'kit.synth:synthesis-recipe.butterfly-sword': true,
+        'support-mastery.zidane.auto-reflect': true,
+        'action-mastery.zidane.detect': true,
+        'disc-1.lindblum.movie-critic-ates': true,
+        'disc-2.outer-continent.conde-petie-ates': true,
+        'disc-1.evil-forest.mogster-lesson-1': true,
+        'disc-4.return-to-gaia.burmecia-pickup-sweep': true,
+        'disc-3.on-the-high-seas.lindblum-later-shop-stock': true,
+        'achievement.steam.movie-critic': { complete: true, updatedAt: 7000 },
+        'status-achievement.poison': true,
+        'kit.synth:synthesis-recipe.unrecognized': true,
+        'ate.unrecognized': true,
+        'blue-magic-mastery.quina.unrecognized': true,
+        'support-mastery.zidane.unrecognized': true,
+        'action-mastery.zidane.unrecognized': true,
+        'disc-1.unrecognized.objective': true,
+      },
+    });
+
+    assert.equal(parsed.checkedCount, 6);
+    assert.equal(parsed.updatedAt, 7000);
+  });
+
+  it('counts one FFIX slot per exclusive branch and one for the Nero reward threshold', () => {
+    const marks = {
+      'ate.treno-hippos-prize': true,
+      'ate.treno-home-sweet-home': true,
+      'disc-1.lindblum.festival-freya-win': true,
+      'disc-1.lindblum.festival-vivi-win': true,
+      'disc-4.return-to-gaia.nero-family': true,
+      'disc-4.memoria.nero-checkpoint-02': true,
+      'disc-4.memoria.nero-checkpoint-03': true,
+      'disc-4.memoria.nero-checkpoint-04': true,
+      'disc-4.memoria.nero-checkpoint-05': true,
+      'disc-4.memoria.nero-checkpoint-06': true,
+      'disc-4.memoria.nero-checkpoint-07': true,
+      'disc-4.memoria.nero-checkpoint-08': true,
+    };
+    assert.equal(extractCheckedCount('ff9', { marks }).checkedCount, 2);
+    assert.equal(extractCheckedCount('ff9', {
+      marks: { ...marks, 'disc-4.memoria.nero-checkpoint-09': true },
+    }).checkedCount, 3);
+    assert.equal(extractCheckedCount('ff9', {
+      marks: { 'disc-4.return-to-gaia.nero-family-checkpoints': true },
+    }).checkedCount, 1);
+    assert.equal(extractCheckedCount('ff9', {
+      marks: { 'achievement.steam.a-hunting-we-will-go': true },
+    }).checkedCount, 1);
+    assert.equal(extractCheckedCount('ff9', {
+      marks: {
+        'disc-1.lindblum.festival-freya-win': true,
+        'achievement.steam.a-hunting-we-will-go': true,
+      },
+    }).checkedCount, 1);
+  });
+
+  it('uses the saved FFIX route for the numerator and dashboard denominator', () => {
+    const ff9 = GUIDES.find((guide) => guide.slug === 'ff9');
+    const marks = {
+      'tetra-master.card.001': true,
+      'advanced.excalibur-ii.acquire': true,
+    };
+    const standard = extractCheckedCount('ff9', { marks });
+    const advanced = extractCheckedCount('ff9', { profiles: [{ marks, route: 'advanced-perfect' }] });
+    const timed = extractCheckedCount('ff9', { profiles: [{ marks, route: 'excalibur-ii' }] });
+
+    assert.equal(standard.checkedCount, 1);
+    assert.equal(advanced.checkedCount, 1);
+    assert.equal(standard.totalTrackables, ff9.totalTrackables);
+    const display = reconcileHubDisplay(standard, timed, ff9.totalTrackables);
+    assert.equal(display.source, 'cloud');
+    assert.equal(display.checkedCount, 2);
+    assert.ok(display.totalTrackables > ff9.totalTrackables);
+    assert.equal(display.status, 'in-progress');
+
+    const emptyTimed = extractCheckedCount('ff9', { profiles: [{ marks: {}, route: 'excalibur-ii' }] });
+    const unstartedDisplay = reconcileHubDisplay(emptyTimed, null, ff9.totalTrackables);
+    assert.equal(unstartedDisplay.source, 'none');
+    assert.equal(unstartedDisplay.status, 'not-started');
+    assert.equal(unstartedDisplay.totalTrackables, timed.totalTrackables);
   });
 
   it('parses ffta flat localStorage CheckedMap and Firestore v1 wrapped doc', () => {
@@ -246,6 +337,45 @@ describe('readLocalGuideProgress candidate resolution & resilience', () => {
       }),
     });
     assert.equal(readLocalGuideProgress(ff13Guide, 'user-missing', bareFallbackStorage)?.checkedCount, 4);
+  });
+
+  it('hides an owned FFIX save and its companion details from other accounts and guests', () => {
+    const ff9 = GUIDES.find((guide) => guide.slug === 'ff9');
+    const ownedEntries = {
+      'FFIX-Guide.localOwnerUid': '  user-A  ',
+      'FFIX-Guide.progress': JSON.stringify({
+        profiles: [{ name: 'Private run', marks: { 'ate.forest-keeper': true } }],
+      }),
+      'ff-guides:companion:ff9': JSON.stringify({ currentLabel: 'Evil Forest' }),
+    };
+    const storage = createMemoryStorage(ownedEntries);
+    for (const uid of ['user-B', null]) {
+      assert.equal(readLocalGuideProgress(ff9, uid, storage), null);
+      assert.equal(readCompanionTelemetry('ff9', storage, uid), null);
+    }
+    assert.equal(readLocalGuideProgress(ff9, 'user-A', storage)?.profileName, 'Private run');
+    assert.equal(readCompanionTelemetry('ff9', storage, 'user-A')?.currentLabel, 'Evil Forest');
+
+    const scopedStorage = createMemoryStorage({
+      ...ownedEntries,
+      'FFIX-Guide.progress:uid:user-B': JSON.stringify({
+        profiles: [{ name: 'My run', marks: { 'tetra-master.card.001': true } }],
+      }),
+    });
+    assert.equal(readLocalGuideProgress(ff9, 'user-B', scopedStorage)?.profileName, 'My run');
+
+    const unownedStorage = createMemoryStorage({ ...ownedEntries, 'FFIX-Guide.localOwnerUid': ' ' });
+    assert.equal(readLocalGuideProgress(ff9, null, unownedStorage)?.checkedCount, 1);
+    assert.equal(readCompanionTelemetry('ff9', unownedStorage)?.currentLabel, 'Evil Forest');
+
+    const ownerReadFailsStorage = {
+      getItem(key) {
+        if (key === 'FFIX-Guide.localOwnerUid') throw new Error('SecurityError');
+        return ownedEntries[key] ?? null;
+      },
+    };
+    assert.equal(readLocalGuideProgress(ff9, 'user-A', ownerReadFailsStorage), null);
+    assert.equal(readCompanionTelemetry('ff9', ownerReadFailsStorage, 'user-A'), null);
   });
 
   it('never throws on corrupt JSON or throwing storage.getItem', () => {

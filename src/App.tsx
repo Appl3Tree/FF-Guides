@@ -18,7 +18,6 @@ import {
 import {
   GUIDES,
   SERIES_ORDER,
-  TOTAL_SUITE_TRACKABLES,
   type GuideCatalogEntry,
   type GuideSeries,
   type GuideSlug,
@@ -28,6 +27,7 @@ import {
   formatFirebaseAuthError,
   loadFirebaseServices,
   readAllCloudGuideProgress,
+  SUITE_SSO_KEY,
   type FirebaseUser,
 } from './lib/firebase';
 import {
@@ -75,9 +75,11 @@ function readAllLocalProgress(
   return Object.fromEntries(entries) as Record<GuideSlug, ParsedGuideProgress | null>;
 }
 
-function readAllCompanionTelemetry(): Record<GuideSlug, CompanionTelemetry | null> {
+function readAllCompanionTelemetry(
+  uid: string | null,
+): Record<GuideSlug, CompanionTelemetry | null> {
   const entries = GUIDES.map(
-    (guide) => [guide.slug, readCompanionTelemetry(guide.slug)] as const,
+    (guide) => [guide.slug, readCompanionTelemetry(guide.slug, undefined, uid)] as const,
   );
   return Object.fromEntries(entries) as Record<GuideSlug, CompanionTelemetry | null>;
 }
@@ -217,7 +219,7 @@ export default function App() {
   >(() => readAllLocalProgress(null));
   const [companionBySlug, setCompanionBySlug] = useState<
     Record<GuideSlug, CompanionTelemetry | null>
-  >(() => readAllCompanionTelemetry());
+  >(() => readAllCompanionTelemetry(null));
   const [cloudBySlug, setCloudBySlug] = useState<
     Partial<Record<GuideSlug, ParsedGuideProgress | null>>
   >({});
@@ -248,13 +250,13 @@ export default function App() {
     });
   }, []);
 
-  // Re-read localStorage across all 14 guides (read-only)
+  // Re-read local guide progress and companion details without modifying saves.
   const refreshLocalProgress = useCallback((uid: string | null) => {
     setLocalBySlug(readAllLocalProgress(uid));
-    setCompanionBySlug(readAllCompanionTelemetry());
+    setCompanionBySlug(readAllCompanionTelemetry(uid));
   }, []);
 
-  // Read all 14 Firestore docs in parallel (read-only)
+  // Read cloud progress for the guide catalog in parallel.
   const refreshCloudProgress = useCallback(async (uid: string, expectedGen: number) => {
     setCloudLoading(true);
     setCloudIssue(null);
@@ -285,44 +287,66 @@ export default function App() {
     let active = true;
     let unsubscribe: (() => void) | null = null;
 
+    const handleAuthChange = (nextUser: FirebaseUser | null) => {
+      if (!active) return;
+      const gen = ++authGenRef.current;
+      const nextUid = nextUser?.uid ?? null;
+      if (uidRef.current !== nextUid) setCloudBySlug({});
+      uidRef.current = nextUid;
+      setUser(nextUser);
+      setAuthReady(true);
+      refreshLocalProgress(nextUid);
+
+      if (nextUid) {
+        void refreshCloudProgress(nextUid, gen);
+      } else {
+        setCloudIssue(null);
+        setCloudLoading(false);
+      }
+    };
+
     loadFirebaseServices()
       .then((services) => {
-        if (!active || !services) {
-          setAuthReady(true);
-          return;
+        if (!active) return;
+        if (services) {
+          unsubscribe = services.onAuthStateChanged(services.auth, handleAuthChange);
+        } else {
+          handleAuthChange(null);
         }
-        unsubscribe = services.onAuthStateChanged(services.auth, (nextUser) => {
-          const gen = ++authGenRef.current;
-          const nextUid = nextUser?.uid ?? null;
-          uidRef.current = nextUid;
-          setUser(nextUser);
-          setAuthReady(true);
-          refreshLocalProgress(nextUid);
-
-          if (nextUid) {
-            void refreshCloudProgress(nextUid, gen);
-          } else {
-            setCloudBySlug({});
-            setCloudIssue(null);
-            setCloudLoading(false);
-          }
-        });
       })
-      .catch(() => {
-        if (active) {
-          setAuthReady(true);
-        }
-      });
+      .catch(() => handleAuthChange(null));
 
     return () => {
       active = false;
+      authGenRef.current += 1;
       unsubscribe?.();
     };
   }, [refreshCloudProgress, refreshLocalProgress]);
 
-  // Stay fresh when returning from any individual guide tab or changing theme in another tab
+  // Keep the dashboard up to date across guide tabs.
   useEffect(() => {
+    const handleSuiteSso = (message: unknown) => {
+      const uid = uidRef.current;
+      // Firebase's shared persistence drives the auth observer. A suite signal is
+      // only a refresh hint; it must never switch the account or read another UID.
+      if (
+        typeof message === 'object' && message !== null &&
+        'uid' in message && message.uid === uid
+      ) {
+        refreshLocalProgress(uid);
+      }
+    };
+
     const handleStorage = (event: StorageEvent) => {
+      if (event.key === SUITE_SSO_KEY) {
+        if (!event.newValue) return;
+        try {
+          handleSuiteSso(JSON.parse(event.newValue));
+        } catch {
+          // Ignore malformed suite notices.
+        }
+        return;
+      }
       if (event.key === THEME_STORAGE_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
         const nextTheme: HubTheme = event.newValue;
         setTheme(nextTheme);
@@ -338,10 +362,19 @@ export default function App() {
       }
     };
 
+    let suiteChannel: BroadcastChannel | undefined;
+    try {
+      suiteChannel = new BroadcastChannel(SUITE_SSO_KEY);
+      suiteChannel.onmessage = (event) => handleSuiteSso(event.data);
+    } catch {
+      // Storage events and the Firebase auth observer still work without this channel.
+    }
+
     window.addEventListener('storage', handleStorage);
     window.addEventListener('focus', handleVisibilityOrFocus);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
+      suiteChannel?.close();
       window.removeEventListener('storage', handleStorage);
       window.removeEventListener('focus', handleVisibilityOrFocus);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
@@ -366,8 +399,9 @@ export default function App() {
   const handleSignInGoogle = useCallback(async () => {
     try {
       const services = await loadFirebaseServices();
-      if (!services) throw new Error('Cloud SSO is not configured in this build.');
-      await services.signInWithPopup(services.auth, services.googleProvider);
+      if (!services) throw new Error('Cloud sign-in is unavailable.');
+      const { user } = await services.signInWithPopup(services.auth, services.googleProvider);
+      return user;
     } catch (err) {
       throw new Error(formatFirebaseAuthError(err, 'Unable to sign in with Google.'));
     }
@@ -376,8 +410,9 @@ export default function App() {
   const handleSignInEmail = useCallback(async (email: string, password: string) => {
     try {
       const services = await loadFirebaseServices();
-      if (!services) throw new Error('Cloud SSO is not configured in this build.');
-      await services.signInWithEmailAndPassword(services.auth, email, password);
+      if (!services) throw new Error('Cloud sign-in is unavailable.');
+      const { user } = await services.signInWithEmailAndPassword(services.auth, email, password);
+      return user;
     } catch (err) {
       throw new Error(formatFirebaseAuthError(err, 'Unable to sign in with email and password.'));
     }
@@ -386,8 +421,9 @@ export default function App() {
   const handleCreateAccount = useCallback(async (email: string, password: string) => {
     try {
       const services = await loadFirebaseServices();
-      if (!services) throw new Error('Cloud SSO is not configured in this build.');
-      await services.createUserWithEmailAndPassword(services.auth, email, password);
+      if (!services) throw new Error('Cloud sign-in is unavailable.');
+      const { user } = await services.createUserWithEmailAndPassword(services.auth, email, password);
+      return user;
     } catch (err) {
       throw new Error(formatFirebaseAuthError(err, 'Unable to create your account.'));
     }
@@ -396,7 +432,7 @@ export default function App() {
   const handleResetPassword = useCallback(async (email: string) => {
     try {
       const services = await loadFirebaseServices();
-      if (!services) throw new Error('Cloud SSO is not configured in this build.');
+      if (!services) throw new Error('Cloud sign-in is unavailable.');
       await services.sendPasswordResetEmail(services.auth, email);
     } catch (err) {
       throw new Error(formatFirebaseAuthError(err, 'Unable to send password reset email.'));
@@ -421,7 +457,7 @@ export default function App() {
     }
   }, [refreshCloudProgress, refreshLocalProgress]);
 
-  // Reconcile progress for all 14 guides
+  // Reconcile local and cloud progress for each guide.
   const guidesWithProgress = useMemo<GuideWithProgress[]>(
     () =>
       GUIDES.map((guide, catalogIndex) => ({
@@ -442,12 +478,14 @@ export default function App() {
     let started = 0;
     let completed = 0;
     let totalChecked = 0;
+    let totalTrackables = 0;
     for (const { progress } of guidesWithProgress) {
       if (progress.checkedCount > 0) started += 1;
       if (progress.status === 'completed') completed += 1;
       totalChecked += progress.checkedCount;
+      totalTrackables += progress.totalTrackables;
     }
-    return { started, completed, totalChecked };
+    return { started, completed, totalChecked, totalTrackables };
   }, [guidesWithProgress]);
 
   // Series counts for tab badges
@@ -575,7 +613,7 @@ export default function App() {
                   The Crystal Archive
                 </p>
                 <p className="font-mono text-[10.5px] tracking-[0.1em] text-[#5a6477] dark:text-slate-400">
-                  {GUIDES.length} COMPENDIUMS · UNIFIED READ-ONLY SSO
+                  {GUIDES.length} COMPENDIUMS · ONE SHARED ACCOUNT
                 </p>
               </div>
             </div>
@@ -630,13 +668,13 @@ export default function App() {
                     <>
                       <UserCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span className="max-w-[10rem] truncate">
-                        {user.email || user.displayName || 'SSO Account'}
+                        {user.email || user.displayName || 'Guide Account'}
                       </span>
                     </>
                   ) : (
                     <>
                       <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{authReady ? 'Sign In · SSO' : 'Checking SSO…'}</span>
+                      <span>{authReady ? 'Sign In' : 'Checking account…'}</span>
                     </>
                   )}
                 </button>
@@ -691,7 +729,7 @@ export default function App() {
               <p className="mt-1 font-mono text-xl font-medium text-[#171e2b] dark:text-[#f5efe2]">
                 {telemetry.totalChecked.toLocaleString()}
                 <span className="ml-1.5 text-xs text-[#5a6477] dark:text-slate-400">
-                  / {TOTAL_SUITE_TRACKABLES.toLocaleString()}
+                  / {telemetry.totalTrackables.toLocaleString()}
                 </span>
               </p>
             </div>
@@ -704,7 +742,7 @@ export default function App() {
                 {user ? (
                   <>
                     <Cloud className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
-                    <span>{cloudLoading ? 'Syncing Cloud…' : 'Cloud + Local SSO'}</span>
+                    <span>{cloudLoading ? 'Reading cloud saves…' : 'Cloud and this browser'}</span>
                   </>
                 ) : (
                   <>

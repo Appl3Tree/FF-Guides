@@ -1,9 +1,15 @@
+import {
+  FF9_COMPLETION_BY_ROUTE,
+  FF9_COMPLETION_COMMON,
+  type Ff9CompletionSet,
+} from '../data/ff9Completion.generated.ts';
 import type { GuideCatalogEntry, GuideSchemaType } from '../data/guides';
 
 export interface ParsedGuideProgress {
   checkedCount: number;
   updatedAt: number | null;
   profileName?: string;
+  totalTrackables?: number;
 }
 
 export type HubProgressSource = 'cloud' | 'local' | 'none';
@@ -35,6 +41,7 @@ export interface StorageLike {
 
 const COMPANION_KEY_PREFIX = 'ff-guides:companion:';
 const MAX_COMPANION_TEXT_LENGTH = 120;
+const FF9_LOCAL_OWNER_KEY = 'FFIX-Guide.localOwnerUid';
 
 const FORBIDDEN_KEYS: Record<string, boolean> = {
   ['__proto__']: true,
@@ -134,79 +141,94 @@ export function extractTimestampMs(value: unknown): number | null {
   return null;
 }
 
+function countFf9CompletionSlots(
+  completion: Ff9CompletionSet,
+  isComplete: (key: string) => boolean,
+): number {
+  let count = 0;
+  for (const key of completion.keys) {
+    if (isComplete(key)) count += 1;
+  }
+  for (const { id, anyOf, threshold } of completion.groups) {
+    if (isComplete(id) || anyOf?.some(isComplete)) {
+      count += 1;
+    } else if (threshold && threshold.minimum > 0) {
+      let completed = 0;
+      for (const key of threshold.keys) {
+        if (isComplete(key) && ++completed >= threshold.minimum) {
+          count += 1;
+          break;
+        }
+      }
+    }
+  }
+  return count;
+}
+
 function parseFf9Progress(rawData: Record<string, unknown>): ParsedGuideProgress | null {
-  const envelopeUpdatedAt = extractTimestampMs(ownProp(rawData, 'updatedAt'));
   const nestedLibrary = ownProp(rawData, 'library');
   const library = isPlainRecord(nestedLibrary) ? nestedLibrary : rawData;
-
-  const profilesRaw = ownProp(library, 'profiles');
-  if (!Array.isArray(profilesRaw) || profilesRaw.length === 0) {
-    // Fallback if a legacy/simplified ff9 doc contains a flat marks or checked map
-    const flatMarks = ownProp(library, 'marks');
-    if (isPlainRecord(flatMarks)) {
-      let count = 0;
-      let latest = envelopeUpdatedAt;
-      for (const key of Object.keys(flatMarks)) {
-        if (!isSafeProgressKey(key)) continue;
-        const mark = ownProp(flatMarks, key);
-        if (mark === true) {
-          count += 1;
-        } else if (isPlainRecord(mark) && ownProp(mark, 'complete') === true) {
-          count += 1;
-          const markTs = extractTimestampMs(ownProp(mark, 'updatedAt'));
-          if (markTs !== null && (latest === null || markTs > latest)) {
-            latest = markTs;
-          }
-        }
+  const profiles = ownProp(library, 'profiles');
+  const selectedId = ownProp(library, 'selectedProfileId');
+  let activeProfile: Record<string, unknown> | undefined;
+  if (Array.isArray(profiles)) {
+    for (const profile of profiles) {
+      if (!isPlainRecord(profile)) continue;
+      activeProfile ??= profile;
+      if (typeof selectedId === 'string' && ownProp(profile, 'id') === selectedId) {
+        activeProfile = profile;
+        break;
       }
-      return { checkedCount: count, updatedAt: latest };
     }
-    return null;
   }
 
-  const validProfiles = profilesRaw.filter(isPlainRecord);
-  if (validProfiles.length === 0) return null;
+  const profile = activeProfile ?? library;
+  const rawMarks = ownProp(profile, 'marks');
+  const storedMarks = isPlainRecord(rawMarks) ? rawMarks : ownProp(profile, 'checked');
+  const marks = isPlainRecord(storedMarks) ? storedMarks : null;
+  if (!activeProfile && !marks) return null;
 
-  const selectedId = ownProp(library, 'selectedProfileId');
-  const activeProfile =
-    (typeof selectedId === 'string'
-      ? validProfiles.find((profile) => ownProp(profile, 'id') === selectedId)
-      : undefined) ?? validProfiles[0];
-
-  const marks = ownProp(activeProfile, 'marks');
+  // Use the exact slots generated from FFIX-Guide's getTrue100TrackableGroups.
+  // The catalog's FFIX total is the Standard route; saves can select another total.
+  const route = ownProp(profile, 'route');
+  const routeCompletion = FF9_COMPLETION_BY_ROUTE[
+    route === 'excalibur-ii' || route === 'advanced-perfect' ? route : 'standard'
+  ];
+  const totalTrackables = FF9_COMPLETION_COMMON.keys.length + FF9_COMPLETION_COMMON.groups.length
+    + routeCompletion.keys.length + routeCompletion.groups.length;
   let checkedCount = 0;
-  let latest =
-    extractTimestampMs(ownProp(activeProfile, 'updatedAt')) ?? envelopeUpdatedAt;
+  let latest = extractTimestampMs(ownProp(rawData, 'updatedAt'));
+  if (profile !== rawData) {
+    const profileUpdatedAt = extractTimestampMs(ownProp(profile, 'updatedAt'));
+    if (profileUpdatedAt !== null && (latest === null || profileUpdatedAt > latest)) {
+      latest = profileUpdatedAt;
+    }
+  }
 
-  if (isPlainRecord(marks)) {
-    for (const key of Object.keys(marks)) {
+  if (marks) {
+    const isComplete = (key: string) => {
+      const mark = ownProp(marks, key);
+      return mark === true || (isPlainRecord(mark) && ownProp(mark, 'complete') === true);
+    };
+    checkedCount = countFf9CompletionSlots(FF9_COMPLETION_COMMON, isComplete)
+      + countFf9CompletionSlots(routeCompletion, isComplete);
+
+    // Non-counting marks still reflect when the player last worked on this save.
+    for (const key in marks) {
       if (!isSafeProgressKey(key)) continue;
       const mark = ownProp(marks, key);
-      if (mark === true) {
-        checkedCount += 1;
-      } else if (isPlainRecord(mark) && ownProp(mark, 'complete') === true) {
-        checkedCount += 1;
-        const markTs = extractTimestampMs(ownProp(mark, 'updatedAt'));
-        if (markTs !== null && (latest === null || markTs > latest)) {
-          latest = markTs;
-        }
+      if (!isPlainRecord(mark) || ownProp(mark, 'complete') !== true) continue;
+      const markUpdatedAt = extractTimestampMs(ownProp(mark, 'updatedAt'));
+      if (markUpdatedAt !== null && (latest === null || markUpdatedAt > latest)) {
+        latest = markUpdatedAt;
       }
     }
   }
 
-  if (envelopeUpdatedAt !== null && (latest === null || envelopeUpdatedAt > latest)) {
-    latest = envelopeUpdatedAt;
-  }
-
-  const rawName = ownProp(activeProfile, 'name');
-  const profileName =
-    typeof rawName === 'string' && rawName.trim().length > 0
-      ? rawName.trim().slice(0, 40)
-      : undefined;
-
-  return profileName
-    ? { checkedCount, updatedAt: latest, profileName }
-    : { checkedCount, updatedAt: latest };
+  const rawName = ownProp(profile, 'name');
+  const profileName = typeof rawName === 'string' ? rawName.trim().slice(0, 40) : '';
+  const result = { checkedCount, totalTrackables, updatedAt: latest };
+  return profileName ? { ...result, profileName } : result;
 }
 
 /**
@@ -221,6 +243,7 @@ export function extractCheckedCount(
 ): ParsedGuideProgress {
   const empty: ParsedGuideProgress = { checkedCount: 0, updatedAt: null };
   if (!isPlainRecord(rawData)) return empty;
+  if (schemaType === 'ff9') return parseFf9Progress(rawData) ?? empty;
 
   const updatedAt = extractTimestampMs(ownProp(rawData, 'updatedAt'));
 
@@ -256,10 +279,6 @@ export function extractCheckedCount(
       return empty;
     }
 
-    case 'ff9': {
-      return parseFf9Progress(rawData) ?? empty;
-    }
-
     case 'ffta':
     case 'ffta2': {
       // Firestore docs wrap `{ checked: Record<string, boolean>, guideSlug, schemaVersion, updatedAt }`;
@@ -273,7 +292,7 @@ export function extractCheckedCount(
   }
 }
 
-function hasRecognizedPayload(schemaType: GuideSchemaType, parsed: unknown): boolean {
+function hasRecognizedPayload(schemaType: Exclude<GuideSchemaType, 'ff9'>, parsed: unknown): boolean {
   if (!isPlainRecord(parsed)) return false;
   switch (schemaType) {
     case 'v2-checked':
@@ -288,8 +307,6 @@ function hasRecognizedPayload(schemaType: GuideSchemaType, parsed: unknown): boo
         isPlainRecord(ownProp(parsed, 'checked'))
       );
     }
-    case 'ff9':
-      return parseFf9Progress(parsed) !== null;
     case 'ffta':
     case 'ffta2':
       return true;
@@ -316,6 +333,16 @@ function resolveReadOnlyStorage(storage?: StorageLike | null): StorageLike | nul
     return window.localStorage;
   } catch {
     return null;
+  }
+}
+
+function isForeignFf9Owner(store: StorageLike, uid: string | null): boolean {
+  try {
+    const ownerUid = store.getItem(FF9_LOCAL_OWNER_KEY)?.trim();
+    return Boolean(ownerUid && ownerUid !== uid);
+  } catch {
+    // Don't expose an unscoped save if its ownership could not be checked.
+    return true;
   }
 }
 
@@ -346,6 +373,7 @@ function parseCompanionPlaystyle(value: unknown): CompanionPlaystyle | null {
 export function readCompanionTelemetry(
   slug: string,
   storage?: StorageLike | null,
+  uid: string | null = null,
 ): CompanionTelemetry | null {
   if (typeof slug !== 'string') return null;
   const cleanSlug = slug.trim();
@@ -353,6 +381,8 @@ export function readCompanionTelemetry(
 
   const store = resolveReadOnlyStorage(storage);
   if (!store) return null;
+  const cleanUid = (typeof uid === 'string' ? uid.trim() : '') || null;
+  if (cleanSlug === 'ff9' && isForeignFf9Owner(store, cleanUid)) return null;
 
   let rawText: string | null = null;
   try {
@@ -438,9 +468,11 @@ export function readLocalGuideProgress(
       } catch {
         continue;
       }
-      if (!hasRecognizedPayload(guide.schemaType, parsed)) continue;
-      const extracted = extractCheckedCount(guide.schemaType, parsed, guide.slug);
-      if (isBetterProgress(extracted, best)) {
+      const schemaType = guide.schemaType;
+      const extracted = schemaType === 'ff9'
+        ? (isPlainRecord(parsed) ? parseFf9Progress(parsed) : null)
+        : (hasRecognizedPayload(schemaType, parsed) ? extractCheckedCount(schemaType, parsed, guide.slug) : null);
+      if (extracted && isBetterProgress(extracted, best)) {
         best = extracted;
       }
     }
@@ -448,6 +480,7 @@ export function readLocalGuideProgress(
   };
 
   const isForeignSingleKeyOwner = (): boolean => {
+    if (guide.schemaType === 'ff9') return isForeignFf9Owner(store, cleanUid);
     if (!cleanUid) return false;
     const ownerKeys: readonly string[] =
       guide.schemaType === 'ffta2'
@@ -515,8 +548,6 @@ export function reconcileHubDisplay(
   cloud: ParsedGuideProgress | null,
   totalTrackables: number,
 ): ReconciledGuideProgress {
-  const safeTotal = Number.isFinite(totalTrackables) ? Math.max(0, Math.floor(totalTrackables)) : 0;
-
   let chosen: ParsedGuideProgress | null = null;
   let source: HubProgressSource = 'none';
 
@@ -541,6 +572,8 @@ export function reconcileHubDisplay(
     source = 'none';
   }
 
+  const selectedTotal = (chosen ?? local)?.totalTrackables ?? totalTrackables;
+  const safeTotal = Number.isFinite(selectedTotal) ? Math.max(0, Math.floor(selectedTotal)) : 0;
   const rawCheckedCount = chosen ? Math.max(0, Math.floor(chosen.checkedCount)) : 0;
   const checkedCount = safeTotal > 0 ? Math.min(rawCheckedCount, safeTotal) : rawCheckedCount;
   const percent = clampPercent(checkedCount, safeTotal);

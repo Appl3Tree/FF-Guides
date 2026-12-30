@@ -18,6 +18,27 @@ import { extractCheckedCount, type ParsedGuideProgress } from './progressReaders
 export { firebaseEnabled };
 export type { User as FirebaseUser };
 
+export const SUITE_SSO_KEY = 'ff-guides:sso';
+
+export function broadcastSuiteSso(uid: string | null): void {
+  const message = { uid, updatedAt: Date.now() };
+  try {
+    window.localStorage.setItem(SUITE_SSO_KEY, JSON.stringify(message));
+  } catch {
+    // Storage may be unavailable even when BroadcastChannel works.
+  }
+  try {
+    const channel = new BroadcastChannel(SUITE_SSO_KEY);
+    try {
+      channel.postMessage(message);
+    } finally {
+      channel.close();
+    }
+  } catch {
+    // Not all browsers support BroadcastChannel.
+  }
+}
+
 export interface HubFirebaseServices {
   app: FirebaseApp;
   auth: Auth;
@@ -50,7 +71,19 @@ export async function loadFirebaseServices(): Promise<HubFirebaseServices | null
       ]);
       const existing = appMod.getApps()[0];
       const app = existing ?? appMod.initializeApp(firebaseConfig);
-      const auth = authMod.getAuth(app);
+      let auth: Auth;
+      try {
+        auth = authMod.initializeAuth(app, {
+          persistence: authMod.browserLocalPersistence,
+          popupRedirectResolver: authMod.browserPopupRedirectResolver,
+        });
+      } catch (error) {
+        if (!(error instanceof Error && 'code' in error && error.code === 'auth/already-initialized')) {
+          throw error;
+        }
+        auth = authMod.getAuth(app);
+        await authMod.setPersistence(auth, authMod.browserLocalPersistence);
+      }
       const db = firestoreMod.getFirestore(app);
       const googleProvider = new authMod.GoogleAuthProvider();
       googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -83,7 +116,7 @@ export interface CloudReadSummary {
 }
 
 /**
- * Strictly read-only Firestore aggregation across all 14 guide slugs in parallel.
+ * Strictly read-only Firestore aggregation across the guide catalog in parallel.
  * Uses `Promise.allSettled` so a missing or unreadable guide document never blocks the hub.
  */
 export async function readAllCloudGuideProgress(
@@ -149,7 +182,7 @@ export function formatFirebaseAuthError(error: unknown, fallback: string): strin
     case 'auth/popup-blocked':
       return 'Your browser blocked the Google sign-in popup. Allow popups for this site and retry.';
     case 'auth/network-request-failed':
-      return 'Network error while reaching Firebase Authentication. Check your connection.';
+      return 'Could not connect to cloud sign-in. Check your internet connection.';
     default:
       return fallback;
   }
