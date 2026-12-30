@@ -1,8 +1,18 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Cloud, LogOut, Mail, RefreshCw, ShieldCheck, X } from 'lucide-react';
 import { broadcastSuiteSso, type FirebaseUser } from '../lib/firebase';
 
 type AuthMode = 'signin' | 'signup' | 'reset';
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]:not([tabindex="-1"])',
+  'button:not([disabled]):not([tabindex="-1"])',
+  'input:not([disabled]):not([type="hidden"]):not([tabindex="-1"])',
+  'select:not([disabled]):not([tabindex="-1"])',
+  'textarea:not([disabled]):not([tabindex="-1"])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
 
 interface AuthModalProps {
   open: boolean;
@@ -29,8 +39,9 @@ export function AuthModal({
   onSignOut,
   onRefreshCloud,
 }: AuthModalProps) {
-  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const pointerDownOnBackdropRef = useRef(false);
   const formRevisionRef = useRef(0);
   const titleId = useId();
   const emailId = useId();
@@ -50,16 +61,93 @@ export function AuthModal({
     setNotice(null);
   }, []);
 
+  const dismiss = useCallback(() => {
+    clearForm();
+    onClose();
+  }, [clearForm, onClose]);
+
+  const dismissRef = useRef(dismiss);
+  dismissRef.current = dismiss;
+  const busyRef = useRef(busy);
+  busyRef.current = busy;
+
+  // Use a body-portaled role="dialog" overlay instead of <dialog>.showModal() so browser
+  // password-manager popups (e.g. iCloud Passwords) injected onto <body>/<html> are never
+  // marked inert by the HTML top-layer modal trap.
   useEffect(() => {
-    const dialog = dialogRef.current;
     if (!open) {
       clearForm();
-      dialog?.close();
-    } else if (dialog && !dialog.open) {
-      const focused = document.activeElement;
-      previousFocusRef.current = focused instanceof HTMLElement ? focused : null;
-      dialog.showModal();
+      return;
     }
+
+    const focused = document.activeElement;
+    previousFocusRef.current = focused instanceof HTMLElement ? focused : null;
+    pointerDownOnBackdropRef.current = false;
+
+    const appRoot = document.getElementById('root') as (HTMLElement & { inert?: boolean }) | null;
+    const prevRootInert = appRoot?.inert ?? false;
+    const prevRootAriaHidden = appRoot?.getAttribute('aria-hidden') ?? null;
+    if (appRoot) {
+      appRoot.inert = true;
+      appRoot.setAttribute('aria-hidden', 'true');
+    }
+
+    const bodyWasLocked = document.body.classList.contains('overflow-hidden');
+    document.body.classList.add('overflow-hidden');
+
+    const dialog = dialogRef.current;
+    if (dialog) {
+      const firstFocusable = dialog.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+      (firstFocusable ?? dialog).focus({ preventScroll: true });
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (!busyRef.current) {
+          event.preventDefault();
+          dismissRef.current();
+        }
+        return;
+      }
+      if (event.key !== 'Tab' || !dialog) return;
+      const focusables = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+        (el) => el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== 'hidden',
+      );
+      if (focusables.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active) || active === dialog) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (appRoot) {
+        appRoot.inert = prevRootInert;
+        if (prevRootAriaHidden === null) appRoot.removeAttribute('aria-hidden');
+        else appRoot.setAttribute('aria-hidden', prevRootAriaHidden);
+      }
+      if (!bodyWasLocked) document.body.classList.remove('overflow-hidden');
+      const prior = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prior && prior.isConnected) {
+        requestAnimationFrame(() => prior.focus());
+      }
+    };
   }, [open, clearForm]);
 
   // An account change can also come from another guide tab.
@@ -70,22 +158,15 @@ export function AuthModal({
     setNotice(null);
   }, [user?.uid]);
 
-  const dismiss = () => {
-    clearForm();
-    onClose();
+  const handleBackdropPointerDown: React.PointerEventHandler<HTMLDivElement> = (event) => {
+    pointerDownOnBackdropRef.current = event.target === event.currentTarget;
   };
 
-  const handleDialogClose = () => {
-    if (open) dismiss();
-    const prior = previousFocusRef.current;
-    previousFocusRef.current = null;
-    if (prior && prior.isConnected) {
-      requestAnimationFrame(() => prior.focus());
-    }
-  };
-
-  const handleBackdropClick: React.MouseEventHandler<HTMLDialogElement> = (event) => {
-    if (event.target === dialogRef.current) dismiss();
+  const handleBackdropClick: React.MouseEventHandler<HTMLDivElement> = (event) => {
+    const shouldClose =
+      !busy && pointerDownOnBackdropRef.current && event.target === event.currentTarget;
+    pointerDownOnBackdropRef.current = false;
+    if (shouldClose) dismiss();
   };
 
   const handleGoogleClick = async () => {
@@ -162,19 +243,26 @@ export function AuthModal({
     }
   };
 
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      onCancel={(event) => {
-        event.preventDefault();
-        dismiss();
+  if (!open) return null;
+
+  return createPortal(
+    <div
+      className="archive-dialog-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
+      onPointerDown={handleBackdropPointerDown}
+      onPointerCancel={() => {
+        pointerDownOnBackdropRef.current = false;
       }}
-      onClose={handleDialogClose}
       onClick={handleBackdropClick}
-      className="archive-dialog w-full max-w-md rounded-2xl border border-[#c7b58d] bg-[#fffdf7] p-0 text-[#171e2b] shadow-2xl dark:border-[#d4af5f]/35 dark:bg-[#0e1422] dark:text-[#f1ede4]"
     >
-      <div className="p-6">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="archive-dialog max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#c7b58d] bg-[#fffdf7] p-0 text-[#171e2b] shadow-2xl dark:border-[#d4af5f]/35 dark:bg-[#0e1422] dark:text-[#f1ede4]"
+      >
+        <div className="p-6">
         <div className="flex items-start justify-between gap-4 border-b border-[#dfd2b5] pb-4 dark:border-slate-700/70">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8c661c] dark:text-[#d4af5f]">
@@ -390,7 +478,9 @@ export function AuthModal({
             </form>
           </div>
         )}
+        </div>
       </div>
-    </dialog>
+    </div>,
+    document.body,
   );
 }

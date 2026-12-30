@@ -533,14 +533,10 @@ html.dark .archive-progress-complete::-moz-progress-bar {
   background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
 }
 
-/* Native <dialog> backdrop styling */
-.archive-dialog::backdrop {
+/* Accessible modal backdrop styling (body-portaled to stay compatible with password-manager overlays) */
+.archive-dialog-backdrop {
   background-color: rgba(5, 8, 17, 0.76);
   backdrop-filter: blur(4px);
-}
-
-.archive-dialog:not([open]) {
-  display: none;
 }
 
 /* ==========================================================================
