@@ -373,7 +373,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     accentClass: 'border-t-fuchsia-700/90 dark:border-t-cyan-400/85',
     crestColorClass: 'text-fuchsia-800 dark:text-cyan-300',
     schemaType: 'v2-checked',
-    localStorageKeys: ['ff102Guide.state.v2'],
+    localStorageKeys: ['ff10_2Guide.state.v2'],
   },
   {
     slug: 'ff15',
