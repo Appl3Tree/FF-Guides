@@ -1114,5 +1114,36 @@ export const GameCardCrest = memo(function GameCardCrest({
           <path d="M29 44 L27 57 L32 53.5 L37 57 L35 44" fill="var(--crest-ffta2-crimson)" fillOpacity="0.88" stroke="var(--crest-ffta2-gold)" strokeWidth="1" strokeLinejoin="round" />
         </svg>
       );
+
+    // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
+    case 'ff4-tay':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('moon')} x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="55%" stopColor="#a855f7" />
+              <stop offset="100%" stopColor="#fbbf24" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="24" stroke={`url(#${id('moon')})`} strokeWidth="1.6" strokeDasharray="3 3" />
+          <path
+            d="M37 12 A20 20 0 1 0 37 52 A14.5 14.5 0 1 1 37 12 Z"
+            fill={`url(#${id('moon')})`}
+            fillOpacity="0.85"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
+          <polygon
+            points="44,21 47,29 55,32 47,35 44,43 41,35 33,32 41,29"
+            fill="#fbbf24"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+          <circle cx="24" cy="24" r="2" fill="#38bdf8" />
+          <circle cx="20" cy="38" r="1.5" fill="#fbbf24" />
+        </svg>
+      );
   }
 });

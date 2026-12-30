@@ -32,6 +32,7 @@ export type GuideSlug =
   | 'fft'
   | 'ffta'
   | 'ffta2'
+  | 'ff4-tay'
   | 'ff-type-0'
   | 'woff';
 
@@ -581,6 +582,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
   },
 
   // Spin-Offs
+  {
+    slug: 'ff4-tay',
+    repo: 'FFIV-TAY-Guide',
+    title: 'Final Fantasy IV: The After Years',
+    subtitle: 'True Moon 10-Tale 100% Companion',
+    url: 'https://appl3tree.github.io/FFIV-TAY-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2008 / 2015',
+    releaseSortYear: 2008,
+    platforms: 'PC · Mobile · PSP · WiiWare',
+    highlights: [
+      '10 Tales · Age of the Moon Dial',
+      '11 Tails · 21 Small Tails · 28 Bands',
+      '3D Lunar Eidolons & PSP Lost Babil',
+    ],
+    totalTrackables: 182,
+    editionTag: 'True Moon Eclipse',
+    accentClass: 'border-t-purple-600/90 dark:border-t-purple-400/90',
+    crestColorClass: 'text-purple-700 dark:text-purple-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff4tayGuide.state.v2'],
+  },
   {
     slug: 'ff-type-0',
     repo: 'FFType0-Guide',
