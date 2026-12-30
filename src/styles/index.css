@@ -820,6 +820,35 @@ html.dark [data-game='ff10'] {
   --crest-ff10-pyrefly: #fbbf24;
 }
 
+/* 5c. FFX-2 — Gullwings Celsius Cyan, Songstress Magenta & Sphere Break Gold */
+[data-game='ff10-2'] {
+  --game-accent-1: #0e7490;
+  --game-accent-2: #be185d;
+  --game-wash: rgba(190, 24, 93, 0.1);
+  --game-hover-ring: rgba(34, 211, 238, 0.32);
+  --game-medallion-bg: linear-gradient(145deg, #ecfeff 0%, #fdf2f8 100%);
+  --game-medallion-border: rgba(190, 24, 93, 0.38);
+  --game-badge-bg: #fdf2f8;
+  --game-badge-border: rgba(190, 24, 93, 0.36);
+  --game-badge-text: #9d174d;
+  --crest-ff102-cyan: #0891b2;
+  --crest-ff102-magenta: #be185d;
+  --crest-ff102-amber: #b45309;
+}
+html.dark [data-game='ff10-2'] {
+  --game-accent-1: #22d3ee;
+  --game-accent-2: #f472b6;
+  --game-wash: rgba(34, 211, 238, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(14, 116, 144, 0.48) 0%, rgba(157, 23, 77, 0.34) 55%, rgba(9, 13, 30, 0.94) 100%);
+  --game-medallion-border: rgba(34, 211, 238, 0.48);
+  --game-badge-bg: rgba(157, 23, 77, 0.45);
+  --game-badge-border: rgba(244, 114, 182, 0.46);
+  --game-badge-text: #fbcfe8;
+  --crest-ff102-cyan: #22d3ee;
+  --crest-ff102-magenta: #f472b6;
+  --crest-ff102-amber: #fbbf24;
+}
+
 /* 6. FFXIII — Cocoon Ice-Azure Crystal & Pearl Violet (chamfered ATB glass) */
 [data-game='ff13'] {
   --game-accent-1: #1d4ed8;

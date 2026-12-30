@@ -586,6 +586,42 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 5c. FFX-2 — Gullwings Celsius Wing & Y-R-P Tri-Dressphere Crest
+    case 'ff10-2':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('wing')} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="var(--crest-ff102-cyan)" />
+              <stop offset="55%" stopColor="var(--crest-ff102-magenta)" />
+              <stop offset="100%" stopColor="var(--crest-ff102-amber)" />
+            </linearGradient>
+          </defs>
+          {/* Outer Garment Grid Ring */}
+          <circle cx="32" cy="32" r="24" stroke={`url(#${id('wing')})`} strokeWidth="1.6" strokeOpacity="0.88" />
+          {/* Swept Gullwing Arcs */}
+          <path
+            d="M11 28 C19 18 26 24 32 32 C38 24 45 18 53 28 C44 26 38 30 32 37 C26 30 20 26 11 28 Z"
+            fill={`url(#${id('wing')})`}
+            fillOpacity="0.28"
+            stroke={`url(#${id('wing')})`}
+            strokeWidth="1.4"
+          />
+          {/* Y-R-P Tri-Sphere Nodes */}
+          <circle cx="32" cy="18" r="4.8" fill="var(--crest-ff102-cyan)" stroke="#ffffff" strokeWidth="1.2" />
+          <circle cx="20" cy="41" r="4.8" fill="var(--crest-ff102-amber)" stroke="#ffffff" strokeWidth="1.2" />
+          <circle cx="44" cy="41" r="4.8" fill="var(--crest-ff102-magenta)" stroke="#ffffff" strokeWidth="1.2" />
+          {/* Triangle Garment Grid Links */}
+          <path
+            d="M32 23 L23 37 L41 37 Z"
+            stroke="var(--crest-ff102-cyan)"
+            strokeWidth="1.25"
+            strokeOpacity="0.82"
+          />
+          <circle cx="32" cy="33" r="3" fill="#ffffff" fillOpacity="0.92" />
+        </svg>
+      );
+
     // 6. FFXIII — Cocoon Crystal-Shell Sphere & Gran Pulse Pillar
     case 'ff13':
       return (

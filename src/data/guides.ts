@@ -22,6 +22,7 @@ export type GuideSlug =
   | 'ff8'
   | 'ff9'
   | 'ff10'
+  | 'ff10-2'
   | 'ff15'
   | 'ff16'
   | 'ff13'
@@ -351,6 +352,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-cyan-800 dark:text-cyan-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff10Guide.state.v2'],
+  },
+  {
+    slug: 'ff10-2',
+    repo: 'FFX-2-Guide',
+    title: 'Final Fantasy X-2 HD',
+    subtitle: 'Gullwings 100.0% Decimal Companion',
+    url: 'https://appl3tree.github.io/FFX-2-Guide/',
+    series: 'Mainline',
+    releaseYear: '2003 / 2013',
+    releaseSortYear: 2003,
+    platforms: 'PC · PS5 · PS4 · Switch · Xbox',
+    highlights: [
+      '24 Decimal Stops (100.0% 1-Run) · 15 Episodes · 10 Crimson Spheres',
+      '19 Dresspheres · 16 Blue Bullets · 64 Garment Grids · 43 Oversoul Families',
+      '10 Fiend Arena Cups · Via Infinito 100F · Last Mission 80F · 35 Trophies',
+    ],
+    totalTrackables: 170,
+    editionTag: 'Gullwings // HD + Last Mission',
+    accentClass: 'border-t-fuchsia-700/90 dark:border-t-cyan-400/85',
+    crestColorClass: 'text-fuchsia-800 dark:text-cyan-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff102Guide.state.v2'],
   },
   {
     slug: 'ff15',
