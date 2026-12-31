@@ -1223,6 +1223,38 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 30. Final Fantasy Crystal Chronicles — Tipa Crystal Chalice & Myrrh Dew Drop
+    case 'ffcc':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('myrrh')} x1="16" y1="8" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#34d399" />
+              <stop offset="55%" stopColor="#f59e0b" />
+              <stop offset="100%" stopColor="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M32 7 L38 19 L32 26 L26 19 Z"
+            fill="#34d399"
+            fillOpacity="0.9"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M17 22 H47 L41 38 C39 43 25 43 23 38 Z"
+            fill={`url(#${id('myrrh')})`}
+            fillOpacity="0.28"
+            stroke={`url(#${id('myrrh')})`}
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <path d="M32 42 V53 M21 53 H43" stroke="#f59e0b" strokeWidth="2.1" strokeLinecap="round" />
+          <circle cx="32" cy="32" r="3" fill="#34d399" />
+        </svg>
+      );
+
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

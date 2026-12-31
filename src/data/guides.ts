@@ -37,6 +37,7 @@ export type GuideSlug =
   | 'ffta2'
   | 'ff4-tay'
   | 'ff-sop'
+  | 'ffcc'
   | 'ff-type-0'
   | 'woff';
 
@@ -717,6 +718,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-rose-700 dark:text-violet-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ffSopGuide.state.v2'],
+  },
+  {
+    slug: 'ffcc',
+    repo: 'FFCC-Guide',
+    title: 'Final Fantasy Crystal Chronicles',
+    subtitle: 'Caravan 100% Almanac · Remastered & GameCube',
+    url: 'https://appl3tree.github.io/FFCC-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2003 / 2020',
+    releaseSortYear: 2003,
+    platforms: 'PS4 · Switch · Android · GameCube',
+    highlights: [
+      '14 Base + 13 Hard Dungeons · 5-Spell Unknown Element',
+      '79/73 Artifacts · Ordered Spell Fusion · 4 Tribes & 8 Trades',
+      'Yr 12/13 Alchemist Guards · 23 Stamps · 35 Mimics · RA #3885',
+    ],
+    totalTrackables: 82,
+    editionTag: 'Myrrh Chalice // Tipa',
+    accentClass: 'border-t-emerald-700/90 dark:border-t-emerald-400/90',
+    crestColorClass: 'text-emerald-700 dark:text-emerald-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffccGuide.state.v2'],
   },
   {
     slug: 'woff',
