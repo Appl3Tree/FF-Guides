@@ -518,7 +518,7 @@ export const AnthologyEmblem = memo(function AnthologyEmblem({
       </div>
 
       <p className="anthology-caption mx-auto mt-1 max-w-2xl px-2 text-center text-xs leading-relaxed sm:text-sm">
-        {guideCount} completionist guides with unified progress tracking and optional cloud sync.
+        {guideCount} interactive 100% guides with shared progress tracking and optional cloud sync.
       </p>
     </div>
   );

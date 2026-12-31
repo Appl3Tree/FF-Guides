@@ -272,7 +272,7 @@ export function AuthModal({
               id={titleId}
               className="mt-1 font-display text-xl font-bold tracking-wide text-[#171e2b] dark:text-[#f5efe2]"
             >
-              {user ? 'Archive Cloud Account' : 'Sign In to Cloud Progress'}
+              {user ? 'Your account' : 'Sign in to see your progress'}
             </h2>
           </div>
           <button
@@ -291,8 +291,8 @@ export function AuthModal({
             aria-hidden="true"
           />
           <p>
-            Sign in once to use the same account across the guides in this archive. You can view
-            your cloud saves here without changing them.
+            Use the same account in every guide. This page shows your saved progress without
+            changing it.
           </p>
         </div>
 
@@ -337,7 +337,7 @@ export function AuthModal({
                   className={cloudLoading ? 'h-4 w-4 animate-spin' : 'h-4 w-4'}
                   aria-hidden="true"
                 />
-                <span>{cloudLoading ? 'Reading Cloud…' : 'Refresh Cloud'}</span>
+                <span>{cloudLoading ? 'Checking Cloud…' : 'Refresh Cloud'}</span>
               </button>
               <button
                 type="button"
@@ -387,14 +387,14 @@ export function AuthModal({
 
             <div
               role="group"
-              aria-label="Email authentication mode"
+              aria-label="Email sign-in options"
               className="grid grid-cols-3 gap-1 rounded-xl border border-[#dfd2b5] bg-[#f4eee0] p-1 dark:border-slate-700/80 dark:bg-[#0a0f1c]"
             >
               {(
                 [
                   ['signin', 'Sign In'],
-                  ['signup', 'Create'],
-                  ['reset', 'Reset'],
+                  ['signup', 'Create account'],
+                  ['reset', 'Reset password'],
                 ] as const
               ).map(([nextMode, label]) => (
                 <button
