@@ -1198,6 +1198,31 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 29. Stranger of Paradise: Final Fantasy Origin — Shattered Chaos Crystal & Soul-Burst Ember
+    case 'ff-sop':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('chaos')} x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#f43f5e" />
+              <stop offset="55%" stopColor="#9f1239" />
+              <stop offset="100%" stopColor="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <polygon
+            points="32,8 50,24 44,54 20,54 14,24"
+            fill={`url(#${id('chaos')})`}
+            fillOpacity="0.28"
+            stroke={`url(#${id('chaos')})`}
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path d="M32 8 L27 30 L43 35 L20 54" stroke="#c4b5fd" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M14 24 L27 30 M50 24 L37 29" stroke="#fbbf24" strokeOpacity="0.7" strokeWidth="1.2" />
+          <circle cx="32" cy="30" r="3.6" fill="#fbbf24" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      );
+
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

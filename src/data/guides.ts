@@ -36,6 +36,7 @@ export type GuideSlug =
   | 'ffta'
   | 'ffta2'
   | 'ff4-tay'
+  | 'ff-sop'
   | 'ff-type-0'
   | 'woff';
 
@@ -694,6 +695,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-red-700 dark:text-red-400',
     schemaType: 'v2-checked',
     localStorageKeys: ['ffType0Guide.state.v2'],
+  },
+  {
+    slug: 'ff-sop',
+    repo: 'FF-SoP-Guide',
+    title: 'Stranger of Paradise: Final Fantasy Origin',
+    subtitle: 'Chaos Shrine 100% Codex · Base + 3 DLCs',
+    url: 'https://appl3tree.github.io/FF-SoP-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2022 / 2023',
+    releaseSortYear: 2022,
+    platforms: 'PS5 · PS4 · Xbox · PC (Steam / Epic)',
+    highlights: [
+      '16 Main Missions · 24 Side (7 Purple Orbs)',
+      '35 Jobs · 400–800% Affinity · Fuse',
+      '3 Season Pass DLCs · Rift F30+ · 83 Trophies',
+    ],
+    totalTrackables: 105,
+    editionTag: 'Chaos Shrine // Lufenia',
+    accentClass: 'border-t-rose-700/90 dark:border-t-violet-400/90',
+    crestColorClass: 'text-rose-700 dark:text-violet-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffSopGuide.state.v2'],
   },
   {
     slug: 'woff',
