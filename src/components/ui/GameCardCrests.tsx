@@ -1281,6 +1281,32 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 32. Final Fantasy Dimensions — Split Solar-Light & Eclipse-Dark Crystal
+    case 'ff-dimensions':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <polygon
+            points="32,7 15,32 32,57"
+            fill="#fbbf24"
+            fillOpacity="0.88"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="32,7 49,32 32,57"
+            fill="#9333ea"
+            fillOpacity="0.88"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <line x1="32" y1="7" x2="32" y2="57" stroke="#ffffff" strokeWidth="1.6" />
+          <circle cx="24" cy="32" r="2.2" fill="#fffbeb" />
+          <circle cx="40" cy="32" r="2.2" fill="#f3e8ff" />
+        </svg>
+      );
+
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

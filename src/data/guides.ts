@@ -39,6 +39,7 @@ export type GuideSlug =
   | 'ff-sop'
   | 'ffcc'
   | 'ffmq'
+  | 'ff-dimensions'
   | 'ff-type-0'
   | 'woff';
 
@@ -763,6 +764,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-sky-700 dark:text-sky-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ffmqGuide.state.v2'],
+  },
+  {
+    slug: 'ff-dimensions',
+    repo: 'FFD-Guide',
+    title: 'Final Fantasy Dimensions',
+    subtitle: 'Light & Dark 100% Grimoire · iOS / Android',
+    url: 'https://appl3tree.github.io/FFD-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2010 / 2012',
+    releaseSortYear: 2012,
+    platforms: 'iOS · Android (2012) · JP Feature-Phone (2010)',
+    highlights: [
+      '18 Jobs (Dragoon=Light · Ranger=Dark) · 49 F-Abilities · 204 JP',
+      '14 Eidolons · 46 Memories (235 Pts) · 8 Tails · World of Anguish',
+      'Gladiators’ Hall (Adamantoise · Gigantuar · Ω Weapon Lv.1–6)',
+    ],
+    totalTrackables: 70,
+    editionTag: 'Light & Dark // Eclipse',
+    accentClass: 'border-t-purple-700/90 dark:border-t-amber-400/90',
+    crestColorClass: 'text-purple-700 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffdGuide.state.v2'],
   },
   {
     slug: 'woff',
