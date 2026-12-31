@@ -40,6 +40,7 @@ export type GuideSlug =
   | 'ffcc'
   | 'ffmq'
   | 'ff-dimensions'
+  | 'dissidia-012'
   | 'ff-type-0'
   | 'woff';
 
@@ -786,6 +787,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-purple-700 dark:text-amber-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ffdGuide.state.v2'],
+  },
+  {
+    slug: 'dissidia-012',
+    repo: 'Dissidia-012-Guide',
+    title: 'Dissidia 012 [duodecim] Final Fantasy',
+    subtitle: '100% Cycle Codex · Scenarios 012 / 013 / 000 & Labyrinth 99F',
+    url: 'https://appl3tree.github.io/Dissidia-012-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2011',
+    releaseSortYear: 2011,
+    platforms: 'PSP · PS Vita BC (NA / EU / JP)',
+    highlights: [
+      'Scenarios 012 · 013 · 000 (Southern Lufenia & Act V) · 20 Reports',
+      '31 Warriors (+ Aerith Assist) · 34 Lv.100 Exclusives · 11 Sets',
+      'Labyrinth (DEM 98F → HER 99F) · 59 Summonstones · RA #3515',
+    ],
+    totalTrackables: 103,
+    editionTag: 'Cosmos // Chaos Cycle',
+    accentClass: 'border-t-sky-600/90 dark:border-t-rose-400/90',
+    crestColorClass: 'text-sky-700 dark:text-rose-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['dissidia012Guide.state.v2'],
   },
   {
     slug: 'woff',

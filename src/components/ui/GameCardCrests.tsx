@@ -1281,6 +1281,31 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 33. Dissidia 012 [duodecim] — Crossed Cosmos Silver & Chaos Crimson Cycle Blades
+    case 'dissidia-012':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.45" />
+          <path
+            d="M14 48 L47 15 L50 18 L17 51 Z"
+            fill="#7dd3fc"
+            fillOpacity="0.9"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M50 48 L17 15 L14 18 L47 51 Z"
+            fill="#e11d48"
+            fillOpacity="0.9"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+          <polygon points="32,18 40,32 32,46 24,32" fill="#fbbf24" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+      );
+
     // 32. Final Fantasy Dimensions — Split Solar-Light & Eclipse-Dark Crystal
     case 'ff-dimensions':
       return (
