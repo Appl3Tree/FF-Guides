@@ -688,7 +688,7 @@ export default function App() {
           </div>
 
           {/* Open Borderless Prelude Crystal & Celestial Astrolabe Title Lockup */}
-          <AnthologyEmblem />
+          <AnthologyEmblem guideCount={GUIDES.length} />
 
           <div className="archive-ornament-rule mt-1" aria-hidden="true">
             <span className="h-2 w-2 rotate-45 border border-[#1d4ed8]/70 bg-[#d4af5f]/35 dark:border-[#7dd3fc]/80 dark:bg-[#38bdf8]/35" />

@@ -35,6 +35,7 @@ export type GuideSlug =
   | 'fft'
   | 'ffta'
   | 'ffta2'
+  | 'vagrant-story'
   | 'ff4-tay'
   | 'ff-sop'
   | 'ffcc'
@@ -84,7 +85,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Pixel Remaster',
     releaseYear: '1987 / 2021',
     releaseSortYear: 1987,
-    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    platforms: 'PC · PS4 · Switch · Xbox Series X|S · iOS · Android',
     highlights: [
       '249 Chests · 128 Bestiary',
       '64 Spells · 116 Items · Class Change',
@@ -106,7 +107,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Pixel Remaster',
     releaseYear: '1988 / 2021',
     releaseSortYear: 1988,
-    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    platforms: 'PC · PS4 · Switch · Xbox Series X|S · iOS · Android',
     highlights: [
       '234 Chests (48 Missable) · 9 PONRs',
       '128 Bestiary · 148 Items · 40 Tomes',
@@ -128,7 +129,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Pixel Remaster',
     releaseYear: '1990 / 2021',
     releaseSortYear: 1990,
-    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    platforms: 'PC · PS4 · Switch · Xbox Series X|S · iOS · Android',
     highlights: [
       '367 Chests + 61 Hidden · 7 PONRs',
       '225 Bestiary · 196 Items · 22 Jobs',
@@ -150,7 +151,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Pixel Remaster',
     releaseYear: '1991 / 2021',
     releaseSortYear: 1991,
-    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    platforms: 'PC · PS4 · Switch · Xbox Series X|S · iOS · Android',
     highlights: [
       '342 Chests (38 Missable) · 54 Hidden',
       '197 Bestiary · 243 Items · 69 Spells',
@@ -172,7 +173,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Pixel Remaster',
     releaseYear: '1992 / 2021',
     releaseSortYear: 1992,
-    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    platforms: 'PC · PS4 · Switch · Xbox Series X|S · iOS · Android',
     highlights: [
       '215 Chests (90 Missable) · 56 Hidden',
       '302 Bestiary · 22 Jobs (12,813 ABP)',
@@ -194,7 +195,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Pixel Remaster',
     releaseYear: '1994 / 2022',
     releaseSortYear: 1994,
-    platforms: 'PC · PS4 · Switch · Xbox · Mobile',
+    platforms: 'PC · PS4 · Switch · Xbox Series X|S · iOS · Android',
     highlights: [
       '214 Chests (88 Missable) · 50 Hidden',
       '346 Bestiary · 252 Gau Rages · 27 Espers',
@@ -218,7 +219,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFVII Compilation',
     releaseYear: '1997 / 2019',
     releaseSortYear: 1997,
-    platforms: 'PC · PS4 · PS5 · Switch · Xbox',
+    platforms: 'PC · PS4 · Switch · Xbox One · iOS · Android · PS1',
     highlights: [
       '26 Stops · 12 PONRs · 83 Materia · 24 E.Skills',
       '9 Heroes · 55 Limits · Barret Date · Gold Chocobo',
@@ -238,9 +239,9 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     subtitle: 'SOLDIER 1st Class 100% Companion',
     url: 'https://appl3tree.github.io/FFVII-CC-Guide/',
     series: 'FFVII Compilation',
-    releaseYear: '2007 / 2022',
+    releaseYear: '2007 / 2022 / 2026',
     releaseSortYear: 2007,
-    platforms: 'PC · PS5 · PS4 · Switch · Xbox · PSP',
+    platforms: 'PC · PS5 · PS4 · Switch 2 · Switch · Xbox Series X|S · Xbox One · PSP',
     highlights: [
       'Ch. 7 Midgar PONR · 300 Missions',
       '18 DMW · 4 Genji · Buster Sword',
@@ -262,7 +263,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFVII Compilation',
     releaseYear: '2006',
     releaseSortYear: 2006,
-    platforms: 'PS2 (NA · PAL · JP Int’l · JP 2006)',
+    platforms: 'PS2',
     highlights: [
       'Ch. 1–12 · 3 G-Reports · 82 Capsules',
       'Model Gun → Ultima Weapon (250k Gil)',
@@ -282,9 +283,9 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     subtitle: 'Intergrade & INTERmission Tactical Route',
     url: 'https://appl3tree.github.io/FFVII-Remake-Guide/',
     series: 'FFVII Compilation',
-    releaseYear: '2021',
+    releaseYear: '2020–2026',
     releaseSortYear: 2021,
-    platforms: 'PS5 · PC · PS4',
+    platforms: 'PC · PS5 · PS4 · Switch 2 · Xbox Series X|S',
     highlights: [
       'Base + INTERmission',
       '163 Bestiary · 31 Weapons',
@@ -304,9 +305,9 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     subtitle: 'Gaia Cartographic Expedition Atlas',
     url: 'https://appl3tree.github.io/FFVII-Rebirth-Guide/',
     series: 'FFVII Compilation',
-    releaseYear: '2024',
+    releaseYear: '2024–2026',
     releaseSortYear: 2024,
-    platforms: 'PS5 · PC',
+    platforms: 'PC · PS5 · Switch 2 · Xbox Series X|S',
     highlights: [
       '1,044 Guide + 147 Play Log',
       "230 Bestiary · Queen's Blood",
@@ -328,7 +329,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFVII Compilation',
     releaseYear: '2023–2026',
     releaseSortYear: 2023,
-    platforms: 'Offline EoS · NeverCrisis PC',
+    platforms: 'Offline EoS · NeverCrisis PC (ex-PC · iOS · Android)',
     highlights: [
       'Offline Oct 2026 · NeverCrisis Server',
       '42 Chapters · 10 Summons · 59 Materia',
@@ -352,7 +353,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Mainline',
     releaseYear: '1999 / 2019',
     releaseSortYear: 1999,
-    platforms: 'PC · PS4 · Switch · Xbox',
+    platforms: 'PC · PS4 · Switch · Xbox One · iOS · Android · PS1',
     highlights: [
       '47 Chapters · 19 GFs',
       '110 Triple Triad Cards',
@@ -374,7 +375,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Mainline',
     releaseYear: '2000 / 2016',
     releaseSortYear: 2000,
-    platforms: 'PC · PS4 · Switch · Xbox',
+    platforms: 'PC · PS4 · Switch · Xbox One · iOS · Android · PS1',
     highlights: [
       '24 Blue Magic · 16 Ragtime Quiz',
       '79 ATEs · 64 Synthesis · Chocographs',
@@ -396,7 +397,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Mainline',
     releaseYear: '2001 / 2013',
     releaseSortYear: 2001,
-    platforms: 'PC · PS5 · PS4 · Switch · Xbox',
+    platforms: 'PC · PS4 · Switch 2 · Switch · Xbox One · PS3 · PS Vita',
     highlights: [
       '26 Stops · 6 Cloisters · 10 PONR/Dark Aeon Gates',
       '85 Grid Abilities · 127 Auto-Abilities · 64 Mixes',
@@ -418,7 +419,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Mainline',
     releaseYear: '2003 / 2013',
     releaseSortYear: 2003,
-    platforms: 'PC · PS5 · PS4 · Switch · Xbox',
+    platforms: 'PC · PS4 · Switch 2 · Switch · Xbox One · PS3 · PS Vita',
     highlights: [
       '24 Decimal Stops (100.0% 1-Run) · 15 Episodes · 10 Crimson Spheres',
       '19 Dresspheres · 16 Blue Bullets · 64 Garment Grids · 43 Oversoul Families',
@@ -482,9 +483,9 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     subtitle: 'Complete Edition Valisthean Grimoire',
     url: 'https://appl3tree.github.io/FFXVI-Guide/',
     series: 'Mainline',
-    releaseYear: '2023–2024',
+    releaseYear: '2023–2025',
     releaseSortYear: 2023,
-    platforms: 'PS5 · PC',
+    platforms: 'PC · PS5 · Xbox Series X|S',
     highlights: [
       '87 Side Quests · 32 Marks',
       '8 Chronoliths · 77 Rolls',
@@ -508,7 +509,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFXIII Trilogy',
     releaseYear: '2009',
     releaseSortYear: 2009,
-    platforms: 'PC · PS3 · Xbox 360',
+    platforms: 'PC · PS3 · Xbox 360 (Xbox One / Series X|S BC)',
     highlights: [
       "64 Cie'th Stone Missions",
       'Treasure Hunter · 238 Intel',
@@ -530,7 +531,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFXIII Trilogy',
     releaseYear: '2011',
     releaseSortYear: 2011,
-    platforms: 'PC · PS3 · Xbox 360',
+    platforms: 'PC · PS3 · Xbox 360 (Xbox One / Series X|S BC)',
     highlights: [
       '160 Fragments · 8 Paradoxes',
       'Monster Infusion · 245 Foes',
@@ -552,7 +553,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFXIII Trilogy',
     releaseYear: '2013',
     releaseSortYear: 2013,
-    platforms: 'PC · PS3 · Xbox 360',
+    platforms: 'PC · PS3 · Xbox 360 (Xbox One / Series X|S BC)',
     highlights: [
       '13-Day Hourly Route Plan',
       '66 Side Quests · 83 Canvas',
@@ -576,7 +577,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Ivalice Tactics',
     releaseYear: '1997 / 2007 / 2025',
     releaseSortYear: 1997,
-    platforms: 'PC · PS5 · PS4 · Switch · Xbox · PSP',
+    platforms: 'PC · PS5 · PS4 · Switch 2 · Switch · Xbox Series X|S · iOS · Android · PSP · PS1',
     highlights: [
       '20 Ch. 1–4 Stops · 7 Soft-Lock/PONR Gates · 20+2 Jobs',
       'Midlight’s Deep 10F · Nelveska Pillars · 7 Secret Recruits',
@@ -598,7 +599,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Ivalice Tactics',
     releaseYear: '2003',
     releaseSortYear: 2003,
-    platforms: 'GBA · Wii U',
+    platforms: 'GBA · Wii U VC',
     highlights: [
       '300 Missions · 78 Acquisitions',
       '20 Blue Magic · 20 Captures',
@@ -642,7 +643,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Ivalice Tactics',
     releaseYear: '2007 / 2008',
     releaseSortYear: 2007,
-    platforms: 'Nintendo DS (NA · EU · JP 2007)',
+    platforms: 'Nintendo DS',
     highlights: [
       '81 Missions · Ch. 6-5 Cutoffs (M53/55/59)',
       '51 Espers · 15 Cu Sith Recipe Books',
@@ -655,6 +656,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     schemaType: 'v2-checked',
     localStorageKeys: ['ff12rwGuide.state.v2'],
   },
+  {
+    slug: 'vagrant-story',
+    repo: 'Vagrant-Story-Guide',
+    title: 'Vagrant Story',
+    subtitle: '100% Riskbreaker’s Grimoire · Leá Monde & NG+ Rood Inverse',
+    url: 'https://appl3tree.github.io/Vagrant-Story-Guide/',
+    series: 'Ivalice Tactics',
+    releaseYear: '2000',
+    releaseSortYear: 2000,
+    platforms: 'PS1 · PS3 / PSP / PS Vita (PS1 Classics)',
+    highlights: [
+      '361 Rooms · 52 Chests · Iron Maiden B2–B3 (Holy Win & Arturos)',
+      '6 Workshops · Damascus Recipes · 40 Break Arts · 50+1 Spells',
+      'All 32 Titles · Grand Master Breaker (100M) · RA #11275',
+    ],
+    totalTrackables: 72,
+    editionTag: 'Leá Monde // Blood-Sin',
+    accentClass: 'border-t-rose-900/90 dark:border-t-amber-300/90',
+    crestColorClass: 'text-rose-900 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['vagrantStoryGuide.state.v2'],
+  },
 
   // Spin-Offs
   {
@@ -666,7 +689,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '2008 / 2015',
     releaseSortYear: 2008,
-    platforms: 'PC · Mobile · PSP · WiiWare',
+    platforms: 'PC · iOS · Android · PSP · WiiWare',
     highlights: [
       '10 Tales · Age of the Moon Dial',
       '11 Tails · 21 Small Tails · 28 Bands',
@@ -710,7 +733,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '2022 / 2023',
     releaseSortYear: 2022,
-    platforms: 'PS5 · PS4 · Xbox · PC (Steam / Epic)',
+    platforms: 'PC · PS5 · PS4 · Xbox Series X|S · Xbox One',
     highlights: [
       '16 Main Missions · 24 Side (7 Purple Orbs)',
       '35 Jobs · 400–800% Affinity · Fuse',
@@ -732,7 +755,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '2003 / 2020',
     releaseSortYear: 2003,
-    platforms: 'PS4 · Switch · Android · GameCube',
+    platforms: 'PS4 · Switch · iOS · Android · GameCube',
     highlights: [
       '14 Base + 13 Hard Dungeons · 5-Spell Unknown Element',
       '79/73 Artifacts · Ordered Spell Fusion · 4 Tribes & 8 Trades',
@@ -754,7 +777,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '1992 / 1993',
     releaseSortYear: 1992,
-    platforms: 'SNES · Super Famicom · Wii / Wii U VC',
+    platforms: 'SNES · Wii VC · Wii U VC (JP)',
     highlights: [
       '4 Regions · Focus Tower · Zero Missables (Steel Shield / Heal)',
       '20 ROM-Verified Battlefields · 12 Weapons · 12 Armors · 12 Spells',
@@ -776,7 +799,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '2010 / 2012',
     releaseSortYear: 2012,
-    platforms: 'iOS · Android (2012) · JP Feature-Phone (2010)',
+    platforms: 'iOS · Android · JP Feature-Phone',
     highlights: [
       '18 Jobs (Dragoon=Light · Ranger=Dark) · 49 F-Abilities · 204 JP',
       '14 Eidolons · 46 Memories (235 Pts) · 8 Tails · World of Anguish',
@@ -798,7 +821,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '2011',
     releaseSortYear: 2011,
-    platforms: 'PSP · PS Vita BC (NA / EU / JP)',
+    platforms: 'PSP · PS Vita BC',
     highlights: [
       'Scenarios 012 · 013 · 000 (Southern Lufenia & Act V) · 20 Reports',
       '31 Warriors (+ Aerith Assist) · 34 Lv.100 Exclusives · 11 Sets',
@@ -820,7 +843,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     releaseYear: '2019',
     releaseSortYear: 2019,
-    platforms: 'Nintendo Switch · PS4 (2019)',
+    platforms: 'PS4 · Switch',
     highlights: [
       'Chapters I–VI (Flame 22F · Ruins 45F · 99F · Rift · 500F Endless)',
       '14 Base Jobs (231,140 JP · 0 Paid DLC) · 144 Trophy Buddies',
@@ -840,9 +863,9 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     subtitle: 'Maxima Grymoire Prismarium Codex',
     url: 'https://appl3tree.github.io/WoFF-Guide/',
     series: 'Spin-Offs',
-    releaseYear: '2018',
+    releaseYear: '2016 / 2018',
     releaseSortYear: 2018,
-    platforms: 'PC · PS4 · Switch · Xbox',
+    platforms: 'PC · PS4 · Switch · Xbox One · PS Vita (Base)',
     highlights: [
       '142 Mirage Boards · 253 Chests',
       "Intervention Quests · Who's Who",

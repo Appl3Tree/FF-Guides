@@ -143,7 +143,11 @@ const ASTROLABE_TICKS = Array.from({ length: 24 }, (_, idx) => {
  *
  * Adapts seamlessly between Dark (Nocturnal Crystal Archive) and Light (Alabaster Grand Library).
  */
-export const AnthologyEmblem = memo(function AnthologyEmblem() {
+export const AnthologyEmblem = memo(function AnthologyEmblem({
+  guideCount,
+}: {
+  guideCount: number;
+}) {
   const uid = useId().replace(/:/g, '');
   const id = (name: string) => `anth-${uid}-${name}`;
 
@@ -514,7 +518,7 @@ export const AnthologyEmblem = memo(function AnthologyEmblem() {
       </div>
 
       <p className="anthology-caption mx-auto mt-1 max-w-2xl px-2 text-center text-xs leading-relaxed sm:text-sm">
-        Twenty-one bespoke completionist compendiums with unified read-only progress aggregation and single sign-on cloud sync.
+        {guideCount} bespoke completionist compendiums with unified read-only progress aggregation and single sign-on cloud sync.
       </p>
     </div>
   );

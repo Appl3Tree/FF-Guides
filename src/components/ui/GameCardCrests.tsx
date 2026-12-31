@@ -1281,6 +1281,23 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 35. Vagrant Story — Leá Monde Blood-Sin Rood Inverse & Brass Compass Ring
+    case 'vagrant-story':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.5" />
+          <path
+            d="M32 9 L36 27 L53 32 L36 37 L32 55 L28 37 L11 32 L28 27 Z"
+            fill="#9f1239"
+            fillOpacity="0.9"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <circle cx="32" cy="32" r="5" fill="#e5b869" stroke="currentColor" strokeWidth="1.1" />
+        </svg>
+      );
+
     // 34. Chocobo's Mystery Dungeon Every Buddy! — Golden Chocobo Crest & Memory Bell Arc
     case 'chocobo-md':
       return (
