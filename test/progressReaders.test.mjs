@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { GUIDES, TOTAL_SUITE_TRACKABLES } from '../src/data/guides.ts';
+import { GUIDES, SERIES_ORDER, TOTAL_SUITE_TRACKABLES } from '../src/data/guides.ts';
 import {
   clampPercent,
   extractCheckedCount,
@@ -38,6 +38,47 @@ describe('Guide catalog invariants', () => {
       TOTAL_SUITE_TRACKABLES,
       GUIDES.reduce((sum, guide) => sum + guide.totalTrackables, 0),
     );
+  });
+
+  it('assigns valid multi-category filter tags with Mainline/Spin-Offs partitioning all 37 guides', () => {
+    const validCategories = new Set(SERIES_ORDER);
+    const mainline = GUIDES.filter((g) => g.categories.includes('Mainline'));
+    const spinoffs = GUIDES.filter((g) => g.categories.includes('Spin-Offs'));
+
+    for (const guide of GUIDES) {
+      assert.ok(guide.categories.length >= 1, `${guide.slug} must have at least one category`);
+      assert.ok(
+        guide.categories.includes(guide.series),
+        `${guide.slug} categories must include its primary series (${guide.series})`,
+      );
+      for (const cat of guide.categories) {
+        assert.ok(validCategories.has(cat), `${guide.slug} has unknown category ${cat}`);
+      }
+      assert.notEqual(
+        guide.categories.includes('Mainline'),
+        guide.categories.includes('Spin-Offs'),
+        `${guide.slug} must belong to exactly one of Mainline or Spin-Offs`,
+      );
+    }
+
+    assert.equal(mainline.length + spinoffs.length, 37);
+
+    // All 6 Pixel Remasters must also appear under Mainline
+    const pixelRemasters = GUIDES.filter((g) => g.categories.includes('Pixel Remaster'));
+    assert.equal(pixelRemasters.length, 6);
+    for (const pr of pixelRemasters) {
+      assert.ok(pr.categories.includes('Mainline'), `${pr.slug} must match Mainline as well as Pixel Remaster`);
+    }
+
+    // FFXII: The Zodiac Age must appear under both Mainline and Ivalice
+    const ff12 = GUIDES.find((g) => g.slug === 'ff12');
+    assert.ok(ff12?.categories.includes('Mainline') && ff12?.categories.includes('Ivalice'));
+
+    // FFXIII Trilogy entries must appear under both Mainline and FFXIII Trilogy
+    for (const slug of ['ff13', 'ff13-2', 'ff13-lr']) {
+      const entry = GUIDES.find((g) => g.slug === slug);
+      assert.ok(entry?.categories.includes('Mainline') && entry?.categories.includes('FFXIII Trilogy'));
+    }
   });
 });
 

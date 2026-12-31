@@ -628,6 +628,9 @@ html.dark .archive-progress-complete::-moz-progress-bar {
   /* Per-game title-screen edition badge */
   .game-edition-badge {
     display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
     align-items: center;
     gap: 0.32rem;
     border-radius: var(--game-badge-radius, 0.375rem);
@@ -648,6 +651,22 @@ html.dark .archive-progress-complete::-moz-progress-bar {
     flex-shrink: 0;
     transform: rotate(45deg);
     background-color: var(--game-accent-1, #8c661c);
+  }
+
+  .dark .game-crest-medallion,
+  .dark .game-crest-medallion-sm {
+    border-color: var(--game-medallion-border, rgba(212, 175, 95, 0.36));
+    background: var(--game-medallion-bg, linear-gradient(145deg, rgba(28, 38, 66, 0.82) 0%, rgba(10, 16, 32, 0.94) 100%));
+  }
+
+  .dark .game-edition-badge {
+    border-color: var(--game-badge-border, rgba(212, 175, 95, 0.36));
+    background-color: var(--game-badge-bg, rgba(212, 175, 95, 0.14));
+    color: var(--game-badge-text, #f3d280);
+  }
+
+  .dark .game-edition-dot {
+    background-color: var(--game-accent-1, #d4af5f);
   }
 }
 
@@ -1113,6 +1132,150 @@ html.dark [data-game='ffta2'] {
   --game-badge-bg: rgba(76, 29, 149, 0.44);
   --game-badge-border: rgba(192, 132, 252, 0.4);
   --game-badge-text: #e9d5ff;
+}
+
+/* Pixel Remasters (FF I–VI) & Additional Guides — Bespoke Light + Dark Accents */
+[data-game='ff1'] {
+  --game-accent-1: #1d4ed8; --game-accent-2: #d97706; --game-wash: rgba(29, 78, 216, 0.11);
+  --game-medallion-bg: linear-gradient(145deg, #eff6ff 0%, #fffbeb 100%); --game-medallion-border: rgba(29, 78, 216, 0.38);
+  --game-badge-bg: #eff6ff; --game-badge-border: rgba(29, 78, 216, 0.34); --game-badge-text: #1e40af;
+}
+html.dark [data-game='ff1'] {
+  --game-accent-1: #60a5fa; --game-accent-2: #fbbf24; --game-wash: rgba(96, 165, 250, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(30, 58, 138, 0.52) 0%, rgba(10, 16, 32, 0.94) 100%); --game-medallion-border: rgba(96, 165, 250, 0.42);
+  --game-badge-bg: rgba(30, 58, 138, 0.44); --game-badge-border: rgba(96, 165, 250, 0.4); --game-badge-text: #bfdbfe;
+}
+
+[data-game='ff2'] {
+  --game-accent-1: #be123c; --game-accent-2: #b45309; --game-wash: rgba(190, 18, 60, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #fff1f2 0%, #fef3c7 100%); --game-medallion-border: rgba(190, 18, 60, 0.38);
+  --game-badge-bg: #fff1f2; --game-badge-border: rgba(190, 18, 60, 0.34); --game-badge-text: #9f1239;
+}
+html.dark [data-game='ff2'] {
+  --game-accent-1: #fb7185; --game-accent-2: #f59e0b; --game-wash: rgba(251, 113, 133, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(136, 19, 55, 0.48) 0%, rgba(12, 16, 32, 0.94) 100%); --game-medallion-border: rgba(251, 113, 133, 0.42);
+  --game-badge-bg: rgba(136, 19, 55, 0.42); --game-badge-border: rgba(251, 113, 133, 0.4); --game-badge-text: #fecdd3;
+}
+
+[data-game='ff3'] {
+  --game-accent-1: #0284c7; --game-accent-2: #6366f1; --game-wash: rgba(2, 132, 199, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #f0f9ff 0%, #eef2ff 100%); --game-medallion-border: rgba(2, 132, 199, 0.38);
+  --game-badge-bg: #f0f9ff; --game-badge-border: rgba(2, 132, 199, 0.34); --game-badge-text: #075985;
+}
+html.dark [data-game='ff3'] {
+  --game-accent-1: #38bdf8; --game-accent-2: #818cf8; --game-wash: rgba(56, 189, 248, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(12, 74, 110, 0.52) 0%, rgba(10, 16, 32, 0.94) 100%); --game-medallion-border: rgba(56, 189, 248, 0.42);
+  --game-badge-bg: rgba(12, 74, 110, 0.44); --game-badge-border: rgba(56, 189, 248, 0.4); --game-badge-text: #bae6fd;
+}
+
+[data-game='ff4'], [data-game='ff4-tay'] {
+  --game-accent-1: #4338ca; --game-accent-2: #d97706; --game-wash: rgba(67, 56, 202, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #eef2ff 0%, #fffbeb 100%); --game-medallion-border: rgba(67, 56, 202, 0.38);
+  --game-badge-bg: #eef2ff; --game-badge-border: rgba(67, 56, 202, 0.34); --game-badge-text: #3730a3;
+}
+html.dark [data-game='ff4'], html.dark [data-game='ff4-tay'] {
+  --game-accent-1: #a78bfa; --game-accent-2: #fbbf24; --game-wash: rgba(167, 139, 250, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(55, 48, 163, 0.48) 0%, rgba(10, 16, 32, 0.94) 100%); --game-medallion-border: rgba(167, 139, 250, 0.42);
+  --game-badge-bg: rgba(55, 48, 163, 0.42); --game-badge-border: rgba(167, 139, 250, 0.4); --game-badge-text: #ddd6fe;
+}
+
+[data-game='ff5'] {
+  --game-accent-1: #047857; --game-accent-2: #0284c7; --game-wash: rgba(4, 120, 87, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #ecfdf5 0%, #f0f9ff 100%); --game-medallion-border: rgba(4, 120, 87, 0.38);
+  --game-badge-bg: #ecfdf5; --game-badge-border: rgba(4, 120, 87, 0.34); --game-badge-text: #065f46;
+}
+html.dark [data-game='ff5'] {
+  --game-accent-1: #34d399; --game-accent-2: #38bdf8; --game-wash: rgba(52, 211, 153, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.5) 0%, rgba(10, 16, 32, 0.94) 100%); --game-medallion-border: rgba(52, 211, 153, 0.42);
+  --game-badge-bg: rgba(6, 78, 59, 0.44); --game-badge-border: rgba(52, 211, 153, 0.4); --game-badge-text: #a7f3d0;
+}
+
+[data-game='ff6'] {
+  --game-accent-1: #b45309; --game-accent-2: #9f1239; --game-wash: rgba(180, 83, 9, 0.11);
+  --game-medallion-bg: linear-gradient(145deg, #fffbeb 0%, #fff1f2 100%); --game-medallion-border: rgba(180, 83, 9, 0.4);
+  --game-badge-bg: #fffbeb; --game-badge-border: rgba(180, 83, 9, 0.36); --game-badge-text: #92400e;
+}
+html.dark [data-game='ff6'] {
+  --game-accent-1: #fbbf24; --game-accent-2: #fb7185; --game-wash: rgba(251, 191, 36, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(120, 53, 15, 0.5) 0%, rgba(28, 12, 26, 0.94) 100%); --game-medallion-border: rgba(251, 191, 36, 0.42);
+  --game-badge-bg: rgba(120, 53, 15, 0.42); --game-badge-border: rgba(251, 191, 36, 0.4); --game-badge-text: #fde68a;
+}
+
+[data-game='ff7'] {
+  --game-accent-1: #047857; --game-accent-2: #1d4ed8; --game-wash: rgba(4, 120, 87, 0.11);
+  --game-medallion-bg: linear-gradient(145deg, #ecfdf5 0%, #eff6ff 100%); --game-medallion-border: rgba(4, 120, 87, 0.38);
+  --game-badge-bg: #ecfdf5; --game-badge-border: rgba(4, 120, 87, 0.34); --game-badge-text: #065f46;
+}
+html.dark [data-game='ff7'] {
+  --game-accent-1: #34d399; --game-accent-2: #60a5fa; --game-wash: rgba(52, 211, 153, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.5) 0%, rgba(15, 23, 42, 0.94) 100%); --game-medallion-border: rgba(52, 211, 153, 0.42);
+  --game-badge-bg: rgba(6, 78, 59, 0.44); --game-badge-border: rgba(52, 211, 153, 0.4); --game-badge-text: #a7f3d0;
+}
+
+[data-game='ff7-cc'] {
+  --game-accent-1: #0e7490; --game-accent-2: #2563eb; --game-wash: rgba(14, 116, 144, 0.11);
+  --game-medallion-bg: linear-gradient(145deg, #ecfeff 0%, #eff6ff 100%); --game-medallion-border: rgba(14, 116, 144, 0.38);
+  --game-badge-bg: #ecfeff; --game-badge-border: rgba(14, 116, 144, 0.34); --game-badge-text: #155e75;
+}
+html.dark [data-game='ff7-cc'] {
+  --game-accent-1: #22d3ee; --game-accent-2: #60a5fa; --game-wash: rgba(34, 211, 238, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(22, 78, 99, 0.5) 0%, rgba(10, 16, 32, 0.94) 100%); --game-medallion-border: rgba(34, 211, 238, 0.42);
+  --game-badge-bg: rgba(22, 78, 99, 0.44); --game-badge-border: rgba(34, 211, 238, 0.4); --game-badge-text: #a5f3fc;
+}
+
+[data-game='ff7-doc'], [data-game='vagrant-story'] {
+  --game-accent-1: #9f1239; --game-accent-2: #b45309; --game-wash: rgba(159, 18, 57, 0.11);
+  --game-medallion-bg: linear-gradient(145deg, #fff1f2 0%, #fffbeb 100%); --game-medallion-border: rgba(159, 18, 57, 0.38);
+  --game-badge-bg: #fff1f2; --game-badge-border: rgba(159, 18, 57, 0.34); --game-badge-text: #881337;
+}
+html.dark [data-game='ff7-doc'], html.dark [data-game='vagrant-story'] {
+  --game-accent-1: #fb7185; --game-accent-2: #fbbf24; --game-wash: rgba(251, 113, 133, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(136, 19, 55, 0.5) 0%, rgba(15, 16, 28, 0.94) 100%); --game-medallion-border: rgba(251, 113, 133, 0.42);
+  --game-badge-bg: rgba(136, 19, 55, 0.44); --game-badge-border: rgba(251, 113, 133, 0.4); --game-badge-text: #fecdd3;
+}
+
+[data-game='ff12-rw'], [data-game='ffmq'] {
+  --game-accent-1: #0369a1; --game-accent-2: #d97706; --game-wash: rgba(3, 105, 161, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #f0f9ff 0%, #fffbeb 100%); --game-medallion-border: rgba(3, 105, 161, 0.38);
+  --game-badge-bg: #f0f9ff; --game-badge-border: rgba(3, 105, 161, 0.34); --game-badge-text: #075985;
+}
+html.dark [data-game='ff12-rw'], html.dark [data-game='ffmq'] {
+  --game-accent-1: #38bdf8; --game-accent-2: #fbbf24; --game-wash: rgba(56, 189, 248, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(12, 74, 110, 0.5) 0%, rgba(10, 16, 32, 0.94) 100%); --game-medallion-border: rgba(56, 189, 248, 0.42);
+  --game-badge-bg: rgba(12, 74, 110, 0.44); --game-badge-border: rgba(56, 189, 248, 0.4); --game-badge-text: #bae6fd;
+}
+
+[data-game='ff-sop'], [data-game='ff-dimensions'], [data-game='dissidia-012'] {
+  --game-accent-1: #7e22ce; --game-accent-2: #be123c; --game-wash: rgba(126, 34, 206, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #faf5ff 0%, #fff1f2 100%); --game-medallion-border: rgba(126, 34, 206, 0.38);
+  --game-badge-bg: #faf5ff; --game-badge-border: rgba(126, 34, 206, 0.34); --game-badge-text: #6b21a8;
+}
+html.dark [data-game='ff-sop'], html.dark [data-game='ff-dimensions'], html.dark [data-game='dissidia-012'] {
+  --game-accent-1: #c084fc; --game-accent-2: #fb7185; --game-wash: rgba(192, 132, 252, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(88, 28, 135, 0.5) 0%, rgba(14, 14, 30, 0.94) 100%); --game-medallion-border: rgba(192, 132, 252, 0.42);
+  --game-badge-bg: rgba(88, 28, 135, 0.44); --game-badge-border: rgba(192, 132, 252, 0.4); --game-badge-text: #e9d5ff;
+}
+
+[data-game='ffcc'] {
+  --game-accent-1: #047857; --game-accent-2: #d97706; --game-wash: rgba(4, 120, 87, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #ecfdf5 0%, #fffbeb 100%); --game-medallion-border: rgba(4, 120, 87, 0.38);
+  --game-badge-bg: #ecfdf5; --game-badge-border: rgba(4, 120, 87, 0.34); --game-badge-text: #065f46;
+}
+html.dark [data-game='ffcc'] {
+  --game-accent-1: #34d399; --game-accent-2: #fbbf24; --game-wash: rgba(52, 211, 153, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(6, 78, 59, 0.5) 0%, rgba(12, 18, 30, 0.94) 100%); --game-medallion-border: rgba(52, 211, 153, 0.42);
+  --game-badge-bg: rgba(6, 78, 59, 0.44); --game-badge-border: rgba(52, 211, 153, 0.4); --game-badge-text: #a7f3d0;
+}
+
+[data-game='chocobo-md'] {
+  --game-accent-1: #b45309; --game-accent-2: #0284c7; --game-wash: rgba(180, 83, 9, 0.1);
+  --game-medallion-bg: linear-gradient(145deg, #fffbeb 0%, #f0f9ff 100%); --game-medallion-border: rgba(180, 83, 9, 0.38);
+  --game-badge-bg: #fffbeb; --game-badge-border: rgba(180, 83, 9, 0.34); --game-badge-text: #92400e;
+}
+html.dark [data-game='chocobo-md'] {
+  --game-accent-1: #fbbf24; --game-accent-2: #38bdf8; --game-wash: rgba(251, 191, 36, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(120, 53, 15, 0.48) 0%, rgba(12, 18, 32, 0.94) 100%); --game-medallion-border: rgba(251, 191, 36, 0.42);
+  --game-badge-bg: rgba(120, 53, 15, 0.42); --game-badge-border: rgba(251, 191, 36, 0.4); --game-badge-text: #fde68a;
 }
 
 /* 37. Final Fantasy Resonance — HD-2D Crystalline Azure & Stagger Gold */

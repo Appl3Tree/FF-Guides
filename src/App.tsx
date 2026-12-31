@@ -57,14 +57,6 @@ const STATUS_OPTIONS: readonly { value: StatusFilter; label: string }[] = [
   { value: 'completed', label: '100%' },
 ];
 
-const SERIES_RANK: Record<GuideSeries, number> = {
-  'Pixel Remaster': 0,
-  'FFVII Compilation': 1,
-  Mainline: 2,
-  'FFXIII Trilogy': 3,
-  'Ivalice Tactics': 4,
-  'Spin-Offs': 5,
-};
 
 function readAllLocalProgress(
   uid: string | null,
@@ -153,20 +145,23 @@ function ActiveRunStrip({ companion }: { companion: CompanionTelemetry | null })
           </span>
         </p>
       )}
-      {companion.nextCutoff && (
-        <p className="flex items-center gap-1.5 text-amber-950 dark:text-amber-200">
-          <AlertTriangle
-            className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400"
-            aria-hidden="true"
-          />
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-amber-800/90 dark:text-amber-300/80">
-            Next Cutoff:
-          </span>
-          <span className="truncate font-medium" title={companion.nextCutoff}>
-            {companion.nextCutoff}
-          </span>
-        </p>
-      )}
+      {companion.nextCutoff && (() => {
+        const cleanCutoff = companion.nextCutoff.replace(/\bPONR\b/g, 'Point of No Return');
+        return (
+          <p className="flex items-center gap-1.5 text-amber-950 dark:text-amber-200">
+            <AlertTriangle
+              className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400"
+              aria-hidden="true"
+            />
+            <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-amber-800/90 dark:text-amber-300/80">
+              Next Cutoff:
+            </span>
+            <span className="min-w-0 truncate font-medium" title={cleanCutoff}>
+              {cleanCutoff}
+            </span>
+          </p>
+        );
+      })()}
     </div>
   );
 }
@@ -462,19 +457,21 @@ export default function App() {
     return { started, completed, totalChecked, totalTrackables };
   }, [guidesWithProgress]);
 
-  // Series counts for tab badges
+  // Multi-category counts for tab badges (guides can match multiple overlapping filters, e.g. Pixel Remasters are also Mainline)
   const seriesCounts = useMemo(() => {
     const counts: Record<SeriesFilter, number> = {
       All: GUIDES.length,
+      Mainline: 0,
       'Pixel Remaster': 0,
       'FFVII Compilation': 0,
-      Mainline: 0,
       'FFXIII Trilogy': 0,
-      'Ivalice Tactics': 0,
+      Ivalice: 0,
       'Spin-Offs': 0,
     };
     for (const guide of GUIDES) {
-      counts[guide.series] += 1;
+      for (const category of guide.categories) {
+        counts[category] += 1;
+      }
     }
     return counts;
   }, []);
@@ -502,13 +499,15 @@ export default function App() {
   const visibleGuides = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = guidesWithProgress.filter(({ guide, progress }) => {
-      if (seriesFilter !== 'All' && guide.series !== seriesFilter) return false;
+      if (seriesFilter !== 'All' && !guide.categories.includes(seriesFilter)) return false;
       if (statusFilter !== 'all' && progress.status !== statusFilter) return false;
       if (query.length > 0) {
         const haystack = [
           guide.title,
           guide.subtitle,
           guide.series,
+          ...guide.categories,
+          guide.editionTag,
           guide.platforms,
           guide.releaseYear,
           guide.slug,
@@ -538,8 +537,7 @@ export default function App() {
         }
         return a.catalogIndex - b.catalogIndex;
       }
-      const rankDiff = SERIES_RANK[a.guide.series] - SERIES_RANK[b.guide.series];
-      return rankDiff !== 0 ? rankDiff : a.catalogIndex - b.catalogIndex;
+      return a.catalogIndex - b.catalogIndex;
     });
   }, [guidesWithProgress, searchQuery, seriesFilter, sortMode, statusFilter]);
 
@@ -1012,24 +1010,24 @@ export default function App() {
                   >
                     <div>
                       {/* Card Header: Bespoke Per-Game Crest Medallion + Edition Tag + Single Calm Status Indicator */}
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
                           <div className="game-crest-medallion">
                             <GameCardCrest slug={guide.slug} className="h-11 w-11" />
                           </div>
-                          <div className="min-w-0">
-                            <span className="game-edition-badge">
+                          <div className="min-w-0 flex-1">
+                            <span className="game-edition-badge" title={guide.editionTag}>
                               <span className="game-edition-dot" aria-hidden="true" />
-                              <span className="truncate">{guide.editionTag}</span>
+                              <span className="min-w-0 truncate">{guide.editionTag}</span>
                             </span>
-                            <p className="mt-1.5 font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
+                            <p className="mt-1.5 font-mono text-[11px] leading-snug text-[#5a6477] dark:text-slate-400">
                               {guide.series} · {guide.releaseYear}
                               {companion?.playstyle ? ` · ${PLAYSTYLE_LABEL[companion.playstyle]}` : ''}
                             </p>
                           </div>
                         </div>
 
-                        <div className="shrink-0">
+                        <div className="shrink-0 pt-0.5">
                           <SourcePill source={progress.source} status={progress.status} />
                         </div>
                       </div>
