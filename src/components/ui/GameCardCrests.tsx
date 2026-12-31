@@ -1255,6 +1255,32 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 31. Final Fantasy Mystic Quest — Focus Tower Spire & Four Elemental Crystal Orbs
+    case 'ffmq':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('focus')} x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="50%" stopColor="#f59e0b" />
+              <stop offset="100%" stopColor="#c084fc" />
+            </linearGradient>
+          </defs>
+          <polygon
+            points="32,7 40,24 32,57 24,24"
+            fill={`url(#${id('focus')})`}
+            fillOpacity="0.28"
+            stroke="#f59e0b"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <circle cx="15" cy="21" r="5" fill="#22c55e" stroke="currentColor" strokeWidth="1.1" />
+          <circle cx="49" cy="21" r="5" fill="#38bdf8" stroke="currentColor" strokeWidth="1.1" />
+          <circle cx="15" cy="43" r="5" fill="#f97316" stroke="currentColor" strokeWidth="1.1" />
+          <circle cx="49" cy="43" r="5" fill="#c084fc" stroke="currentColor" strokeWidth="1.1" />
+        </svg>
+      );
+
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

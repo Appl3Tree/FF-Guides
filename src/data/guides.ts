@@ -38,6 +38,7 @@ export type GuideSlug =
   | 'ff4-tay'
   | 'ff-sop'
   | 'ffcc'
+  | 'ffmq'
   | 'ff-type-0'
   | 'woff';
 
@@ -740,6 +741,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-emerald-700 dark:text-emerald-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ffccGuide.state.v2'],
+  },
+  {
+    slug: 'ffmq',
+    repo: 'FFMQ-Guide',
+    title: 'Final Fantasy Mystic Quest',
+    subtitle: 'SNES 100% Crystal Atlas · US / JP / PAL',
+    url: 'https://appl3tree.github.io/FFMQ-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '1992 / 1993',
+    releaseSortYear: 1992,
+    platforms: 'SNES · Super Famicom · Wii / Wii U VC',
+    highlights: [
+      '4 Regions · Focus Tower · Zero Missables (Steel Shield / Heal)',
+      '20 ROM-Verified Battlefields · 12 Weapons · 12 Armors · 12 Spells',
+      '4 Companions (8 Stints) · 17 Bosses · Cure Overflow · RA #909',
+    ],
+    totalTrackables: 98,
+    editionTag: 'Focus Tower // 16-Bit',
+    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/90',
+    crestColorClass: 'text-sky-700 dark:text-sky-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffmqGuide.state.v2'],
   },
   {
     slug: 'woff',
