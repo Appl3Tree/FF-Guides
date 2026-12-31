@@ -1172,6 +1172,32 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 28. Final Fantasy XII: Revenant Wings — Galbana Sky-Chart Compass & Auracite Wings
+    case 'ff12-rw':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <defs>
+            <linearGradient id={id('auracite')} x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="55%" stopColor="#0284c7" />
+              <stop offset="100%" stopColor="#e6b34d" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="23" stroke="#e6b34d" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="4 3" />
+          <path d="M10 30 Q20 18 30 28 Q22 34 10 30 Z" fill="#38bdf8" fillOpacity="0.45" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M54 30 Q44 18 34 28 Q42 34 54 30 Z" fill="#38bdf8" fillOpacity="0.45" stroke="currentColor" strokeWidth="1.2" />
+          <polygon
+            points="32,10 41,32 32,54 23,32"
+            fill={`url(#${id('auracite')})`}
+            fillOpacity="0.88"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <circle cx="32" cy="32" r="4" fill="#e6b34d" stroke="currentColor" strokeWidth="1.1" />
+        </svg>
+      );
+
     // 25. Final Fantasy IV: The After Years — True Moon Eclipse Crescent & Baron Starlight Crystal
     case 'ff4-tay':
       return (

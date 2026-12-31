@@ -26,6 +26,7 @@ export type GuideSlug =
   | 'ff10'
   | 'ff10-2'
   | 'ff12'
+  | 'ff12-rw'
   | 'ff15'
   | 'ff16'
   | 'ff13'
@@ -625,6 +626,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-purple-700 dark:text-purple-300',
     schemaType: 'ffta2',
     localStorageKeys: ['ffta2Guide.checked'],
+  },
+  {
+    slug: 'ff12-rw',
+    repo: 'FFXII-RW-Guide',
+    title: 'Final Fantasy XII: Revenant Wings',
+    subtitle: 'Galbana 100% DS Sky-Chart',
+    url: 'https://appl3tree.github.io/FFXII-RW-Guide/',
+    series: 'Ivalice Tactics',
+    releaseYear: '2007 / 2008',
+    releaseSortYear: 2007,
+    platforms: 'Nintendo DS (NA · EU · JP 2007)',
+    highlights: [
+      '81 Missions · Ch. 6-5 Cutoffs (M53/55/59)',
+      '51 Espers · 15 Cu Sith Recipe Books',
+      'Midlight’s Deep 10F · Anastasia · 74 RA',
+    ],
+    totalTrackables: 112,
+    editionTag: 'Galbana // Lemurés',
+    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/90',
+    crestColorClass: 'text-sky-700 dark:text-sky-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff12rwGuide.state.v2'],
   },
 
   // Spin-Offs
