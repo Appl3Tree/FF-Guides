@@ -97,7 +97,7 @@ function SourcePill({
 }) {
   if (status === 'completed') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/45 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-950/45 dark:text-emerald-300">
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/30 bg-emerald-50/80 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/35 dark:text-emerald-300">
         <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{source === 'cloud' ? '100% · Cloud' : '100% · Local'}</span>
       </span>
@@ -105,74 +105,48 @@ function SourcePill({
   }
   if (source === 'cloud') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-900 dark:border-sky-400/35 dark:bg-sky-950/45 dark:text-sky-200">
+      <span className="inline-flex items-center gap-1 rounded-full border border-sky-600/25 bg-sky-50/75 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-900 dark:border-sky-400/25 dark:bg-sky-950/35 dark:text-sky-200">
         <Cloud className="h-3 w-3 shrink-0" aria-hidden="true" />
-        <span>Cloud Synced</span>
+        <span>Cloud</span>
       </span>
     );
   }
   if (source === 'local') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[#c7b58d] bg-[#f4eee0] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#6e4f12] dark:border-[#d4af5f]/40 dark:bg-[#d4af5f]/10 dark:text-[#e6c57a]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#d5c6a3] bg-[#f6f1e4] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#6e4f12] dark:border-[#d4af5f]/30 dark:bg-[#d4af5f]/10 dark:text-[#e6c57a]">
         <HardDrive className="h-3 w-3 shrink-0" aria-hidden="true" />
-        <span>Local Save</span>
+        <span>Local</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full border border-[#dfd2b5] bg-[#f8f4ea] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#5a6477] dark:border-slate-700/80 dark:bg-[#0a0f1c] dark:text-slate-400">
+    <span className="inline-flex items-center rounded-full border border-[#e2d7be] bg-[#faf7ef] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#5a6477] dark:border-slate-700/70 dark:bg-[#0a0f1c] dark:text-slate-400">
       Ready
     </span>
   );
 }
 
-const PLAYSTYLE_META: Record<
-  CompanionPlaystyle,
-  { label: string; className: string }
-> = {
-  story: {
-    label: 'Story / Casual',
-    className:
-      'border-teal-600/40 bg-teal-50 text-teal-900 dark:border-teal-400/35 dark:bg-teal-950/45 dark:text-teal-200',
-  },
-  platinum: {
-    label: 'Platinum',
-    className:
-      'border-indigo-500/40 bg-indigo-50 text-indigo-900 dark:border-indigo-400/35 dark:bg-indigo-950/45 dark:text-indigo-200',
-  },
-  '100%': {
-    label: 'True 100%',
-    className:
-      'border-[#b48b3e]/55 bg-[#f7efe0] text-[#6e4f12] dark:border-[#d4af5f]/45 dark:bg-[#d4af5f]/15 dark:text-[#ebd08c]',
-  },
+const PLAYSTYLE_LABEL: Record<CompanionPlaystyle, string> = {
+  story: 'Story / Casual',
+  platinum: 'Platinum',
+  '100%': 'True 100%',
 };
 
-function PlaystyleBadge({ mode }: { mode: CompanionPlaystyle }) {
-  const meta = PLAYSTYLE_META[mode];
-  return (
-    <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${meta.className}`}
-    >
-      {meta.label}
-    </span>
-  );
-}
-
-function CompanionTelemetryStrip({ companion }: { companion: CompanionTelemetry | null }) {
+function ActiveRunStrip({ companion }: { companion: CompanionTelemetry | null }) {
   if (!companion || (!companion.currentLabel && !companion.nextCutoff)) {
     return null;
   }
 
   return (
-    <div className="mt-3.5 space-y-1.5 rounded-xl border border-[#e3d7be] bg-[#faf6ec]/90 px-3 py-2 text-[11px] dark:border-slate-800/90 dark:bg-[#090e1a]/85">
+    <div className="mt-3 space-y-1.5 rounded-lg border border-[#e5dac2] bg-[#faf6ec]/80 px-3 py-2 text-[11px] dark:border-slate-800/80 dark:bg-[#090e1a]/75">
       {companion.currentLabel && (
         <p className="flex items-center gap-1.5 text-[#2d3748] dark:text-slate-200">
           <Compass
             className="h-3.5 w-3.5 shrink-0 text-[#8c661c] dark:text-[#d4af5f]"
             aria-hidden="true"
           />
-          <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#5a6477] dark:text-slate-400">
-            Currently on:
+          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-[#5a6477] dark:text-slate-400">
+            Now:
           </span>
           <span className="truncate font-medium" title={companion.currentLabel}>
             {companion.currentLabel}
@@ -185,7 +159,7 @@ function CompanionTelemetryStrip({ companion }: { companion: CompanionTelemetry 
             className="h-3.5 w-3.5 shrink-0 text-amber-700 dark:text-amber-400"
             aria-hidden="true"
           />
-          <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.06em] text-amber-800/90 dark:text-amber-300/80">
+          <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.05em] text-amber-800/90 dark:text-amber-300/80">
             Next Cutoff:
           </span>
           <span className="truncate font-medium" title={companion.nextCutoff}>
@@ -473,8 +447,8 @@ export default function App() {
     [localBySlug, companionBySlug, cloudBySlug, user],
   );
 
-  // Suite telemetry metrics
-  const telemetry = useMemo(() => {
+  // Suite completion summary metrics
+  const suiteSummary = useMemo(() => {
     let started = 0;
     let completed = 0;
     let totalChecked = 0;
@@ -612,8 +586,8 @@ export default function App() {
                 <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#171e2b] dark:text-[#f5efe2]">
                   The Crystal Archive
                 </p>
-                <p className="font-mono text-[10.5px] tracking-[0.1em] text-[#5a6477] dark:text-slate-400">
-                  {GUIDES.length} COMPENDIUMS · ONE SHARED ACCOUNT
+                <p className="font-mono text-[11px] tracking-[0.08em] text-[#5a6477] dark:text-slate-400">
+                  {GUIDES.length} GUIDES · ONE SHARED ACCOUNT
                 </p>
               </div>
             </div>
@@ -694,64 +668,54 @@ export default function App() {
             <span className="h-2 w-2 rotate-45 border border-[#1d4ed8]/70 bg-[#d4af5f]/35 dark:border-[#7dd3fc]/80 dark:bg-[#38bdf8]/35" />
           </div>
 
-          {/* Suite Telemetry Strip */}
-          <section aria-label="Suite completion telemetry" className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
-                Games Started
-              </p>
-              <p className="mt-1 font-mono text-xl font-medium text-[#171e2b] dark:text-[#f5efe2]">
-                {telemetry.started}
-                <span className="text-sm text-[#5a6477] dark:text-slate-400">
+          {/* Compact Single-Line Suite Completion Summary */}
+          <section
+            aria-label="Suite completion summary"
+            className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-xl border border-[#dfd3b8] bg-[#fffdf7]/90 px-4 py-2.5 text-xs dark:border-slate-800/90 dark:bg-[#0c1322]/90"
+          >
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono">
+              <span className="text-[#434e61] dark:text-slate-300">
+                <strong className="font-semibold text-[#171e2b] dark:text-[#f5efe2]">
+                  {suiteSummary.started}
+                </strong>
+                <span className="text-[#5a6477] dark:text-slate-400"> / {GUIDES.length} started</span>
+              </span>
+              <span className="text-[#c7b58d] dark:text-slate-700" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[#434e61] dark:text-slate-300">
+                <strong className="font-semibold text-emerald-700 dark:text-emerald-300">
+                  {suiteSummary.completed}
+                </strong>
+                <span className="text-[#5a6477] dark:text-slate-400"> / {GUIDES.length} at 100%</span>
+              </span>
+              <span className="text-[#c7b58d] dark:text-slate-700" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[#434e61] dark:text-slate-300">
+                <strong className="font-semibold text-[#171e2b] dark:text-[#f5efe2]">
+                  {suiteSummary.totalChecked.toLocaleString()}
+                </strong>
+                <span className="text-[#5a6477] dark:text-slate-400">
                   {' '}
-                  / {GUIDES.length}
+                  / {suiteSummary.totalTrackables.toLocaleString()} checkmarks
                 </span>
-              </p>
+              </span>
             </div>
 
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
-                100% Completed
-              </p>
-              <p className="mt-1 font-mono text-xl font-medium text-emerald-700 dark:text-emerald-300">
-                {telemetry.completed}
-                <span className="text-sm text-[#5a6477] dark:text-slate-400">
-                  {' '}
-                  / {GUIDES.length}
-                </span>
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
-                Checkmarks Logged
-              </p>
-              <p className="mt-1 font-mono text-xl font-medium text-[#171e2b] dark:text-[#f5efe2]">
-                {telemetry.totalChecked.toLocaleString()}
-                <span className="ml-1.5 text-xs text-[#5a6477] dark:text-slate-400">
-                  / {telemetry.totalTrackables.toLocaleString()}
-                </span>
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-4 py-3 shadow-parchment dark:border-slate-800/90 dark:bg-[#0c1322]/90 dark:shadow-vault">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5a6477] dark:text-slate-400">
-                Data Source
-              </p>
-              <p className="mt-1 flex items-center gap-1.5 font-mono text-sm font-medium text-[#171e2b] dark:text-[#f5efe2]">
-                {user ? (
-                  <>
-                    <Cloud className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
-                    <span>{cloudLoading ? 'Reading cloud saves…' : 'Cloud and this browser'}</span>
-                  </>
-                ) : (
-                  <>
-                    <HardDrive className="h-4 w-4 shrink-0 text-[#8c661c] dark:text-[#d4af5f]" aria-hidden="true" />
-                    <span>Local Browser</span>
-                  </>
-                )}
-              </p>
-            </div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
+              {user ? (
+                <>
+                  <Cloud className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
+                  <span>{cloudLoading ? 'Reading cloud saves…' : 'Cloud & this browser'}</span>
+                </>
+              ) : (
+                <>
+                  <HardDrive className="h-3.5 w-3.5 shrink-0 text-[#8c661c] dark:text-[#d4af5f]" aria-hidden="true" />
+                  <span>This browser</span>
+                </>
+              )}
+            </span>
           </section>
 
           {cloudIssue && (
@@ -764,12 +728,12 @@ export default function App() {
           )}
         </header>
 
-        <main className="mt-7 space-y-7">
-          {/* Continue Playing Spotlight */}
+        <main className="mt-5 space-y-6">
+          {/* Continue Playing Spotlight (compact, only when active saves exist) */}
           {continueSpotlight.length > 0 && (
             <section
               aria-labelledby="continue-playing-heading"
-              className="rounded-2xl border border-[#c7b58d] bg-[#fffdf7]/90 p-5 shadow-parchment dark:border-[#d4af5f]/35 dark:bg-[#0e1422]/90 dark:shadow-vault"
+              className="rounded-xl border border-[#d7c8a6] bg-[#fffdf7]/90 p-4 dark:border-[#d4af5f]/30 dark:bg-[#0c1322]/90"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -779,78 +743,80 @@ export default function App() {
                   />
                   <h2
                     id="continue-playing-heading"
-                    className="font-display text-base font-bold uppercase tracking-[0.12em] text-[#171e2b] dark:text-[#f5efe2]"
+                    className="font-display text-sm font-bold uppercase tracking-[0.12em] text-[#171e2b] dark:text-[#f5efe2]"
                   >
                     Continue Playing
                   </h2>
                 </div>
-                <span className="font-mono text-xs text-[#5a6477] dark:text-slate-400">
-                  Active saves detected ({telemetry.started})
+                <span className="font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
+                  {suiteSummary.started} active {suiteSummary.started === 1 ? 'save' : 'saves'}
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {continueSpotlight.map(({ guide, progress, companion }) => (
                   <div
                     key={guide.slug}
                     data-game={guide.slug}
-                    className="archive-card flex flex-col justify-between p-4"
+                    className="archive-card flex flex-col justify-between p-3.5"
                   >
                     <div>
-                      <div className="flex items-start gap-3">
-                        <div className="game-crest-medallion-sm">
-                          <GameCardCrest slug={guide.slug} className="h-9 w-9" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-sm font-bold leading-snug text-[#171e2b] dark:text-[#f5efe2]">
-                            {guide.title}
-                          </h3>
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                            <SourcePill source={progress.source} status={progress.status} />
-                            {companion?.playstyle && (
-                              <PlaystyleBadge mode={companion.playstyle} />
-                            )}
-                            {progress.profileName && (
-                              <span className="truncate font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
-                                {progress.profileName}
-                              </span>
-                            )}
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <div className="game-crest-medallion-sm">
+                            <GameCardCrest slug={guide.slug} className="h-8 w-8" />
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="truncate font-display text-sm font-bold leading-snug text-[#171e2b] dark:text-[#f5efe2]">
+                              {guide.title}
+                            </h3>
+                            <p className="mt-0.5 truncate font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
+                              {[
+                                companion?.playstyle ? PLAYSTYLE_LABEL[companion.playstyle] : null,
+                                progress.profileName ?? null,
+                              ]
+                                .filter(Boolean)
+                                .join(' · ') || guide.series}
+                            </p>
                           </div>
                         </div>
+                        <SourcePill source={progress.source} status={progress.status} />
                       </div>
 
-                      <CompanionTelemetryStrip companion={companion} />
+                      <ActiveRunStrip companion={companion} />
                     </div>
 
-                    <div className="mt-3.5">
-                      <div className="mb-1.5 flex items-baseline justify-between font-mono text-xs">
-                        <span className="text-[#434e61] dark:text-slate-300">
-                          {progress.checkedCount.toLocaleString()} /{' '}
-                          {progress.totalTrackables.toLocaleString()}
-                        </span>
-                        <span className="font-semibold text-[#8c661c] dark:text-[#d4af5f]">
-                          {progress.percent}%
-                        </span>
+                    <div className="mt-3 flex items-center gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-1 flex items-baseline justify-between font-mono text-[11px]">
+                          <span className="text-[#434e61] dark:text-slate-300">
+                            {progress.checkedCount.toLocaleString()} /{' '}
+                            {progress.totalTrackables.toLocaleString()}
+                          </span>
+                          <span className="font-semibold text-[#8c661c] dark:text-[#d4af5f]">
+                            {progress.percent}%
+                          </span>
+                        </div>
+                        <progress
+                          className={
+                            progress.status === 'completed'
+                              ? 'archive-progress archive-progress-complete'
+                              : 'archive-progress'
+                          }
+                          value={progress.percent}
+                          max={100}
+                          aria-label={`${guide.title} progress: ${progress.percent}%`}
+                        />
                       </div>
-                      <progress
-                        className={
-                          progress.status === 'completed'
-                            ? 'archive-progress archive-progress-complete'
-                            : 'archive-progress'
-                        }
-                        value={progress.percent}
-                        max={100}
-                        aria-label={`${guide.title} progress: ${progress.percent}%`}
-                      />
-                    </div>
 
-                    <a
-                      href={guide.url}
-                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#8c661c] px-3.5 py-2 text-xs font-semibold text-[#fffdf7] transition-colors hover:bg-[#755314] dark:bg-[#d4af5f] dark:text-[#070a12] dark:hover:bg-[#e2bf75]"
-                    >
-                      <span>Continue</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                      <a
+                        href={guide.url}
+                        className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#8c661c] px-3 py-1.5 text-xs font-semibold text-[#fffdf7] transition-colors hover:bg-[#755314] dark:bg-[#d4af5f] dark:text-[#070a12] dark:hover:bg-[#e2bf75]"
+                      >
+                        <span>Continue</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -860,7 +826,7 @@ export default function App() {
           {/* Filter & Search Toolbar */}
           <section
             aria-label="Filter and search guides"
-            className="space-y-4 rounded-2xl border border-[#d7c8a6] bg-[#fffdf7]/90 p-4 shadow-parchment dark:border-slate-800/90 dark:bg-[#0e1422]/90 dark:shadow-vault sm:p-5"
+            className="space-y-4 rounded-xl border border-[#dfd3b8] bg-[#fffdf7]/90 p-4 dark:border-slate-800/90 dark:bg-[#0c1322]/90 sm:p-5"
           >
             {/* WAI-ARIA Series Tablist with Roving Tabindex */}
             <div
@@ -989,7 +955,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* 14 Game Cards Grid */}
+          {/* Game Catalog Grid */}
           <div
             role="tabpanel"
             id="archive-catalog-panel"
@@ -998,7 +964,7 @@ export default function App() {
           >
             <div className="mb-4 flex items-center justify-between gap-2">
               <p className="font-mono text-xs text-[#5a6477] dark:text-slate-400">
-                Showing {visibleGuides.length} of {GUIDES.length} compendiums
+                Showing {visibleGuides.length} of {GUIDES.length} guides
                 {seriesFilter !== 'All' ? ` · ${seriesFilter}` : ''}
               </p>
               {hasActiveFilters && (
@@ -1017,13 +983,13 @@ export default function App() {
             </div>
 
             {visibleGuides.length === 0 ? (
-              <div className="rounded-2xl border border-[#d7c8a6] bg-[#fffdf7] px-6 py-12 text-center shadow-parchment dark:border-slate-800 dark:bg-[#0e1422] dark:shadow-vault">
+              <div className="rounded-xl border border-[#dfd3b8] bg-[#fffdf7] px-6 py-12 text-center dark:border-slate-800 dark:bg-[#0c1322]">
                 <p className="font-display text-lg font-bold text-[#171e2b] dark:text-[#f5efe2]">
                   No guides match your current filter
                 </p>
                 <p className="mt-1.5 text-sm text-[#5a6477] dark:text-slate-400">
-                  Clear the search query or switch series and completion filters to inspect all {GUIDES.length}
-                  archives.
+                  Clear the search query or switch series and completion filters to inspect all {GUIDES.length}{' '}
+                  guides.
                 </p>
                 <button
                   type="button"
@@ -1046,11 +1012,11 @@ export default function App() {
                     className="archive-card flex flex-col justify-between p-5"
                   >
                     <div>
-                      {/* Card Header: Bespoke Per-Game Crest Medallion + Title-Screen Badge + Source Pill */}
+                      {/* Card Header: Bespoke Per-Game Crest Medallion + Edition Tag + Single Calm Status Indicator */}
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="flex min-w-0 items-center gap-3">
                           <div className="game-crest-medallion">
-                            <GameCardCrest slug={guide.slug} className="h-12 w-12" />
+                            <GameCardCrest slug={guide.slug} className="h-11 w-11" />
                           </div>
                           <div className="min-w-0">
                             <span className="game-edition-badge">
@@ -1059,15 +1025,13 @@ export default function App() {
                             </span>
                             <p className="mt-1.5 font-mono text-[11px] text-[#5a6477] dark:text-slate-400">
                               {guide.series} · {guide.releaseYear}
+                              {companion?.playstyle ? ` · ${PLAYSTYLE_LABEL[companion.playstyle]}` : ''}
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex shrink-0 flex-col items-end gap-1.5">
+                        <div className="shrink-0">
                           <SourcePill source={progress.source} status={progress.status} />
-                          {companion?.playstyle && (
-                            <PlaystyleBadge mode={companion.playstyle} />
-                          )}
                         </div>
                       </div>
 
@@ -1087,19 +1051,20 @@ export default function App() {
                       {/* 3 Concise Factual Completion Highlights */}
                       <ul
                         aria-label={`${guide.title} key features`}
-                        className="mt-4 flex flex-wrap gap-1.5"
+                        className="mt-3.5 space-y-1 text-xs text-[#434e61] dark:text-slate-300"
                       >
                         {guide.highlights.map((highlight) => (
-                          <li
-                            key={highlight}
-                            className="rounded-lg border border-[#e3d7be] bg-[#faf6ec] px-2.5 py-1 text-[11px] font-medium text-[#343f52] dark:border-slate-800 dark:bg-[#0a0f1c] dark:text-slate-300"
-                          >
-                            {highlight}
+                          <li key={highlight} className="flex items-start gap-2">
+                            <span
+                              className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#b48b3e]/70 dark:bg-slate-500"
+                              aria-hidden="true"
+                            />
+                            <span>{highlight}</span>
                           </li>
                         ))}
                       </ul>
 
-                      <CompanionTelemetryStrip companion={companion} />
+                      <ActiveRunStrip companion={companion} />
                     </div>
 
                     {/* Live Read-Only Progress & Open CTA */}
@@ -1167,8 +1132,8 @@ export default function App() {
         <footer className="mt-12 border-t border-[#d7c8a6] pt-6 text-xs text-[#5a6477] dark:border-slate-800/90 dark:text-slate-400">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              The Crystal Archive · Strictly read-only progress aggregation across {GUIDES.length} Final Fantasy
-              100% guides. Individual saves are never modified by this hub.
+              The Crystal Archive · Read-only progress overview across {GUIDES.length} Final Fantasy
+              100% guides. Individual game saves are never modified here.
             </p>
             <a
               href="https://github.com/Appl3Tree"

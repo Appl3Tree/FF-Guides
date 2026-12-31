@@ -265,19 +265,21 @@
     @apply min-h-screen font-sans antialiased;
     background-color: #f7f3e9;
     color: #171e2b;
-    background-image:
-      radial-gradient(ellipse 78% 42% at 50% -4%, rgba(2, 132, 199, 0.12), transparent 68%),
-      radial-gradient(ellipse 62% 38% at 24% 8%, rgba(180, 139, 62, 0.15), transparent 65%),
-      radial-gradient(ellipse 50% 42% at 88% 82%, rgba(29, 78, 216, 0.06), transparent 70%);
+    background-image: radial-gradient(
+      ellipse 72% 36% at 50% -4%,
+      rgba(140, 102, 28, 0.07),
+      transparent 68%
+    );
   }
 
   html.dark body {
     background-color: #050811;
     color: #f1ede4;
-    background-image:
-      radial-gradient(ellipse 76% 40% at 44% -4%, rgba(56, 189, 248, 0.15), transparent 68%),
-      radial-gradient(ellipse 58% 36% at 18% 12%, rgba(212, 175, 95, 0.1), transparent 64%),
-      radial-gradient(ellipse 54% 46% at 88% 84%, rgba(79, 70, 229, 0.1), transparent 72%);
+    background-image: radial-gradient(
+      ellipse 72% 36% at 50% -4%,
+      rgba(56, 189, 248, 0.08),
+      transparent 68%
+    );
   }
 
   :focus-visible {
@@ -353,9 +355,9 @@ html.dark .anthology-kicker {
 html.dark .anthology-title {
   color: #faf6ec;
   text-shadow:
-    0 2px 22px rgba(5, 8, 17, 0.98),
-    0 0 10px rgba(5, 8, 17, 0.96),
-    0 0 32px rgba(56, 189, 248, 0.28);
+    0 2px 20px rgba(5, 8, 17, 0.96),
+    0 0 10px rgba(5, 8, 17, 0.94),
+    0 0 22px rgba(56, 189, 248, 0.16);
 }
 
 /* Iconic Final Fantasy Tapered Horizontal Blade-Rule below Wordmark */
@@ -394,15 +396,15 @@ html.dark .anthology-blade-line-right {
   height: 0.55rem;
   flex-shrink: 0;
   transform: rotate(45deg);
-  border: 1.5px solid #1d4ed8;
+  border: 1px solid #1d4ed8;
   background-color: #d4af5f;
-  box-shadow: 0 0 8px rgba(29, 78, 216, 0.35);
+  box-shadow: 0 0 6px rgba(29, 78, 216, 0.22);
 }
 
 html.dark .anthology-blade-diamond {
-  border-color: #e0f2fe;
+  border-color: #bae6fd;
   background-color: #38bdf8;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.72);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.38);
 }
 
 .anthology-subtitle {
@@ -546,13 +548,11 @@ html.dark .archive-progress-complete::-moz-progress-bar {
   .archive-card {
     position: relative;
     overflow: hidden;
-    border-radius: 0.95rem;
-    border: 1px solid #d9cca9;
+    border-radius: 0.9rem;
+    border: 1px solid #dfd3b8;
     background-color: #fffdf7;
-    box-shadow:
-      0 10px 26px -18px rgba(23, 30, 43, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.92);
-    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 1px 2px rgba(23, 30, 43, 0.05);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
   }
 
   /* Game-specific dual-tone title-screen accent bar along the top edge */
@@ -561,20 +561,22 @@ html.dark .archive-progress-complete::-moz-progress-bar {
     position: absolute;
     inset-inline: 0;
     top: 0;
-    height: 3.5px;
+    height: 3px;
+    opacity: 0.88;
     background: linear-gradient(90deg, var(--game-accent-1, #8c661c) 0%, var(--game-accent-2, #2563eb) 100%);
   }
 
-  /* Subtle top-left game-world atmosphere wash behind the crest */
+  /* Whisper-soft top-left atmosphere tint behind the crest */
   .archive-card::after {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
-    width: 11rem;
-    height: 7.5rem;
+    width: 8rem;
+    height: 5.5rem;
+    opacity: 0.38;
     pointer-events: none;
-    background: radial-gradient(circle at 18% 18%, var(--game-wash, rgba(140, 102, 28, 0.08)), transparent 72%);
+    background: radial-gradient(circle at 18% 18%, var(--game-wash, rgba(140, 102, 28, 0.06)), transparent 70%);
   }
 
   .archive-card > * {
@@ -584,57 +586,42 @@ html.dark .archive-progress-complete::-moz-progress-bar {
 
   .archive-card:hover {
     border-color: var(--game-accent-1, #b48b3e);
-    transform: translateY(-2px);
-    box-shadow:
-      0 18px 34px -18px rgba(23, 30, 43, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    box-shadow: 0 8px 20px -14px rgba(23, 30, 43, 0.18);
   }
 
   .dark .archive-card {
-    border-color: rgba(148, 163, 184, 0.17);
+    border-color: rgba(148, 163, 184, 0.16);
     background-color: #0c1322;
-    box-shadow:
-      0 16px 38px -20px rgba(0, 0, 0, 0.84),
-      inset 0 1px 0 rgba(212, 175, 95, 0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
   }
 
   .dark .archive-card:hover {
-    border-color: var(--game-accent-1, rgba(212, 175, 95, 0.65));
-    box-shadow:
-      0 22px 46px -20px rgba(0, 0, 0, 0.94),
-      0 0 0 1px var(--game-hover-ring, rgba(212, 175, 95, 0.2)),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-color: var(--game-accent-1, rgba(212, 175, 95, 0.55));
+    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.55);
   }
 
   /* Crest medallion frame — themed per game */
   .game-crest-medallion {
     display: flex;
-    height: 3.75rem;
-    width: 3.75rem;
+    height: 3.5rem;
+    width: 3.5rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: var(--game-medallion-radius, 0.85rem);
-    border: 1.25px solid var(--game-medallion-border, #d8caaa);
+    border-radius: var(--game-medallion-radius, 0.8rem);
+    border: 1px solid var(--game-medallion-border, #d8caaa);
     background: var(--game-medallion-bg, #f7f3e8);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  }
-
-  .dark .game-crest-medallion {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 6px 16px -8px rgba(0, 0, 0, 0.8);
   }
 
   .game-crest-medallion-sm {
     display: flex;
-    height: 3rem;
-    width: 3rem;
+    height: 2.75rem;
+    width: 2.75rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: var(--game-medallion-radius, 0.75rem);
-    border: 1.25px solid var(--game-medallion-border, #d8caaa);
+    border-radius: var(--game-medallion-radius, 0.7rem);
+    border: 1px solid var(--game-medallion-border, #d8caaa);
     background: var(--game-medallion-bg, #f7f3e8);
   }
 
@@ -649,7 +636,7 @@ html.dark .archive-progress-complete::-moz-progress-bar {
     color: var(--game-badge-text, #6e4f12);
     padding: 0.14rem 0.5rem;
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
