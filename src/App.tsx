@@ -240,13 +240,13 @@ export default function App() {
       setCloudBySlug(summary.bySlug);
       if (summary.failedCount > 0) {
         setCloudIssue(
-          `${summary.failedCount} cloud guide ${summary.failedCount === 1 ? 'record' : 'records'} could not be read; local browser progress remains visible.`,
+          `${summary.failedCount} cloud ${summary.failedCount === 1 ? 'save' : 'saves'} could not be loaded right now; progress saved on this device is still shown.`,
         );
       }
     } catch {
       if (authGenRef.current !== expectedGen) return;
       setCloudIssue(
-        'Could not reach Firestore right now. Local browser progress remains active.',
+        'Could not reach your cloud account right now. Progress saved on this device is still shown.',
       );
     } finally {
       if (authGenRef.current === expectedGen) {
@@ -596,18 +596,18 @@ export default function App() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                aria-label={theme === 'dark' ? 'Switch to Alabaster Grand Library light theme' : 'Switch to Nocturnal Crystal Archive dark theme'}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#c7b58d] bg-[#fffdf7]/90 px-3.5 py-2 text-xs font-semibold text-[#171e2b] transition-colors hover:border-[#8c661c] hover:bg-[#efe8d8] dark:border-slate-700/90 dark:bg-[#0c1322]/90 dark:text-slate-200 dark:hover:border-[#d4af5f]/60 dark:hover:text-white"
               >
                 {theme === 'dark' ? (
                   <>
                     <Sun className="h-4 w-4 text-[#d4af5f]" aria-hidden="true" />
-                    <span>Alabaster Library</span>
+                    <span>Light theme</span>
                   </>
                 ) : (
                   <>
                     <Moon className="h-4 w-4 text-[#8c661c]" aria-hidden="true" />
-                    <span>Crystal Archive</span>
+                    <span>Dark theme</span>
                   </>
                 )}
               </button>
@@ -655,7 +655,7 @@ export default function App() {
               ) : (
                 <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#dfd2b5] bg-[#fffdf7]/85 px-3.5 py-2 font-mono text-xs text-[#434e61] dark:border-slate-700/80 dark:bg-[#0c1322]/85 dark:text-slate-300">
                   <HardDrive className="h-3.5 w-3.5 text-[#8c661c] dark:text-[#d4af5f]" aria-hidden="true" />
-                  <span>Local Archive</span>
+                  <span>Cloud sign-in unavailable</span>
                 </span>
               )}
             </div>
@@ -670,7 +670,7 @@ export default function App() {
 
           {/* Compact Single-Line Suite Completion Summary */}
           <section
-            aria-label="Suite completion summary"
+            aria-label="Progress across all guides"
             className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-xl border border-[#dfd3b8] bg-[#fffdf7]/90 px-4 py-2.5 text-xs dark:border-slate-800/90 dark:bg-[#0c1322]/90"
           >
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono">
@@ -707,12 +707,12 @@ export default function App() {
               {user ? (
                 <>
                   <Cloud className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
-                  <span>{cloudLoading ? 'Reading cloud saves…' : 'Cloud & this browser'}</span>
+                  <span>{cloudLoading ? 'Checking cloud saves…' : 'Cloud & this device'}</span>
                 </>
               ) : (
                 <>
                   <HardDrive className="h-3.5 w-3.5 shrink-0 text-[#8c661c] dark:text-[#d4af5f]" aria-hidden="true" />
-                  <span>This browser</span>
+                  <span>Saved on this device</span>
                 </>
               )}
             </span>
@@ -884,7 +884,7 @@ export default function App() {
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search title, platform, system, or collectible…"
+                  placeholder="Search by game, platform, or feature…"
                   aria-label="Search guides (Ctrl+K)"
                   className="min-h-11 w-full rounded-xl border border-[#c7b58d] bg-[#fffdf7] pl-10 pr-20 text-sm text-[#171e2b] placeholder:text-[#6e7787] focus:border-[#8c661c] dark:border-slate-700/90 dark:bg-[#0a0f1c] dark:text-[#f1ede4] dark:placeholder:text-slate-400 dark:focus:border-[#d4af5f]"
                 />
@@ -895,7 +895,7 @@ export default function App() {
                       setSearchQuery('');
                       searchInputRef.current?.focus();
                     }}
-                    aria-label="Clear search query"
+                    aria-label="Clear search"
                     className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#5a6477] hover:bg-[#efe8d8] hover:text-[#171e2b] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
@@ -988,8 +988,7 @@ export default function App() {
                   No guides match your current filter
                 </p>
                 <p className="mt-1.5 text-sm text-[#5a6477] dark:text-slate-400">
-                  Clear the search query or switch series and completion filters to inspect all {GUIDES.length}{' '}
-                  guides.
+                  Clear your search or switch filters to see all {GUIDES.length} guides.
                 </p>
                 <button
                   type="button"
@@ -1132,8 +1131,8 @@ export default function App() {
         <footer className="mt-12 border-t border-[#d7c8a6] pt-6 text-xs text-[#5a6477] dark:border-slate-800/90 dark:text-slate-400">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              The Crystal Archive · Read-only progress overview across {GUIDES.length} Final Fantasy
-              100% guides. Individual game saves are never modified here.
+              See your progress across all {GUIDES.length} guides here. To check something off,
+              open that game's guide.
             </p>
             <a
               href="https://github.com/Appl3Tree"
