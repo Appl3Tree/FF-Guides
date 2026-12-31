@@ -41,6 +41,7 @@ export type GuideSlug =
   | 'ffmq'
   | 'ff-dimensions'
   | 'dissidia-012'
+  | 'chocobo-md'
   | 'ff-type-0'
   | 'woff';
 
@@ -809,6 +810,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-sky-700 dark:text-rose-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['dissidia012Guide.state.v2'],
+  },
+  {
+    slug: 'chocobo-md',
+    repo: 'Chocobo-MD-Guide',
+    title: "Chocobo's Mystery Dungeon Every Buddy!",
+    subtitle: '100% Memory Codex · 14 Base Jobs, 144 Buddies & 500F Endless',
+    url: 'https://appl3tree.github.io/Chocobo-MD-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2019',
+    releaseSortYear: 2019,
+    platforms: 'Nintendo Switch · PS4 (2019)',
+    highlights: [
+      'Chapters I–VI (Flame 22F · Ruins 45F · 99F · Rift · 500F Endless)',
+      '14 Base Jobs (231,140 JP · 0 Paid DLC) · 144 Trophy Buddies',
+      'Freja’s +99 Overhone · ALL Brand · No-Stun · 34 PS4 Trophies',
+    ],
+    totalTrackables: 74,
+    editionTag: 'Lostime // Memory Bell',
+    accentClass: 'border-t-amber-600/90 dark:border-t-amber-400/90',
+    crestColorClass: 'text-amber-700 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['chocoboMdGuide.state.v2'],
   },
   {
     slug: 'woff',

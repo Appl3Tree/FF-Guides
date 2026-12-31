@@ -1281,6 +1281,24 @@ export const GameCardCrest = memo(function GameCardCrest({
         </svg>
       );
 
+    // 34. Chocobo's Mystery Dungeon Every Buddy! — Golden Chocobo Crest & Memory Bell Arc
+    case 'chocobo-md':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <circle cx="32" cy="34" r="21" fill="#f59e0b" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.2" />
+          <path
+            d="M21 37 C21 25 29 17 38 20 C44 22 46 28 43 34 L50 36 L43 40 C40 47 33 50 25 48 C21 46 19 42 21 37 Z"
+            fill="#fbbf24"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinejoin="round"
+          />
+          <path d="M29 20 L25 11 L33 17 L36 10 L38 18" fill="#fde68a" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+          <circle cx="36" cy="29" r="2.2" fill="currentColor" />
+          <path d="M18 44 Q32 51 46 43" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      );
+
     // 33. Dissidia 012 [duodecim] — Crossed Cosmos Silver & Chaos Crimson Cycle Blades
     case 'dissidia-012':
       return (
