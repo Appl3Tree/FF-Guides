@@ -44,7 +44,8 @@ export type GuideSlug =
   | 'dissidia-012'
   | 'chocobo-md'
   | 'ff-type-0'
-  | 'woff';
+  | 'woff'
+  | 'ff-resonance';
 
 export interface GuideCatalogEntry {
   slug: GuideSlug;
@@ -877,6 +878,28 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-sky-700 dark:text-amber-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['woffGuide.state.v2'],
+  },
+  {
+    slug: 'ff-resonance',
+    repo: 'FF-Resonance-Guide',
+    title: 'Final Fantasy Resonance',
+    subtitle: 'Crystal Resonance Atlas · HD-2D 100% Companion',
+    url: 'https://appl3tree.github.io/FF-Resonance-Guide/',
+    series: 'Spin-Offs',
+    releaseYear: '2026',
+    releaseSortYear: 2026,
+    platforms: 'PS5 · Switch 2 · Switch · Xbox Series X|S · PC',
+    highlights: [
+      'Prologue + 8 Chapters & Postgame · 29 Airship Shop Cutoffs',
+      '26 Visions · 9 Espers · 33 Sub Quests · 15 Cave Masters',
+      '12 Legendary Arms (+ Forms) · 99 Tablet Shards · 40 Trophies',
+    ],
+    totalTrackables: 155,
+    editionTag: 'HD-2D // Resonance',
+    accentClass: 'border-t-sky-500/90 dark:border-t-cyan-400/90',
+    crestColorClass: 'text-sky-700 dark:text-cyan-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffResonanceGuide.state.v2'],
   },
 ];
 

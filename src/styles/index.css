@@ -1114,3 +1114,26 @@ html.dark [data-game='ffta2'] {
   --game-badge-border: rgba(192, 132, 252, 0.4);
   --game-badge-text: #e9d5ff;
 }
+
+/* 37. Final Fantasy Resonance — HD-2D Crystalline Azure & Stagger Gold */
+[data-game='ff-resonance'] {
+  --game-accent-1: #135ea8;
+  --game-accent-2: #8a5e10;
+  --game-wash: rgba(19, 94, 168, 0.1);
+  --game-hover-ring: rgba(78, 197, 255, 0.3);
+  --game-medallion-bg: linear-gradient(145deg, #edf6ff 0%, #fbf7eb 100%);
+  --game-medallion-border: rgba(19, 94, 168, 0.4);
+  --game-badge-bg: #edf6ff;
+  --game-badge-border: rgba(19, 94, 168, 0.36);
+  --game-badge-text: #0f4c8a;
+}
+html.dark [data-game='ff-resonance'] {
+  --game-accent-1: #4ec5ff;
+  --game-accent-2: #e8b85b;
+  --game-wash: rgba(78, 197, 255, 0.14);
+  --game-medallion-bg: linear-gradient(145deg, rgba(19, 78, 138, 0.5) 0%, rgba(9, 16, 29, 0.94) 100%);
+  --game-medallion-border: rgba(78, 197, 255, 0.46);
+  --game-badge-bg: rgba(19, 78, 138, 0.44);
+  --game-badge-border: rgba(78, 197, 255, 0.42);
+  --game-badge-text: #bae6fd;
+}

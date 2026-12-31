@@ -1397,5 +1397,35 @@ export const GameCardCrest = memo(function GameCardCrest({
           <circle cx="20" cy="38" r="1.5" fill="#fbbf24" />
         </svg>
       );
+
+    // 37. Final Fantasy Resonance — HD-2D Diamond-in-Ring Resonance Wheel Crest
+    case 'ff-resonance':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false" className={className}>
+          <circle cx="32" cy="32" r="23" stroke="#4ec5ff" strokeWidth="2.1" strokeOpacity="0.9" />
+          <circle cx="32" cy="32" r="16.5" stroke="#e8b85b" strokeWidth="1.2" strokeDasharray="3 3" strokeOpacity="0.78" />
+          <polygon
+            points="32,10 49,32 32,54 15,32"
+            fill="#135ea8"
+            fillOpacity="0.34"
+            stroke="#4ec5ff"
+            strokeWidth="1.9"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="32,19 41,32 32,45 23,32"
+            fill="#4ec5ff"
+            fillOpacity="0.3"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+          <polygon points="32,25 37,32 32,39 27,32" fill="#e8b85b" />
+          <circle cx="32" cy="10" r="2.2" fill="#e8b85b" />
+          <circle cx="49" cy="32" r="2.2" fill="#e8b85b" />
+          <circle cx="32" cy="54" r="2.2" fill="#e8b85b" />
+          <circle cx="15" cy="32" r="2.2" fill="#e8b85b" />
+        </svg>
+      );
   }
 });
