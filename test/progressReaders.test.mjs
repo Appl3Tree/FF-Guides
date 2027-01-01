@@ -80,6 +80,84 @@ describe('Guide catalog invariants', () => {
       assert.ok(entry?.categories.includes('Mainline') && entry?.categories.includes('FFXIII Trilogy'));
     }
   });
+
+  it('orders guides in canonical series order (I–XVI with direct sequels beside their parent, then Ivalice, then chronological Spin-Offs)', () => {
+    const slugs = GUIDES.map((g) => g.slug);
+    assert.deepEqual(slugs, [
+      'ff1',
+      'ff2',
+      'ff3',
+      'ff4',
+      'ff4-tay',
+      'ff5',
+      'ff6',
+      'ff7',
+      'ff7-cc',
+      'ff7-doc',
+      'ff7-remake',
+      'ff7-rebirth',
+      'ff7-ever-crisis',
+      'ff8',
+      'ff9',
+      'ff10',
+      'ff10-2',
+      'ff12',
+      'ff12-rw',
+      'ff13',
+      'ff13-2',
+      'ff13-lr',
+      'ff15',
+      'ff16',
+      'fft',
+      'ffta',
+      'ffta2',
+      'vagrant-story',
+      'ffmq',
+      'ffcc',
+      'ff-dimensions',
+      'dissidia-012',
+      'ff-type-0',
+      'woff',
+      'chocobo-md',
+      'ff-sop',
+      'ff-resonance',
+    ]);
+
+    // Mainline filter preserves strict numbered order I -> XVI
+    const mainlineSlugs = GUIDES.filter((g) => g.categories.includes('Mainline')).map((g) => g.slug);
+    assert.deepEqual(mainlineSlugs, [
+      'ff1',
+      'ff2',
+      'ff3',
+      'ff4',
+      'ff4-tay',
+      'ff5',
+      'ff6',
+      'ff7',
+      'ff7-remake',
+      'ff7-rebirth',
+      'ff8',
+      'ff9',
+      'ff10',
+      'ff10-2',
+      'ff12',
+      'ff13',
+      'ff13-2',
+      'ff13-lr',
+      'ff15',
+      'ff16',
+    ]);
+
+    // Every releaseSortYear matches the leading original release year in releaseYear
+    for (const guide of GUIDES) {
+      const firstYear = Number.parseInt(guide.releaseYear.slice(0, 4), 10);
+      assert.equal(
+        guide.releaseSortYear,
+        firstYear,
+        `${guide.slug} releaseSortYear (${guide.releaseSortYear}) should match original release year (${firstYear})`,
+      );
+    }
+  });
 });
 
 describe('extractCheckedCount across all 5 schemas', () => {

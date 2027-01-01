@@ -13,6 +13,7 @@ export type GuideSlug =
   | 'ff2'
   | 'ff3'
   | 'ff4'
+  | 'ff4-tay'
   | 'ff5'
   | 'ff6'
   | 'ff7'
@@ -27,24 +28,23 @@ export type GuideSlug =
   | 'ff10-2'
   | 'ff12'
   | 'ff12-rw'
-  | 'ff15'
-  | 'ff16'
   | 'ff13'
   | 'ff13-2'
   | 'ff13-lr'
+  | 'ff15'
+  | 'ff16'
   | 'fft'
   | 'ffta'
   | 'ffta2'
   | 'vagrant-story'
-  | 'ff4-tay'
-  | 'ff-sop'
-  | 'ffcc'
   | 'ffmq'
+  | 'ffcc'
   | 'ff-dimensions'
   | 'dissidia-012'
-  | 'chocobo-md'
   | 'ff-type-0'
   | 'woff'
+  | 'chocobo-md'
+  | 'ff-sop'
   | 'ff-resonance';
 
 export interface GuideCatalogEntry {
@@ -169,6 +169,29 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     crestColorClass: 'text-indigo-800 dark:text-amber-300',
     schemaType: 'v2-checked',
     localStorageKeys: ['ff4Guide.state.v2'],
+  },
+  {
+    slug: 'ff4-tay',
+    repo: 'FFIV-TAY-Guide',
+    title: 'Final Fantasy IV: The After Years',
+    subtitle: 'True Moon 10-Tale 100% Companion',
+    url: 'https://appl3tree.github.io/FFIV-TAY-Guide/',
+    series: 'Mainline',
+    categories: ['Mainline'],
+    releaseYear: '2008 / 2015',
+    releaseSortYear: 2008,
+    platforms: 'PC · iOS · Android · PSP · WiiWare',
+    highlights: [
+      '10 Tales · Age of the Moon Dial',
+      '11 Tails · 21 Small Tails · 28 Bands',
+      '3D Lunar Eidolons & PSP Lost Babil',
+    ],
+    totalTrackables: 182,
+    editionTag: 'True Moon Eclipse',
+    accentClass: 'border-t-purple-600/90 dark:border-t-purple-400/90',
+    crestColorClass: 'text-purple-700 dark:text-purple-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff4tayGuide.state.v2'],
   },
   {
     slug: 'ff5',
@@ -296,7 +319,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'FFVII Compilation',
     categories: ['Mainline', 'FFVII Compilation'],
     releaseYear: '2020–2026',
-    releaseSortYear: 2021,
+    releaseSortYear: 2020,
     platforms: 'PC · PS5 · PS4 · Switch 2 · Xbox Series X|S',
     highlights: [
       'Base + INTERmission',
@@ -474,50 +497,27 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['ff12Guide.state.v2'],
   },
   {
-    slug: 'ff15',
-    repo: 'FFXV-Guide',
-    title: 'Final Fantasy XV',
-    subtitle: 'Royal & Windows Edition Road Journal',
-    url: 'https://appl3tree.github.io/FFXV-Guide/',
-    series: 'Mainline',
-    categories: ['Mainline'],
-    releaseYear: '2018',
-    releaseSortYear: 2018,
-    platforms: 'PC · PS4 · Xbox One',
+    slug: 'ff12-rw',
+    repo: 'FFXII-RW-Guide',
+    title: 'Final Fantasy XII: Revenant Wings',
+    subtitle: 'Galbana 100% DS Sky-Chart',
+    url: 'https://appl3tree.github.io/FFXII-RW-Guide/',
+    series: 'Ivalice',
+    categories: ['Ivalice', 'Spin-Offs'],
+    releaseYear: '2007 / 2008',
+    releaseSortYear: 2007,
+    platforms: 'Nintendo DS',
     highlights: [
-      '13 Royal Arms · 8 Menace',
-      '102 Hunts · 116 Recipes',
-      '94 Datalogs · 4 Story DLCs',
+      '81 Missions · Ch. 6-5 Cutoffs (M53/55/59)',
+      '51 Espers · 15 Cu Sith Recipe Books',
+      'Midlight’s Deep 10F · Anastasia · 74 RetroAchievements',
     ],
-    totalTrackables: 280,
-    editionTag: 'Crown of Lucis',
-    accentClass: 'border-t-indigo-700/90 dark:border-t-indigo-400/85',
-    crestColorClass: 'text-indigo-700 dark:text-indigo-300',
+    totalTrackables: 112,
+    editionTag: 'Galbana · Lemurés',
+    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/90',
+    crestColorClass: 'text-sky-700 dark:text-sky-300',
     schemaType: 'v2-checked',
-    localStorageKeys: ['ff15Guide.state.v2'],
-  },
-  {
-    slug: 'ff16',
-    repo: 'FFXVI-Guide',
-    title: 'Final Fantasy XVI',
-    subtitle: 'Complete Edition Valisthean Grimoire',
-    url: 'https://appl3tree.github.io/FFXVI-Guide/',
-    series: 'Mainline',
-    categories: ['Mainline'],
-    releaseYear: '2023–2025',
-    releaseSortYear: 2023,
-    platforms: 'PC · PS5 · Xbox Series X|S',
-    highlights: [
-      '87 Side Quests · 32 Marks',
-      '8 Chronoliths · 77 Rolls',
-      '638 Bestiary · Both DLCs',
-    ],
-    totalTrackables: 340,
-    editionTag: 'Valisthea Eikons',
-    accentClass: 'border-t-orange-700/90 dark:border-t-orange-400/85',
-    crestColorClass: 'text-orange-700 dark:text-orange-300',
-    schemaType: 'v2-checked',
-    localStorageKeys: ['ff16Guide.state.v2'],
+    localStorageKeys: ['ff12rwGuide.state.v2'],
   },
 
   // FFXIII Trilogy
@@ -591,7 +591,55 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['ff13-lrGuide.state.v2'],
   },
 
-  // Ivalice Alliance
+  // Modern Mainline
+  {
+    slug: 'ff15',
+    repo: 'FFXV-Guide',
+    title: 'Final Fantasy XV',
+    subtitle: 'Royal & Windows Edition Road Journal',
+    url: 'https://appl3tree.github.io/FFXV-Guide/',
+    series: 'Mainline',
+    categories: ['Mainline'],
+    releaseYear: '2016 / 2018',
+    releaseSortYear: 2016,
+    platforms: 'PC · PS4 · Xbox One',
+    highlights: [
+      '13 Royal Arms · 8 Menace',
+      '102 Hunts · 116 Recipes',
+      '94 Datalogs · 4 Story DLCs',
+    ],
+    totalTrackables: 280,
+    editionTag: 'Crown of Lucis',
+    accentClass: 'border-t-indigo-700/90 dark:border-t-indigo-400/85',
+    crestColorClass: 'text-indigo-700 dark:text-indigo-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff15Guide.state.v2'],
+  },
+  {
+    slug: 'ff16',
+    repo: 'FFXVI-Guide',
+    title: 'Final Fantasy XVI',
+    subtitle: 'Complete Edition Valisthean Grimoire',
+    url: 'https://appl3tree.github.io/FFXVI-Guide/',
+    series: 'Mainline',
+    categories: ['Mainline'],
+    releaseYear: '2023–2025',
+    releaseSortYear: 2023,
+    platforms: 'PC · PS5 · Xbox Series X|S',
+    highlights: [
+      '87 Side Quests · 32 Marks',
+      '8 Chronoliths · 77 Rolls',
+      '638 Bestiary · Both DLCs',
+    ],
+    totalTrackables: 340,
+    editionTag: 'Valisthea Eikons',
+    accentClass: 'border-t-orange-700/90 dark:border-t-orange-400/85',
+    crestColorClass: 'text-orange-700 dark:text-orange-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ff16Guide.state.v2'],
+  },
+
+  // Ivalice Alliance (Tactics & Leá Monde)
   {
     slug: 'fft',
     repo: 'FFT-Guide',
@@ -662,29 +710,6 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['ffta2Guide.checked'],
   },
   {
-    slug: 'ff12-rw',
-    repo: 'FFXII-RW-Guide',
-    title: 'Final Fantasy XII: Revenant Wings',
-    subtitle: 'Galbana 100% DS Sky-Chart',
-    url: 'https://appl3tree.github.io/FFXII-RW-Guide/',
-    series: 'Ivalice',
-    categories: ['Ivalice', 'Spin-Offs'],
-    releaseYear: '2007 / 2008',
-    releaseSortYear: 2007,
-    platforms: 'Nintendo DS',
-    highlights: [
-      '81 Missions · Ch. 6-5 Cutoffs (M53/55/59)',
-      '51 Espers · 15 Cu Sith Recipe Books',
-      'Midlight’s Deep 10F · Anastasia · 74 RetroAchievements',
-    ],
-    totalTrackables: 112,
-    editionTag: 'Galbana · Lemurés',
-    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/90',
-    crestColorClass: 'text-sky-700 dark:text-sky-300',
-    schemaType: 'v2-checked',
-    localStorageKeys: ['ff12rwGuide.state.v2'],
-  },
-  {
     slug: 'vagrant-story',
     repo: 'Vagrant-Story-Guide',
     title: 'Vagrant Story',
@@ -708,75 +733,29 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['vagrantStoryGuide.state.v2'],
   },
 
-  // Spin-Offs
+  // Standalone Spin-Offs (original release order)
   {
-    slug: 'ff4-tay',
-    repo: 'FFIV-TAY-Guide',
-    title: 'Final Fantasy IV: The After Years',
-    subtitle: 'True Moon 10-Tale 100% Companion',
-    url: 'https://appl3tree.github.io/FFIV-TAY-Guide/',
-    series: 'Mainline',
-    categories: ['Mainline'],
-    releaseYear: '2008 / 2015',
-    releaseSortYear: 2008,
-    platforms: 'PC · iOS · Android · PSP · WiiWare',
-    highlights: [
-      '10 Tales · Age of the Moon Dial',
-      '11 Tails · 21 Small Tails · 28 Bands',
-      '3D Lunar Eidolons & PSP Lost Babil',
-    ],
-    totalTrackables: 182,
-    editionTag: 'True Moon Eclipse',
-    accentClass: 'border-t-purple-600/90 dark:border-t-purple-400/90',
-    crestColorClass: 'text-purple-700 dark:text-purple-300',
-    schemaType: 'v2-checked',
-    localStorageKeys: ['ff4tayGuide.state.v2'],
-  },
-  {
-    slug: 'ff-type-0',
-    repo: 'FFType0-Guide',
-    title: 'Final Fantasy Type-0 HD',
-    subtitle: 'Orience Crimson Codex & Class Zero',
-    url: 'https://appl3tree.github.io/FFType0-Guide/',
+    slug: 'ffmq',
+    repo: 'FFMQ-Guide',
+    title: 'Final Fantasy Mystic Quest',
+    subtitle: 'SNES 100% Crystal Atlas · US / JP / PAL',
+    url: 'https://appl3tree.github.io/FFMQ-Guide/',
     series: 'Spin-Offs',
     categories: ['Spin-Offs'],
-    releaseYear: '2015',
-    releaseSortYear: 2015,
-    platforms: 'PC · PS4 · Xbox One',
+    releaseYear: '1992 / 1993',
+    releaseSortYear: 1992,
+    platforms: 'SNES · Wii & Wii U Virtual Console',
     highlights: [
-      'Free Time Slot Planner',
-      'Finis & Crimson Codex Ops',
-      '224 Weapons · 253 Accessories',
+      '4 Regions · Focus Tower · Zero Missables (Steel Shield / Heal)',
+      '20 Battlefields · 12 Weapons · 12 Armors · 12 Spells',
+      '4 Companions · 17 Bosses · Cure Overflow · RetroAchievements',
     ],
-    totalTrackables: 416,
-    editionTag: 'Orience Class Zero',
-    accentClass: 'border-t-red-700/90 dark:border-t-red-500/90',
-    crestColorClass: 'text-red-700 dark:text-red-400',
+    totalTrackables: 98,
+    editionTag: 'Focus Tower',
+    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/90',
+    crestColorClass: 'text-sky-700 dark:text-sky-300',
     schemaType: 'v2-checked',
-    localStorageKeys: ['ffType0Guide.state.v2'],
-  },
-  {
-    slug: 'ff-sop',
-    repo: 'FF-SoP-Guide',
-    title: 'Stranger of Paradise: Final Fantasy Origin',
-    subtitle: 'Chaos Shrine 100% Codex · Base + 3 DLCs',
-    url: 'https://appl3tree.github.io/FF-SoP-Guide/',
-    series: 'Spin-Offs',
-    categories: ['Spin-Offs'],
-    releaseYear: '2022 / 2023',
-    releaseSortYear: 2022,
-    platforms: 'PC · PS5 · PS4 · Xbox Series X|S · Xbox One',
-    highlights: [
-      '16 Main Missions · 24 Side (7 Purple Orbs)',
-      '35 Jobs · 400–800% Affinity · Fuse',
-      '3 Season Pass DLCs · Rift F30+ · 83 Trophies',
-    ],
-    totalTrackables: 105,
-    editionTag: 'Chaos Shrine',
-    accentClass: 'border-t-rose-700/90 dark:border-t-violet-400/90',
-    crestColorClass: 'text-rose-700 dark:text-violet-300',
-    schemaType: 'v2-checked',
-    localStorageKeys: ['ffSopGuide.state.v2'],
+    localStorageKeys: ['ffmqGuide.state.v2'],
   },
   {
     slug: 'ffcc',
@@ -802,29 +781,6 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['ffccGuide.state.v2'],
   },
   {
-    slug: 'ffmq',
-    repo: 'FFMQ-Guide',
-    title: 'Final Fantasy Mystic Quest',
-    subtitle: 'SNES 100% Crystal Atlas · US / JP / PAL',
-    url: 'https://appl3tree.github.io/FFMQ-Guide/',
-    series: 'Spin-Offs',
-    categories: ['Spin-Offs'],
-    releaseYear: '1992 / 1993',
-    releaseSortYear: 1992,
-    platforms: 'SNES · Wii & Wii U Virtual Console',
-    highlights: [
-      '4 Regions · Focus Tower · Zero Missables (Steel Shield / Heal)',
-      '20 Battlefields · 12 Weapons · 12 Armors · 12 Spells',
-      '4 Companions · 17 Bosses · Cure Overflow · RetroAchievements',
-    ],
-    totalTrackables: 98,
-    editionTag: 'Focus Tower',
-    accentClass: 'border-t-sky-600/90 dark:border-t-sky-400/90',
-    crestColorClass: 'text-sky-700 dark:text-sky-300',
-    schemaType: 'v2-checked',
-    localStorageKeys: ['ffmqGuide.state.v2'],
-  },
-  {
     slug: 'ff-dimensions',
     repo: 'FFD-Guide',
     title: 'Final Fantasy Dimensions',
@@ -833,7 +789,7 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     series: 'Spin-Offs',
     categories: ['Spin-Offs'],
     releaseYear: '2010 / 2012',
-    releaseSortYear: 2012,
+    releaseSortYear: 2010,
     platforms: 'iOS · Android · JP Feature-Phone',
     highlights: [
       '18 Jobs · 49 Fusion Abilities · 204 Job Points',
@@ -871,6 +827,52 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['dissidia012Guide.state.v2'],
   },
   {
+    slug: 'ff-type-0',
+    repo: 'FFType0-Guide',
+    title: 'Final Fantasy Type-0 HD',
+    subtitle: 'Orience Crimson Codex & Class Zero',
+    url: 'https://appl3tree.github.io/FFType0-Guide/',
+    series: 'Spin-Offs',
+    categories: ['Spin-Offs'],
+    releaseYear: '2011 / 2015',
+    releaseSortYear: 2011,
+    platforms: 'PC · PS4 · Xbox One',
+    highlights: [
+      'Free Time Slot Planner',
+      'Finis & Crimson Codex Ops',
+      '224 Weapons · 253 Accessories',
+    ],
+    totalTrackables: 416,
+    editionTag: 'Orience Class Zero',
+    accentClass: 'border-t-red-700/90 dark:border-t-red-500/90',
+    crestColorClass: 'text-red-700 dark:text-red-400',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['ffType0Guide.state.v2'],
+  },
+  {
+    slug: 'woff',
+    repo: 'WoFF-Guide',
+    title: 'World of Final Fantasy',
+    subtitle: 'Maxima Grymoire Prismarium Codex',
+    url: 'https://appl3tree.github.io/WoFF-Guide/',
+    series: 'Spin-Offs',
+    categories: ['Spin-Offs'],
+    releaseYear: '2016 / 2018',
+    releaseSortYear: 2016,
+    platforms: 'PC · PS4 · Switch · Xbox One · PS Vita (Base)',
+    highlights: [
+      '142 Mirage Boards · 253 Chests',
+      "Intervention Quests · Who's Who",
+      'Maxima Ex-Dungeons & Minigames',
+    ],
+    totalTrackables: 787,
+    editionTag: 'Grymoire Prism',
+    accentClass: 'border-t-sky-600/90 dark:border-t-amber-400/85',
+    crestColorClass: 'text-sky-700 dark:text-amber-300',
+    schemaType: 'v2-checked',
+    localStorageKeys: ['woffGuide.state.v2'],
+  },
+  {
     slug: 'chocobo-md',
     repo: 'Chocobo-MD-Guide',
     title: "Chocobo's Mystery Dungeon Every Buddy!",
@@ -894,27 +896,27 @@ export const GUIDES: readonly GuideCatalogEntry[] = [
     localStorageKeys: ['chocoboMdGuide.state.v2'],
   },
   {
-    slug: 'woff',
-    repo: 'WoFF-Guide',
-    title: 'World of Final Fantasy',
-    subtitle: 'Maxima Grymoire Prismarium Codex',
-    url: 'https://appl3tree.github.io/WoFF-Guide/',
+    slug: 'ff-sop',
+    repo: 'FF-SoP-Guide',
+    title: 'Stranger of Paradise: Final Fantasy Origin',
+    subtitle: 'Chaos Shrine 100% Codex · Base + 3 DLCs',
+    url: 'https://appl3tree.github.io/FF-SoP-Guide/',
     series: 'Spin-Offs',
     categories: ['Spin-Offs'],
-    releaseYear: '2016 / 2018',
-    releaseSortYear: 2018,
-    platforms: 'PC · PS4 · Switch · Xbox One · PS Vita (Base)',
+    releaseYear: '2022 / 2023',
+    releaseSortYear: 2022,
+    platforms: 'PC · PS5 · PS4 · Xbox Series X|S · Xbox One',
     highlights: [
-      '142 Mirage Boards · 253 Chests',
-      "Intervention Quests · Who's Who",
-      'Maxima Ex-Dungeons & Minigames',
+      '16 Main Missions · 24 Side (7 Purple Orbs)',
+      '35 Jobs · 400–800% Affinity · Fuse',
+      '3 Season Pass DLCs · Rift F30+ · 83 Trophies',
     ],
-    totalTrackables: 787,
-    editionTag: 'Grymoire Prism',
-    accentClass: 'border-t-sky-600/90 dark:border-t-amber-400/85',
-    crestColorClass: 'text-sky-700 dark:text-amber-300',
+    totalTrackables: 105,
+    editionTag: 'Chaos Shrine',
+    accentClass: 'border-t-rose-700/90 dark:border-t-violet-400/90',
+    crestColorClass: 'text-rose-700 dark:text-violet-300',
     schemaType: 'v2-checked',
-    localStorageKeys: ['woffGuide.state.v2'],
+    localStorageKeys: ['ffSopGuide.state.v2'],
   },
   {
     slug: 'ff-resonance',
